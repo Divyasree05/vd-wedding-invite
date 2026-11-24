@@ -42,18 +42,18 @@ export function Countdown() {
       ];
 
   return (
-    <section aria-label="Countdown" className="bg-kumkum-deep">
+    <section aria-label="Countdown" className="border-b border-line bg-sandal">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p className="kicker text-zari-light">Counting down to the Pelli Muhurtham</p>
+        <p className="kicker text-kumkum">Counting down to the Pelli Muhurtham</p>
         {left !== null && left <= 0 ? (
-          <p className="display text-30 text-zari">Today we celebrate.</p>
+          <p className="display text-30 text-kumkum">Today we celebrate.</p>
         ) : (
           <dl className="flex gap-8">
             {cells.map((c) => (
               <div key={c.label} className="flex items-baseline gap-2">
                 <dt className="sr-only">{c.label}</dt>
-                <dd className="display text-40 tabular-nums text-zari">{c.n}</dd>
-                <span aria-hidden className="text-13 text-ivory/85">
+                <dd className="display text-40 tabular-nums text-ink">{c.n}</dd>
+                <span aria-hidden className="text-13 text-ink-soft">
                   {c.label}
                 </span>
               </div>

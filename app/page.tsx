@@ -6,7 +6,7 @@ import { Families } from "@/components/Families";
 import { Rsvp } from "@/components/Rsvp";
 import { Gallery } from "@/components/Gallery";
 import { Footer } from "@/components/Footer";
-import { PattuBorder } from "@/components/journey/Art";
+import { ArtDefs, PattuBorder } from "@/components/journey/Art";
 
 export default function Home() {
   return (
@@ -17,6 +17,7 @@ export default function Home() {
       >
         Skip to the celebrations
       </a>
+      <ArtDefs />
       <SiteNav />
       <main>
         <Journey />

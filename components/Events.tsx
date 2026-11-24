@@ -43,12 +43,12 @@ export function Events() {
   const [muhurtham, reception] = EVENTS;
   return (
     <section aria-labelledby="events-title" id="events" className="mx-auto max-w-[1200px] px-4 py-16 sm:px-8 sm:py-24">
-      <SectionHead id="events-title" kicker="Two days in Dallas" title="The celebrations" />
+      <SectionHead id="events-title" kicker="Two days in Dallas" title="The celebrations" tone="paper" />
 
       <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-start">
         <article
           aria-labelledby="ev-muhurtham"
-          className="on-paper zari-frame relative overflow-hidden rounded-[var(--radius-card)] bg-ivory p-6 text-ink sm:p-8 lg:col-span-7"
+          className="zari-frame relative overflow-hidden rounded-[var(--radius-card)] bg-ivory p-6 text-ink sm:p-8 lg:col-span-7"
         >
           <Muggu
             cols={3}
@@ -81,7 +81,7 @@ export function Events() {
 
         <article
           aria-labelledby="ev-reception"
-          className="on-paper zari-frame rounded-[var(--radius-card)] bg-ivory p-6 text-ink sm:p-8 lg:col-span-5 lg:mt-24"
+          className="zari-frame rounded-[var(--radius-card)] bg-ivory p-6 text-ink sm:p-8 lg:col-span-5 lg:mt-24"
         >
           <p lang="te" className="telugu text-30 text-kumkum">
             {reception.teluguTitle}

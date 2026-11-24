@@ -4,7 +4,7 @@ import { Buttas, PattuBorder } from "./journey/Art";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-kumkum-dark">
+    <footer className="on-silk relative overflow-hidden bg-kumkum-dark">
       <PattuBorder height={30} />
       <Buttas className="absolute inset-0 top-[30px]" opacity={0.2} />
       <div className="relative mx-auto flex max-w-[1200px] flex-col items-center gap-4 px-4 py-16 text-center sm:px-8">

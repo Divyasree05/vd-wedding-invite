@@ -126,7 +126,7 @@ export function RsvpForm() {
           el.scrollIntoView({ block: "center" });
           el.focus({ preventScroll: true });
         }}
-        className="on-paper rounded-[var(--radius-card)] zari-frame bg-ivory p-6 text-ink outline-none sm:p-8"
+        className="rounded-[var(--radius-card)] zari-frame bg-ivory p-6 text-ink outline-none sm:p-8"
       >
         <p className="kicker text-kumkum">{phase.isUpdate ? "RSVP updated" : "RSVP received"}</p>
         <h3 className="display mt-2 text-40">Thank you, {phase.name}!</h3>
@@ -167,7 +167,7 @@ export function RsvpForm() {
       onSubmit={onSubmit}
       noValidate
       aria-describedby={phase.kind === "error" ? id("form-error") : undefined}
-      className="on-paper relative rounded-[var(--radius-card)] zari-frame bg-ivory p-6 text-ink sm:p-8"
+      className="relative rounded-[var(--radius-card)] zari-frame bg-ivory p-6 text-ink sm:p-8"
     >
       {/* honeypot — hidden from people, irresistible to bots */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">

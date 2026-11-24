@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 /* ============================================================= *
- *  DiVi — "Kanjeevaram pattu"
- *  The bride's silk: a kumkum-red body, zari-gold lines, a
- *  mango-green border stripe, ivory for anything you read at length.
+ *  DiVi — "Kanjeevaram pattu" on sandalwood
+ *  A warm sandalwood-ivory page (60%); the silk — maroon with gold
+ *  buttas — as rich bands (30%); zari gold and a bottle-green border
+ *  stripe as the only accents. Ink for everything you read.
  *  Every colour, size and space comes from here (docs/design.md).
  * ============================================================= */
 
@@ -22,6 +23,9 @@
   /* small, warm highlights — never body text */
   --color-turmeric: #e9a923;
   --color-marigold: #e8791e;
+  /* the page */
+  --color-sandal: #f4eadb;
+  --color-sandal-2: #eadbc2;
   /* paper: cards, the patrika, the form */
   --color-ivory: #fbf3e2;
   --color-ivory-2: #f4e6c8;
@@ -67,8 +71,8 @@ html {
 }
 
 body {
-  background: var(--color-kumkum);
-  color: var(--color-ivory);
+  background: var(--color-sandal);
+  color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-17);
   line-height: 1.6;
@@ -81,12 +85,13 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-zari-light);
+  outline: 2px solid var(--color-kumkum);
   outline-offset: 3px;
   border-radius: 4px;
 }
-.on-paper :focus-visible {
-  outline-color: var(--color-kumkum);
+/* inside the maroon silk bands */
+.on-silk :focus-visible {
+  outline-color: var(--color-zari-light);
 }
 
 /* ---------- type helpers ---------- */
@@ -112,6 +117,21 @@ body {
   border: 1px solid var(--color-zari);
   outline: 1px solid var(--color-zari);
   outline-offset: 4px;
+}
+
+/* ---------- painted textures (rasterised once, cheap to scale) ---------- */
+.tex-wood {
+  background-color: #6a3519;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='900'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.14 0.0055' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.07  0 0 0 0 0.02  2.2 0 0 0 -0.78'/%3E%3C/filter%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6 0.02' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.85  0 0 0 0 0.55  0 0 0 0 0.3  1.4 0 0 0 -0.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%236a3519'/%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.35'/%3E%3C/svg%3E");
+  background-size: 240px 900px;
+}
+.tex-plaster {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05  0 0 0 0 0  0 0 0 0 0.01  0.9 0 0 0 -0.3'/%3E%3C/filter%3E%3Cfilter id='q' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.2 0 0 0 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.35'/%3E%3Crect width='100%25' height='100%25' filter='url(%23q)' opacity='0.3'/%3E%3C/svg%3E");
+  background-size: 260px 260px;
+}
+.tex-stone {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.2  0.8 0 0 0 -0.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
 }
 
 /* ---------- muggu drawing ---------- */
@@ -206,7 +226,7 @@ body {
   top: 0;
   height: 100svh;
   overflow: hidden;
-  background: var(--color-kumkum);
+  background: var(--color-kumkum-deep);
 }
 .house {
   position: absolute;

@@ -11,6 +11,17 @@ Approved by Sai, Nov 23, 2026. Sources: the reel research PDF (17 invite reels) 
 DiVa is dark peacock-teal + antique gold + maroon, Cormorant/EB Garamond, an intro gate,
 mandala, falling petals. DIVI uses none of those: a kumkum-silk ground (not dark teal), no gate, no petals.
 
+## v3 (Nov 23, 2026): sandalwood page, painterly realism
+Sai: the flat kumkum page red was "too colory" (the patterned maroon was fine) and the door art looked
+cartoonish. Research (2026 wedding stationery: ivory as the season's defining base, one jewel tone as
+accent, a single metallic, restraint) → the page is now **sandalwood ivory `#F4EADB`** with ink text;
+the patterned maroon (`#6B0B17` + gold buttas) is used as rich bands only: the opening scene, the
+families patrika, the nav and footer. Bottle-green temple-border stripes mark the band edges.
+Realism without photos: shared brass/stone/leaf/flower shading (`ArtDefs`), real wood-grain and
+plaster textures as rasterised tiles (`.tex-wood`, `.tex-plaster`, `.tex-stone` — cheap to scale),
+carving bevels, contact shadows, lamplight blooms and floor pools, light spilling from the opening
+doors, and a lamplit vignette.
+
 ## Theme v2 (Nov 23, 2026): "Kanjeevaram pattu" + an illustrated scroll journey
 Sai: v1 ("Muggu at sunrise", terracotta) was "nice but basic"; wanted grander Telugu colours and an
 immersive site "close to demos.riwaaz.in/rameswaram but not that much". Riwaaz scrubs ~90 video frames

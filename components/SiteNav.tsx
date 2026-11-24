@@ -9,7 +9,7 @@ const LINKS = [
 
 export function SiteNav() {
   return (
-    <header className="sticky top-0 z-40 border-b border-zari/40 bg-kumkum-dark/95 backdrop-blur-sm">
+    <header className="on-silk sticky top-0 z-40 border-b border-zari/40 bg-kumkum-dark/95 backdrop-blur-sm">
       <nav
         aria-label="Sections"
         className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-8"
