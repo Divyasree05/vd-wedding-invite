@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { SITE } from "@/config/site";
-import { MUHURTHAM } from "@/config/events";
 import { Muggu } from "../Muggu";
 
 const abs = (s: CSSProperties): CSSProperties => ({ position: "absolute", ...s });
@@ -110,10 +109,16 @@ export function Journey() {
                   "radial-gradient(ellipse 30% 45% at 50% 48%, rgba(255,186,110,0.16), transparent 70%), radial-gradient(ellipse 18% 30% at 18% 78%, rgba(255,170,80,0.12), transparent 70%), radial-gradient(ellipse 18% 30% at 82% 78%, rgba(255,170,80,0.12), transparent 70%)",
               }}
             />
-
             {/* polished stone floor: the door reflected in it, the muggu poured on it */}
             <div style={abs({ left: 0, right: 0, top: doorBottom, bottom: 0 })} className="overflow-hidden">
-              <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, #2a130d, #170907 70%, #0f0504)" }} />
+              <div
+                className="absolute inset-0"
+                style={{ background: "linear-gradient(to bottom, rgba(42,19,13,0), #24100a 18%, #170907 70%, #0f0504)" }}
+              />
+              <div
+                className="absolute left-1/2 top-0 h-[22%] -translate-x-1/2"
+                style={{ width: "calc(var(--door-w) * 1.3)", background: "radial-gradient(ellipse 50% 60% at 50% 0%, rgba(0,0,0,0.6), transparent 75%)" }}
+              />
               <div className="tex-plaster absolute inset-0 opacity-90 mix-blend-multiply" />
               {/* reflection */}
               <div
@@ -123,7 +128,12 @@ export function Journey() {
                   height: "calc(var(--door-h) * 0.6)",
                   backgroundImage: DOOR,
                   backgroundPosition: "50% 100%",
-                  ...fade("linear-gradient(to top, black, transparent 75%)"),
+                  maskImage:
+                    "linear-gradient(to top, black, transparent 75%), linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
+                  WebkitMaskImage:
+                    "linear-gradient(to top, black, transparent 75%), linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
+                  maskComposite: "intersect",
+                  WebkitMaskComposite: "source-in",
                 }}
               />
               {/* light from the open doorway, spilling across the stone */}
@@ -174,10 +184,23 @@ export function Journey() {
                 <div className="door-panel left" style={{ backgroundImage: DOOR, backgroundSize: "200% 100%", backgroundPosition: "0% 0%" }} />
                 <div className="door-panel right" style={{ backgroundImage: DOOR, backgroundSize: "200% 100%", backgroundPosition: "100% 0%" }} />
               </div>
-              <div className="absolute inset-0 bg-cover" style={{ backgroundImage: DOOR, ...FRAME_MASK }} />
+              <div className="absolute inset-0" style={fade("linear-gradient(to right, transparent, black 13%, black 87%, transparent)")}>
+                <div className="absolute inset-0" style={fade("linear-gradient(to bottom, transparent, black 11%)")}>
+                  <div className="absolute inset-0 bg-cover" style={{ backgroundImage: DOOR, ...FRAME_MASK }} />
+                  {/* the light falls on the door from the front: darker at the top and edges */}
+                  <div
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      opacity: "calc(1 - var(--cE))",
+                      background:
+                        "linear-gradient(to bottom, rgba(14,5,2,0.55), transparent 30%, transparent 75%, rgba(14,5,2,0.3)), radial-gradient(ellipse 70% 60% at 50% 60%, transparent 55%, rgba(14,5,2,0.35))",
+                    }}
+                  />
+                </div>
+              </div>
               {/* turmeric gadapa with kumkum bottu, the Telugu threshold */}
               <div
-                className="gadapa absolute left-[-3%] right-[-3%] top-full flex h-[2.2%] items-center justify-around"
+                className="gadapa absolute left-[4%] right-[4%] top-full flex h-[1.8%] items-center justify-around"
                 aria-hidden
               >
                 {Array.from({ length: 9 }, (_, i) => (
@@ -193,15 +216,6 @@ export function Journey() {
             style={{
               opacity: "calc(1 - var(--dE))",
               background: "radial-gradient(ellipse 75% 70% at 50% 52%, transparent 45%, rgba(8,2,1,0.75) 100%)",
-            }}
-          />
-
-          {/* scrim over the gopuram so its words read */}
-          <div
-            className="beat-scrim pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to bottom, rgba(26,4,4,0.82) 0%, rgba(26,4,4,0.5) 32%, rgba(26,4,4,0.04) 58%, rgba(26,4,4,0.3) 100%)",
             }}
           />
 
@@ -230,36 +244,20 @@ export function Journey() {
             className="beat-a pointer-events-none absolute inset-x-0 top-16 flex flex-col items-center justify-center px-4 text-center"
             style={{ height: `calc(${doorTop} - 64px)` }}
           >
-            <p lang="te" className="telugu text-23 text-zari-light">
+            <p lang="te" className="telugu flex items-center gap-3 text-23 text-zari-light">
+              <span aria-hidden className="h-px w-10 bg-gradient-to-r from-transparent to-zari/70" />
               శుభ వివాహం
+              <span aria-hidden className="h-px w-10 bg-gradient-to-l from-transparent to-zari/70" />
             </p>
-            <h1 id="hero-names" className="display text-72 leading-none text-ivory">
-              <span aria-hidden>{SITE.hashtag}</span>
+            <h1 id="hero-names" className="monogram mt-2 leading-none">
+              <span aria-hidden>
+                <span className="monogram-hash">#</span>VD
+              </span>
               <span className="sr-only">
                 {SITE.groom.short} &amp; {SITE.bride.short}’s wedding
               </span>
             </h1>
-            <p className="scroll-hint kicker mt-3 text-ivory/80">Scroll to open the doors ↓</p>
-          </div>
-
-          {/* over the gopuram */}
-          <div aria-hidden className="beat-e pointer-events-none absolute inset-x-0 top-[12svh] flex flex-col items-center px-6 text-center text-ivory">
-            <p className="display text-54 sm:text-72">
-              {SITE.groom.short} <span className="italic text-zari-light">&amp;</span>{" "}
-              <span className="whitespace-nowrap">{SITE.bride.short}</span>
-            </p>
-            <p className="kicker mt-4 text-zari-light">
-              <span lang="te" className="telugu mr-2 text-23 normal-case tracking-normal">
-                {MUHURTHAM.teluguTitle}
-              </span>
-              {MUHURTHAM.title}
-            </p>
-            <p className="mt-2 text-23">
-              <span className="whitespace-nowrap">{MUHURTHAM.displayDate}</span>
-              <span aria-hidden> · </span>
-              <span className="whitespace-nowrap">{MUHURTHAM.displayTime}</span>
-            </p>
-            <p className="kicker mt-1 text-zari-light">{MUHURTHAM.city}</p>
+            <p className="scroll-hint mt-4 text-13 tracking-[0.2em] text-ivory/70 uppercase">Scroll to open the doors</p>
           </div>
 
           {/* under the garlands, on the soft-focus flowers */}

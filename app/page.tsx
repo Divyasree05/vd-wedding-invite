@@ -1,6 +1,5 @@
 import { SiteNav } from "@/components/SiteNav";
 import { Journey } from "@/components/journey/Journey";
-import { Countdown } from "@/components/Countdown";
 import { Events } from "@/components/Events";
 import { Families } from "@/components/Families";
 import { Rsvp } from "@/components/Rsvp";
@@ -21,13 +20,16 @@ export default function Home() {
       <SiteNav />
       <main>
         <Journey />
-        <Countdown />
-        <Events />
-        <PattuBorder height={30} />
-        <Families />
-        <PattuBorder height={30} />
-        <Rsvp />
-        <Gallery />
+        {/* the page itself slides up over the end of the film as it folds away */}
+        <div className="sandal-silk relative z-10 -mt-[14svh] overflow-hidden rounded-t-[32px] shadow-[0_-24px_60px_rgba(0,0,0,0.45)]">
+          <PattuBorder height={30} />
+          <Events />
+          <PattuBorder height={30} />
+          <Families />
+          <PattuBorder height={30} />
+          <Rsvp />
+          <Gallery />
+        </div>
       </main>
       <Footer />
     </>

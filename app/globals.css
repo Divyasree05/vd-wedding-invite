@@ -269,7 +269,6 @@ body {
   --c: clamp(0, (var(--p) - 0.06) / 0.2, 1);   /* the doors swing open        */
   --d: clamp(0, (var(--p) - 0.16) / 0.32, 1);  /* the camera walks through    */
   --k: clamp(0, (var(--p) - 0.3) / 0.6, 1);    /* drifting toward the gopuram */
-  --e: clamp(0, (var(--p) - 0.46) / 0.1, 1);   /* names + muhurtham appear    */
   --g: clamp(0, (var(--p) - 0.66) / 0.14, 1);  /* the garlands melt in        */
   --f: clamp(0, (var(--p) - 0.76) / 0.08, 1);  /* the families' blessing      */
   --z: clamp(0, (var(--p) - 0.9) / 0.1, 1);    /* the film folds into a card  */
@@ -306,9 +305,6 @@ body {
   transform-origin: 50% var(--door-cy);
   transform: scale(var(--S));
   will-change: transform;
-}
-.door-set {
-  filter: drop-shadow(0 1.4svh 2svh rgba(16, 2, 2, 0.6));
 }
 .doorway {
   position: absolute;
@@ -358,8 +354,24 @@ body {
   transform-origin: 50% 30%;
   transform: scale(calc(1.14 - 0.14 * var(--gE)));
 }
-.beat-scrim {
-  opacity: calc(var(--e) * (1 - var(--gE)));
+/* the opening monogram: zari-gold lettering with a soft glow */
+.monogram {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 30, "opsz" 144;
+  font-weight: 300;
+  font-size: clamp(4.5rem, 14vw, 8rem);
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #f8e3a3 0%, #d4a64a 55%, #9c7426 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 18px rgba(212, 166, 74, 0.28));
+}
+.monogram-hash {
+  font-style: italic;
+  font-weight: 200;
+  opacity: 0.6;
+  margin-right: 0.04em;
 }
 .gadapa {
   background: linear-gradient(to bottom, #f7d266, #d99c1e 60%, #a86f0c);
@@ -368,10 +380,6 @@ body {
 .beat-a {
   opacity: calc(1 - var(--a));
   transform: translateY(calc(-6svh * var(--a)));
-}
-.beat-e {
-  opacity: calc(var(--e) * (1 - var(--gE)));
-  transform: translateY(calc(3svh * (1 - var(--e)) - 4svh * var(--gE)));
 }
 .beat-g {
   opacity: var(--gE);

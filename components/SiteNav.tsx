@@ -69,9 +69,7 @@ export function SiteNav() {
             <span aria-hidden className="hamburger-bar" />
             <span aria-hidden className="hamburger-bar" />
           </button>
-          <a href="#top" className="display text-23 tracking-wide text-zari" aria-label="Back to the top">
-            {SITE.hashtag}
-          </a>
+          <span aria-hidden />
           <div className="flex items-center gap-2 justify-self-end">
             <MusicButton />
             <a
