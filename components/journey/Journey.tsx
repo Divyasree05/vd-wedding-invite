@@ -4,39 +4,80 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { SITE } from "@/config/site";
 import { Muggu } from "../Muggu";
 
-const abs = (s: CSSProperties): CSSProperties => ({ position: "absolute", ...s });
+/* ------------------------------------------------------------------ *
+ * The entrance is ONE photograph (public/journey/arch.webp): a brass-
+ * studded double door in a carved green arch, with its real walls, vault
+ * and marble step. The two door leaves are cut out of that same photo
+ * and swing open; the rest of the photo stays as it is.
+ *
+ * The photo sits in a box with its own aspect ratio, sized and placed so
+ * the door centre lands at (50vw, --door-cy). Everything below is in
+ * fractions of that box, measured from the photo:
+ *   leaves: x 0.372–0.628 (seam at 0.5), y 0.494–0.861, cusped arch top.
+ * ------------------------------------------------------------------ */
+const L = { x0: 0.372, x1: 0.628, y0: 0.494, y1: 0.861 };
+const LW = L.x1 - L.x0;
+const LH = L.y1 - L.y0;
 
-/* The door photo (public/journey/door.webp, 2:3) is a carved double door:
- * the leaves sit inside an arched moulding, meeting at the centre seam.
- * LEAVES traces that arch in the photo's own 0–1 coordinates; the frame is
- * the photo with the leaves cut out, the leaves are the photo split at the
- * seam. Masks are SVG data URIs stretched to the box, so they scale freely. */
-const LEAVES =
-  "M0.05 1 L0.05 0.25 C0.05 0.17 0.12 0.16 0.16 0.12 C0.2 0.08 0.3 0.066 0.5 0.066 C0.7 0.066 0.8 0.08 0.84 0.12 C0.88 0.16 0.95 0.17 0.95 0.25 L0.95 1 Z";
-const mask = (d: string, evenodd = false) =>
-  `url("data:image/svg+xml;utf8,${encodeURIComponent(
+// The left half of the leaves' outline (box fractions), from the bottom-left
+// corner up the side and over the cusped arch to the top of the seam.
+const HALF: [number, number][][] = [
+  [[0.372, 0.861]],
+  [[0.372, 0.56]],
+  [[0.372, 0.535], [0.385, 0.53], [0.39, 0.522]],
+  [[0.395, 0.512], [0.41, 0.506], [0.42, 0.506]],
+  [[0.44, 0.506], [0.455, 0.497], [0.47, 0.497]],
+  [[0.485, 0.497], [0.495, 0.494], [0.5, 0.494]],
+];
+
+/** The leaves outline as an SVG path, in box fractions or (local) in leaf-bbox fractions. */
+function leavesPath(local: boolean): string {
+  const t = ([x, y]: [number, number]) =>
+    local ? `${((x - L.x0) / LW).toFixed(4)} ${((y - L.y0) / LH).toFixed(4)}` : `${x} ${y}`;
+  const mirror = ([x, y]: [number, number]): [number, number] => [1 - x, y];
+  let d = `M${t(HALF[0][0])} L${t(HALF[1][0])}`;
+  for (const seg of HALF.slice(2)) d += ` C${seg.map(t).join(" ")}`;
+  // back down the right side: mirror the curves in reverse order
+  const rev = HALF.slice(1).reverse();
+  for (let i = 0; i < rev.length - 1; i++) {
+    const from = rev[i];
+    const to = rev[i + 1];
+    if (from.length === 3) d += ` C${[from[1], from[0], to[to.length - 1]].map(mirror).map(t).join(" ")}`;
+  }
+  d += ` L${t(mirror(HALF[0][0]))} Z`;
+  return d;
+}
+
+const svgMask = (d: string, evenodd = false): CSSProperties => {
+  const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(
     `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'><path ${evenodd ? "fill-rule='evenodd' " : ""}d='${d}'/></svg>`,
   )}")`;
-const masked = (m: string): CSSProperties => ({
-  maskImage: m,
-  WebkitMaskImage: m,
-  maskSize: "100% 100%",
-  WebkitMaskSize: "100% 100%",
-  maskRepeat: "no-repeat",
-  WebkitMaskRepeat: "no-repeat",
-});
-const LEAVES_MASK = masked(mask(LEAVES));
-const FRAME_MASK = masked(mask(`M0 0 H1 V1 H0 Z ${LEAVES}`, true));
+  return {
+    maskImage: url,
+    WebkitMaskImage: url,
+    maskSize: "100% 100%",
+    WebkitMaskSize: "100% 100%",
+    maskRepeat: "no-repeat",
+    WebkitMaskRepeat: "no-repeat",
+  };
+};
+const LEAVES_MASK = svgMask(leavesPath(true));
+const FRAME_MASK = svgMask(`M0 0 H1 V1 H0 Z ${leavesPath(false)}`, true);
 const fade = (g: string): CSSProperties => ({ maskImage: g, WebkitMaskImage: g });
 
-const DOOR = "url(/journey/door.webp)";
+const ARCH = "url(/journey/arch.webp)";
+/** A leaf of the door: the same photo, scaled and offset so it lines up exactly. */
+const leafBg = (left: number): CSSProperties => ({
+  backgroundImage: ARCH,
+  backgroundSize: `${(100 / (LW / 2)).toFixed(3)}% ${(100 / LH).toFixed(3)}%`,
+  backgroundPosition: `${((left / (1 - LW / 2)) * 100).toFixed(3)}% ${((L.y0 / (1 - LH)) * 100).toFixed(3)}%`,
+});
 
 /**
- * The opening film, from real photographs. Scrolling walks the guest from
- * the doorstep (a carved door glowing in a dark entrance, rice-flour muggu
- * on the stone), through the doors as they swing open, into a stone temple
- * doorway that looks down to the gopuram, and among marigold-and-jasmine
- * garlands. One variable (--p) drives everything; see `.journey` in globals.css.
+ * The opening film, from real photographs. Scrolling opens the door of a
+ * carved arch, walks through into a stone temple doorway that looks down to
+ * the gopuram, and ends among marigold-and-jasmine garlands. One variable
+ * (--p) drives everything; see `.journey` in globals.css.
  */
 export function Journey() {
   const ref = useRef<HTMLElement>(null);
@@ -48,20 +89,22 @@ export function Journey() {
       el.dataset.static = "true";
       return;
     }
-    const set = el.querySelector<HTMLElement>(".door-set");
+    const box = el.querySelector<HTMLElement>(".arch-box");
     const stageEl = el.querySelector<HTMLElement>(".journey-stage");
     let raf = 0;
 
     const measure = () => {
-      if (!set || !stageEl) return;
+      if (!box || !stageEl) return;
       // offset sizes ignore the camera transform
-      const w = set.offsetWidth * 0.9; // the leaves, not the moulding
-      const h = set.offsetHeight;
-      const cy = set.offsetTop + h / 2;
+      const bw = box.offsetWidth;
+      const bh = box.offsetHeight;
+      const w = bw * LW;
+      const h = bh * LH;
+      const cy = box.offsetTop + bh * (L.y0 + LH / 2);
       const vw = stageEl.offsetWidth;
       const vh = stageEl.offsetHeight;
       // how far the camera must push for the open doorway to cover the screen
-      const need = Math.max(vw / w, (2 * cy) / h, (2 * (vh - cy)) / h) * 1.25;
+      const need = Math.max(vw / w, (2 * cy) / h, (2 * (vh - cy)) / h) * 1.2;
       el.style.setProperty("--s-end", need.toFixed(3));
     };
     const update = () => {
@@ -90,65 +133,47 @@ export function Journey() {
     };
   }, []);
 
-  const doorTop = "calc(var(--door-cy) - var(--door-h) / 2)";
-  const doorBottom = "calc(var(--door-cy) + var(--door-h) / 2)";
-
   return (
     <section ref={ref} id="top" className="journey" aria-labelledby="hero-names">
       <div className="journey-stage">
         <div className="stage-inner">
           {/* ---------- the entrance (this whole layer is the camera) ---------- */}
           <div className="house">
-            {/* the dark entrance around the door: the door's own light, softly spread */}
-            <div className="absolute inset-0 scale-110 bg-cover bg-center" style={{ backgroundImage: "url(/journey/door-ambient.webp)" }} />
-            <div className="tex-plaster absolute inset-0 opacity-70 mix-blend-multiply" />
-            <div
-              className="glow absolute inset-0 mix-blend-screen"
-              style={{
-                background:
-                  "radial-gradient(ellipse 30% 45% at 50% 48%, rgba(255,186,110,0.16), transparent 70%), radial-gradient(ellipse 18% 30% at 18% 78%, rgba(255,170,80,0.12), transparent 70%), radial-gradient(ellipse 18% 30% at 82% 78%, rgba(255,170,80,0.12), transparent 70%)",
-              }}
-            />
-            {/* polished stone floor: the door reflected in it, the muggu poured on it */}
-            <div style={abs({ left: 0, right: 0, top: doorBottom, bottom: 0 })} className="overflow-hidden">
+            {/* the same photograph, blurred, extends the scene on wide screens */}
+            <div className="absolute inset-0 scale-110 bg-cover bg-center" style={{ backgroundImage: "url(/journey/arch-ambient.webp)" }} />
+
+            <div className="arch-box">
+              {/* the photograph with the door leaves cut out; its sides melt into the blur */}
+              <div className="absolute inset-0" style={fade("linear-gradient(to right, transparent, black 14%, black 86%, transparent)")}>
+                <div className="absolute inset-0 bg-cover" style={{ backgroundImage: ARCH, ...FRAME_MASK }} />
+              </div>
+
+              {/* the doorway: what's behind it, and the two leaves that open */}
               <div
-                className="absolute inset-0"
-                style={{ background: "linear-gradient(to bottom, rgba(42,19,13,0), #24100a 18%, #170907 70%, #0f0504)" }}
-              />
-              <div
-                className="absolute left-1/2 top-0 h-[22%] -translate-x-1/2"
-                style={{ width: "calc(var(--door-w) * 1.3)", background: "radial-gradient(ellipse 50% 60% at 50% 0%, rgba(0,0,0,0.6), transparent 75%)" }}
-              />
-              <div className="tex-plaster absolute inset-0 opacity-90 mix-blend-multiply" />
-              {/* reflection */}
-              <div
-                className="absolute left-1/2 top-0 -translate-x-1/2 -scale-y-100 bg-cover opacity-30 blur-[1.5px]"
+                className="doorway"
                 style={{
-                  width: "var(--door-w)",
-                  height: "calc(var(--door-h) * 0.6)",
-                  backgroundImage: DOOR,
-                  backgroundPosition: "50% 100%",
-                  maskImage:
-                    "linear-gradient(to top, black, transparent 75%), linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
-                  WebkitMaskImage:
-                    "linear-gradient(to top, black, transparent 75%), linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
-                  maskComposite: "intersect",
-                  WebkitMaskComposite: "source-in",
+                  left: `${L.x0 * 100}%`,
+                  top: `${L.y0 * 100}%`,
+                  width: `${LW * 100}%`,
+                  height: `${LH * 100}%`,
+                  ...LEAVES_MASK,
                 }}
-              />
-              {/* light from the open doorway, spilling across the stone */}
+              >
+                <div className="interior">
+                  {/* the stone temple doorway looking down to the gopuram */}
+                  <div
+                    className="gopuram absolute inset-0 bg-cover"
+                    style={{ backgroundImage: "url(/journey/gopuram.webp)", backgroundPosition: "50% 46%" }}
+                  />
+                </div>
+                <div className="door-panel left" style={leafBg(L.x0)} />
+                <div className="door-panel right" style={leafBg(0.5)} />
+              </div>
+
+              {/* a muggu poured in kumkum-red powder on the marble step */}
               <div
-                className="absolute left-1/2 top-0 h-full -translate-x-1/2 mix-blend-screen"
-                style={{
-                  width: "calc(var(--door-w) * 2.4)",
-                  opacity: "var(--cE)",
-                  background:
-                    "radial-gradient(ellipse 50% 90% at 50% 0%, rgba(255,226,170,0.6), rgba(255,200,120,0.14) 55%, transparent 75%)",
-                }}
-              />
-              <div
-                className="absolute left-1/2 -translate-x-1/2 origin-top scale-y-[0.36]"
-                style={{ top: "calc(var(--floor) * 0.2)", width: "min(86vw, calc(var(--floor) * 3))" }}
+                className="absolute left-1/2 -translate-x-1/2 origin-top scale-y-[0.34]"
+                style={{ top: `${(L.y1 + 0.012) * 100}%`, width: "34%" }}
               >
                 <Muggu
                   cols={4}
@@ -160,64 +185,44 @@ export function Journey() {
                   drawMs={3200}
                   drawDelayMs={500}
                   className="h-auto w-full"
-                  lineColor="#f6f1e6"
-                  dotColor="#f6f1e6"
+                  lineColor="#a0182a"
+                  dotColor="#a0182a"
                   strokeWidth={4.2}
-                  label="A muggu poured in rice flour at the doorstep, one unbroken line"
+                  label="A muggu poured in kumkum-red powder on the doorstep, one unbroken line"
                 />
-              </div>
-            </div>
-
-            {/* ---------- the door: frame + two leaves, one photograph ---------- */}
-            <div
-              className="door-set"
-              style={abs({ left: "50%", translate: "-50% 0", top: doorTop, width: "var(--door-w)", height: "var(--door-h)" })}
-            >
-              <div className="doorway" style={LEAVES_MASK}>
-                <div className="interior">
-                  {/* the stone temple doorway looking down to the gopuram */}
-                  <div
-                    className="gopuram absolute inset-0 bg-cover"
-                    style={{ backgroundImage: "url(/journey/gopuram.webp)", backgroundPosition: "50% 46%" }}
-                  />
-                </div>
-                <div className="door-panel left" style={{ backgroundImage: DOOR, backgroundSize: "200% 100%", backgroundPosition: "0% 0%" }} />
-                <div className="door-panel right" style={{ backgroundImage: DOOR, backgroundSize: "200% 100%", backgroundPosition: "100% 0%" }} />
-              </div>
-              <div className="absolute inset-0" style={fade("linear-gradient(to right, transparent, black 13%, black 87%, transparent)")}>
-                <div className="absolute inset-0" style={fade("linear-gradient(to bottom, transparent, black 11%)")}>
-                  <div className="absolute inset-0 bg-cover" style={{ backgroundImage: DOOR, ...FRAME_MASK }} />
-                  {/* the light falls on the door from the front: darker at the top and edges */}
-                  <div
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                      opacity: "calc(1 - var(--cE))",
-                      background:
-                        "linear-gradient(to bottom, rgba(14,5,2,0.55), transparent 30%, transparent 75%, rgba(14,5,2,0.3)), radial-gradient(ellipse 70% 60% at 50% 60%, transparent 55%, rgba(14,5,2,0.35))",
-                    }}
-                  />
-                </div>
-              </div>
-              {/* turmeric gadapa with kumkum bottu, the Telugu threshold */}
-              <div
-                className="gadapa absolute left-[4%] right-[4%] top-full flex h-[1.8%] items-center justify-around"
-                aria-hidden
-              >
-                {Array.from({ length: 9 }, (_, i) => (
-                  <span key={i} className="block aspect-square h-[52%] rounded-full bg-kumkum shadow-[inset_0_-1px_1px_rgba(0,0,0,0.4)]" />
-                ))}
               </div>
             </div>
           </div>
 
-          {/* entrance vignette; lifts as we step inside */}
+          {/* a soft dark veil at the top so the words read over the vault */}
           <div
-            className="pointer-events-none absolute inset-0"
+            className="beat-a pointer-events-none absolute inset-0"
             style={{
-              opacity: "calc(1 - var(--dE))",
-              background: "radial-gradient(ellipse 75% 70% at 50% 52%, transparent 45%, rgba(8,2,1,0.75) 100%)",
+              background:
+                "radial-gradient(ellipse 46% 20% at 50% calc((var(--door-cy) - var(--door-h) / 2 + 64px) / 2), rgba(6,10,6,0.72), transparent 72%), linear-gradient(to bottom, rgba(6,10,6,0.65) 0%, rgba(6,10,6,0.3) 30%, transparent 48%)",
             }}
           />
+
+          {/* ---------- words (never scaled) ---------- */}
+          <div
+            className="beat-a pointer-events-none absolute inset-x-0 top-16 flex flex-col items-center justify-center px-4 text-center"
+            style={{ height: "calc(var(--door-cy) - var(--door-h) / 2 - 64px)" }}
+          >
+            <p lang="te" className="telugu flex items-center gap-3 text-23 text-zari-light">
+              <span aria-hidden className="h-px w-10 bg-gradient-to-r from-transparent to-zari/70" />
+              శుభ వివాహం
+              <span aria-hidden className="h-px w-10 bg-gradient-to-l from-transparent to-zari/70" />
+            </p>
+            <h1 id="hero-names" className="monogram mt-2 leading-none">
+              <span aria-hidden>
+                <span className="monogram-hash">#</span>VD
+              </span>
+              <span className="sr-only">
+                {SITE.groom.short} &amp; {SITE.bride.short}’s wedding
+              </span>
+            </h1>
+            <p className="scroll-hint mt-3 text-13 uppercase tracking-[0.2em] text-ivory/80">Scroll to open the doors</p>
+          </div>
 
           {/* ---------- the garlands: where the walk ends ---------- */}
           <div className="garlands pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
@@ -237,27 +242,6 @@ export function Journey() {
               className="absolute inset-0"
               style={{ background: "linear-gradient(to bottom, transparent 35%, rgba(28,6,4,0.55) 62%, rgba(28,6,4,0.78) 100%)" }}
             />
-          </div>
-
-          {/* ---------- words (never scaled) ---------- */}
-          <div
-            className="beat-a pointer-events-none absolute inset-x-0 top-16 flex flex-col items-center justify-center px-4 text-center"
-            style={{ height: `calc(${doorTop} - 64px)` }}
-          >
-            <p lang="te" className="telugu flex items-center gap-3 text-23 text-zari-light">
-              <span aria-hidden className="h-px w-10 bg-gradient-to-r from-transparent to-zari/70" />
-              శుభ వివాహం
-              <span aria-hidden className="h-px w-10 bg-gradient-to-l from-transparent to-zari/70" />
-            </p>
-            <h1 id="hero-names" className="monogram mt-2 leading-none">
-              <span aria-hidden>
-                <span className="monogram-hash">#</span>VD
-              </span>
-              <span className="sr-only">
-                {SITE.groom.short} &amp; {SITE.bride.short}’s wedding
-              </span>
-            </h1>
-            <p className="scroll-hint mt-4 text-13 tracking-[0.2em] text-ivory/70 uppercase">Scroll to open the doors</p>
           </div>
 
           {/* under the garlands, on the soft-focus flowers */}

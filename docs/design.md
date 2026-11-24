@@ -11,6 +11,15 @@ Approved by Sai, Nov 23, 2026. Sources: the reel research PDF (17 invite reels) 
 DiVa is dark peacock-teal + antique gold + maroon, Cormorant/EB Garamond, an intro gate,
 mandala, falling petals. DIVI uses none of those: a kumkum-silk ground (not dark teal), no gate, no petals.
 
+## v6 (Nov 24, 2026): the entrance is one real photograph
+The cut-out door never sat right on an invented background, so the opening is now a single photo of
+a brass-studded double door in a carved green arch with its real walls, vault and marble step
+(Unsplash rMMN2xAbTWc; green + gold echo the Kanjeevaram border). The two leaves are cut from the
+same photo (traced: x 0.372–0.628, y 0.494–0.861, cusped arch) and swing open in place; the camera
+then walks through into the gopuram. A kumkum-red rice-flour muggu sits on the marble step. On wide
+screens a blurred copy of the photo continues it at the sides. #VD is smaller and stands on a soft
+dark veil over the vault so it reads. The countdown lives in the footer.
+
 ## v5 (Nov 24, 2026): the door blends in; cooler transitions
 - Doorstep: no more silk wall behind the photo. The door now glows in a dark entrance made from its
   own light (a blurred, darkened copy of the photo), stands on polished stone that reflects it, with

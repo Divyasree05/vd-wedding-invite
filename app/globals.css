@@ -258,11 +258,13 @@ body {
 .journey {
   --p: 0;
   --s-end: 3;
-  /* house geometry, in viewport units; the door photo is 2:3 */
-  --floor: 15svh;
-  --door-h: 52svh;
-  --door-w: calc(var(--door-h) * 2 / 3);
-  --door-cy: calc(100svh - var(--floor) - var(--door-h) / 2);
+  /* geometry: the arch photo (aspect 0.7866) sized so it always covers the
+     screen, placed so the door's centre sits at (50vw, --door-cy) */
+  --door-cy: 62svh;
+  --box-h: 125svh;
+  --box-w: calc(var(--box-h) * 0.7866);
+  --door-h: calc(var(--box-h) * 0.367);
+  --door-w: calc(var(--box-w) * 0.256);
 
   /* beats */
   --a: clamp(0, (var(--p) - 0.02) / 0.08, 1);  /* doorstep words leave        */
@@ -306,9 +308,16 @@ body {
   transform: scale(var(--S));
   will-change: transform;
 }
+.arch-box {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: calc(var(--door-cy) - 0.6775 * var(--box-h));
+  width: var(--box-w);
+  height: var(--box-h);
+}
 .doorway {
   position: absolute;
-  inset: 0;
   overflow: hidden;
   perspective: calc(var(--door-h) * 1.8);
 }
@@ -359,7 +368,7 @@ body {
   font-family: var(--font-display);
   font-variation-settings: "SOFT" 30, "opsz" 144;
   font-weight: 300;
-  font-size: clamp(4.5rem, 14vw, 8rem);
+  font-size: clamp(3.25rem, 9vw, 5rem);
   letter-spacing: 0.02em;
   background: linear-gradient(180deg, #f8e3a3 0%, #d4a64a 55%, #9c7426 100%);
   -webkit-background-clip: text;
@@ -400,19 +409,6 @@ body {
   to { opacity: 1; }
 }
 
-@media (min-width: 768px) {
-  .journey {
-    --floor: 14svh;
-    --door-h: 58svh;
-  }
-}
-/* short landscape screens (small laptops): a smaller door leaves room for the names */
-@media (min-width: 768px) and (max-height: 820px) {
-  .journey {
-    --floor: 12svh;
-    --door-h: 52svh;
-  }
-}
 
 /* ============================================================= *
  *  Section transitions — scroll-driven (no JS). Where a browser
