@@ -31,25 +31,29 @@ export function Countdown() {
   const p = left === null ? null : parts(left);
   const cells = p
     ? [
-        { n: p.days, label: p.days === 1 ? "day" : "days" },
-        { n: p.hours, label: p.hours === 1 ? "hour" : "hours" },
-        { n: p.minutes, label: p.minutes === 1 ? "minute" : "minutes" },
+        { n: String(p.days), label: p.days === 1 ? "day" : "days" },
+        { n: String(p.hours), label: p.hours === 1 ? "hour" : "hours" },
+        { n: String(p.minutes), label: p.minutes === 1 ? "minute" : "minutes" },
       ]
-    : null;
+    : [
+        { n: "–", label: "days" },
+        { n: "–", label: "hours" },
+        { n: "–", label: "minutes" },
+      ];
 
   return (
-    <section aria-label="Countdown" className="border-b border-line bg-surface">
+    <section aria-label="Countdown" className="bg-kumkum-deep">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p className="kicker text-ink-soft">Counting down to the Pelli Muhurtham</p>
+        <p className="kicker text-zari-light">Counting down to the Pelli Muhurtham</p>
         {left !== null && left <= 0 ? (
-          <p className="display text-30 text-terracotta">Today we celebrate.</p>
+          <p className="display text-30 text-zari">Today we celebrate.</p>
         ) : (
-          <dl className="flex gap-8" aria-live="off">
-            {(cells ?? [{ n: "–", label: "days" }, { n: "–", label: "hours" }, { n: "–", label: "minutes" }]).map((c) => (
+          <dl className="flex gap-8">
+            {cells.map((c) => (
               <div key={c.label} className="flex items-baseline gap-2">
                 <dt className="sr-only">{c.label}</dt>
-                <dd className="display text-40 tabular-nums text-ink">{c.n}</dd>
-                <span aria-hidden className="text-13 text-ink-soft">
+                <dd className="display text-40 tabular-nums text-zari">{c.n}</dd>
+                <span aria-hidden className="text-13 text-ivory/85">
                   {c.label}
                 </span>
               </div>

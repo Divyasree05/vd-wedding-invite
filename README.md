@@ -1,7 +1,8 @@
 # DiVi — Vineeth & Divya Sree's wedding invitation
 
-A one-page invitation and RSVP site: "Muggu at sunrise". A white sikku muggu,
-drawn as one unbroken line, opens the page; the Pelli Muhurtham (Fri 12 Feb 2027,
+A one-page invitation and RSVP site in Kanjeevaram-silk colours. It opens with an illustrated
+scroll journey (a Telugu doorstep with a muggu drawing itself, the toranam, doors opening into
+the pelli mandapam); the Pelli Muhurtham (Fri 12 Feb 2027,
 11:15 AM) and Reception (Sat 13 Feb 2027, 6:00 PM) in Dallas; both families; an
 RSVP form; photos. Design decisions: [docs/design.md](docs/design.md).
 

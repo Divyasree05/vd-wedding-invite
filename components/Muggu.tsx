@@ -35,7 +35,7 @@ export function Muggu({
   cols,
   rows,
   size,
-  lineColor = "var(--color-rice)",
+  lineColor = "var(--color-ivory)",
   dotColor = "var(--color-turmeric)",
   strokeWidth = 2.4,
   diamond = false,
@@ -94,6 +94,11 @@ export function Muggu({
       aria-label={label}
       aria-hidden={label ? undefined : true}
       style={{ "--draw-ms": `${drawMs}ms`, "--draw-delay": `${drawDelayMs}ms`, maxWidth: "100%", height: "auto" } as CSSProperties}
+      // Once drawn, drop the dash trick entirely: a scaled pathLength dash
+      // can render with gaps in some browsers.
+      onAnimationEnd={(e) => {
+        if (e.animationName === "draw") setState("done");
+      }}
     >
       <g transform={`translate(${tx} ${ty})${diamond ? ` rotate(45 ${w / 2} ${h / 2})` : ""}`}>
         {m.loops.map((loop, i) => (

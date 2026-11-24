@@ -1,23 +1,22 @@
 import { Muggu } from "./Muggu";
 import { Rise } from "./Rise";
 
-/** Section heading with its own small muggu that draws once in view. Left-aligned by default. */
+/** Section heading with its own small muggu that draws once in view. */
 export function SectionHead({
   id,
   kicker,
   title,
-  telugu,
   align = "left",
-  tone = "ground",
+  tone = "silk",
 }: {
   id: string;
   kicker: string;
   title: string;
-  telugu?: string;
   align?: "left" | "right";
-  tone?: "ground" | "terracotta";
+  /** silk = on the kumkum body; paper = on an ivory card */
+  tone?: "silk" | "paper";
 }) {
-  const onDark = tone === "terracotta";
+  const silk = tone === "silk";
   return (
     <div className={`flex items-end gap-4 ${align === "right" ? "flex-row-reverse text-right" : ""}`}>
       <Muggu
@@ -29,20 +28,13 @@ export function SectionHead({
         drawMs={1200}
         drawDelayMs={100}
         strokeWidth={3.2}
-        lineColor={onDark ? "var(--color-rice)" : "var(--color-terracotta)"}
-        dotColor="var(--color-turmeric)"
+        lineColor={silk ? "var(--color-zari)" : "var(--color-kumkum)"}
+        dotColor={silk ? "var(--color-ivory)" : "var(--color-turmeric)"}
         className="shrink-0"
       />
       <Rise>
-        <p className={`kicker ${onDark ? "text-rice" : "text-terracotta"}`}>
-          {kicker}
-          {telugu ? (
-            <span lang="te" className="telugu ml-2 text-17 normal-case tracking-normal">
-              {telugu}
-            </span>
-          ) : null}
-        </p>
-        <h2 id={id} className={`display mt-1 text-40 sm:text-54 ${onDark ? "text-rice" : "text-ink"}`}>
+        <p className={`kicker ${silk ? "text-zari-light" : "text-kumkum"}`}>{kicker}</p>
+        <h2 id={id} className={`display mt-1 text-40 sm:text-54 ${silk ? "text-ivory" : "text-ink"}`}>
           {title}
         </h2>
       </Rise>

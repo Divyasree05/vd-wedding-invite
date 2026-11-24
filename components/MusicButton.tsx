@@ -37,13 +37,13 @@ export function MusicButton() {
       type="button"
       onClick={toggle}
       aria-pressed={playing}
-      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-17 text-ink-soft transition-colors hover:text-ink"
+      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-zari/50 px-4 text-17 text-ivory/85 transition-colors hover:text-ivory"
     >
       <span aria-hidden className="inline-flex h-4 items-end gap-[3px]">
         {[0, 1, 2].map((i) => (
           <span
             key={i}
-            className="w-[3px] rounded-full bg-terracotta"
+            className="w-[3px] rounded-full bg-zari"
             style={{ height: playing ? `${[10, 16, 7][i]}px` : "4px", transition: "height 300ms" }}
           />
         ))}

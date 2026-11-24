@@ -9,46 +9,34 @@ Approved by Sai, Nov 23, 2026. Sources: the reel research PDF (17 invite reels) 
 
 ## Must not look like DiVa
 DiVa is dark peacock-teal + antique gold + maroon, Cormorant/EB Garamond, an intro gate,
-mandala, falling petals. DIVI uses none of those: light, bright, morning; no gate; no petals.
+mandala, falling petals. DIVI uses none of those: a kumkum-silk ground (not dark teal), no gate, no petals.
 
-## Theme: "Muggu at sunrise"
-A white rice-flour muggu (sikku kolam) drawn as ONE continuous line around a dot grid — the
-single unbroken line is the metaphor. It draws itself once on load (the one big motion moment).
-Section ornaments are small muggu that draw once when they enter view.
+## Theme v2 (Nov 23, 2026): "Kanjeevaram pattu" + an illustrated scroll journey
+Sai: v1 ("Muggu at sunrise", terracotta) was "nice but basic"; wanted grander Telugu colours and an
+immersive site "close to demos.riwaaz.in/rameswaram but not that much". Riwaaz scrubs ~90 video frames
+on a canvas; DIVI does the same *feeling* with hand-drawn SVG layers (no AI or stock footage).
 
-### Tokens (the whole system — nothing outside it)
-- Colour, 60/30/10:
-  - ground `#F7ECD6` (warm turmeric-cream), surface `#FDF7EA`, line `#E6D3AE`
-  - terracotta `#9E3F22` (hero band + muggu ground), terracotta-deep `#7A2E18`
-  - rice-white `#FFF9EE` (muggu lines on terracotta)
-  - banana-leaf `#2E5B3A` — the ONE accent: RSVP buttons and primary actions only
-  - turmeric `#E2A42B` — muggu dots and tiny highlights, never text
-  - ink (tamarind) `#33221A`, ink-soft `#6A5244` (warm; no pure greys anywhere)
-- Type: Fraunces (display), Instrument Sans (body), Gurajada (Telugu accents). Two weights each.
-- Scale, base 17 / ratio 1.333: 13 · 17 · 23 · 30 · 40 · 54 · 72. Line-height 1.6 body.
-- Spacing: 8px unit; section padding from {32, 48, 64, 96, 128}; card inner < gap between cards.
-- One card radius (16px), one button radius (999px pill). Elevation: 1px `line` border only.
-- Measure ≤ 66ch; content ≤ 1200px. Contrast ≥ 4.5:1 for all text.
+### Palette — the bride's silk (tokens in app/globals.css)
+kumkum `#8E1020` body (+ deep `#6B0B17`, dark `#4A0710`) · zari gold `#D4A64A` / `#EBCB7E` / `#9C7426` ·
+mango green `#1E4D2B` border stripe · turmeric `#E9A923` and marigold `#E8791E` (motifs only) ·
+ivory `#FBF3E2` paper for anything read at length · teak/brass/red-oxide for the house.
+Text on silk is ivory/zari-light; text on paper is ink `#2B1610` / `#654437`. Primary action: zari on
+silk, kumkum on paper. Kanjeevaram temple-border stripes (`PattuBorder`) divide sections; faint gold
+buttas texture the silk. Type scale, spacing, radius rules unchanged.
 
-## Page (single scroll, mobile-first, ordered by urgency)
-1. **Hero** (terracotta band): muggu draws → "Vineeth & Divya Sree" · "Friday, 12 February 2027 ·
-   11:15 AM" · "Dallas, Texas" · RSVP button. Below it a quiet countdown to the Muhurtham.
-2. **Events** — not identical cards: Pelli Muhurtham is the large feature; Reception is smaller.
-   - Pelli Muhurtham — Fri Feb 12 2027, 11:15 AM CST
-   - Reception — Sat Feb 13 2027, 6:00 PM CST
-   Venues: "Venue to be announced · Dallas, Texas" until the family sends them. Directions links
-   appear only once a venue exists (no invented addresses). Add to Calendar (Google + .ics).
-3. **Families** — "With the blessings of": both families, groom's and bride's sides, asymmetric.
-4. **RSVP** — name, email, phone (optional), side (bride/groom, optional), per event
-   yes / no / maybe + headcount, message. Designed loading, error and success states.
-   Saved to Postgres (upsert by email); family email + guest confirmation via Gmail SMTP;
-   CSV export at `/api/rsvps.csv?token=ADMIN_TOKEN`.
-5. **Gallery** — the couple's photos (lazy, compressed, alt text). Until photos arrive the
-   section shows a single "photos coming soon" panel, not fake photos.
-6. **Footer** — #DiVi, families.
+### The journey (components/journey) — 420svh, one sticky stage, one variable `--p`
+1. Doorstep: kumkum wall with buttas, red-oxide floor, the white sikku muggu drawing itself, turmeric
+   gadapa with kumkum dots, teak arched door, two brass kuthu vilakku with flickering flames. Names,
+   date + time and Dallas are on this first frame (RSVP is in the nav).
+2. The mango-leaf + marigold toranam swings in.  3. The doors swing open on lamplight.
+4. The camera pushes through the doorway into the pelli mandapam (pillars, banana stems, kalasams,
+   marigold strands, canopy with zari fringe); the Pelli Muhurtham details and the families' blessing
+   appear. Then the normal page: countdown, events, patrika (families), RSVP, photos, footer.
+"Skip to details" is always on screen. Reduced motion: the doorstep scene as a still first screen.
 
-Sticky top bar with names monogram + RSVP button. Music: a "play our song" button, shown only once
-a song file is configured. `noindex`. Respects prefers-reduced-motion (muggu shown fully drawn).
+## Theme v1 (superseded): "Muggu at sunrise"
+A white rice-flour muggu (sikku kolam) drawn as ONE continuous line around a dot grid — kept as the
+site's motif in v2.
 
 ## Stack
 Next.js 16 (App Router), React 19, Tailwind v4, Drizzle + postgres-js (PGlite locally/tests),

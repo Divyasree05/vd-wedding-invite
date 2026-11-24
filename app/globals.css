@@ -1,24 +1,40 @@
 @import "tailwindcss";
 
 /* ============================================================= *
- *  DiVi — "Muggu at sunrise"
- *  Light, warm, morning. Every colour, size and space on the page
- *  comes from here (docs/design.md). No pure greys, no gradients.
+ *  DiVi — "Kanjeevaram pattu"
+ *  The bride's silk: a kumkum-red body, zari-gold lines, a
+ *  mango-green border stripe, ivory for anything you read at length.
+ *  Every colour, size and space comes from here (docs/design.md).
  * ============================================================= */
 
 @theme {
-  --color-ground: #f7ecd6;     /* 60% — page */
-  --color-surface: #fdf7ea;    /* cards, form */
-  --color-line: #e6d3ae;       /* the one elevation: 1px borders */
-  --color-terracotta: #9e3f22; /* hero band, muggu ground */
-  --color-terracotta-deep: #7a2e18;
-  --color-rice: #fff9ee;       /* muggu lines, text on terracotta */
-  --color-leaf: #2e5b3a;       /* the ONE accent — primary actions */
-  --color-leaf-deep: #234a2e;
-  --color-turmeric: #e2a42b;   /* muggu dots, tiny highlights — never text */
-  --color-ink: #33221a;
-  --color-ink-soft: #6a5244;
-  --color-error: #9b2c1f;
+  /* silk body (60%) */
+  --color-kumkum: #8e1020;
+  --color-kumkum-deep: #6b0b17;
+  --color-kumkum-dark: #4a0710;
+  /* zari — lines, borders, names, the one action colour */
+  --color-zari: #d4a64a;
+  --color-zari-light: #ebcb7e;
+  --color-zari-deep: #9c7426;
+  /* border stripe + leaves */
+  --color-mango: #1e4d2b;
+  --color-mango-light: #3c7a3e;
+  /* small, warm highlights — never body text */
+  --color-turmeric: #e9a923;
+  --color-marigold: #e8791e;
+  /* paper: cards, the patrika, the form */
+  --color-ivory: #fbf3e2;
+  --color-ivory-2: #f4e6c8;
+  --color-line: #e3cc9c;
+  /* the house: floor, doors, lamps */
+  --color-oxide: #5e1710;
+  --color-teak: #5a2e14;
+  --color-teak-deep: #3a1b0b;
+  --color-brass: #c9952f;
+  /* text */
+  --color-ink: #2b1610;
+  --color-ink-soft: #654437;
+  --color-error: #9b1c1c;
 
   --font-display: var(--nf-display), Georgia, serif;
   --font-body: var(--nf-body), system-ui, sans-serif;
@@ -51,8 +67,8 @@ html {
 }
 
 body {
-  background: var(--color-ground);
-  color: var(--color-ink);
+  background: var(--color-kumkum);
+  color: var(--color-ivory);
   font-family: var(--font-body);
   font-size: var(--text-17);
   line-height: 1.6;
@@ -60,21 +76,24 @@ body {
 }
 
 ::selection {
-  background: var(--color-turmeric);
-  color: var(--color-ink);
+  background: var(--color-zari);
+  color: var(--color-kumkum-dark);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-leaf);
+  outline: 2px solid var(--color-zari-light);
   outline-offset: 3px;
   border-radius: 4px;
+}
+.on-paper :focus-visible {
+  outline-color: var(--color-kumkum);
 }
 
 /* ---------- type helpers ---------- */
 .display {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" 100, "opsz" 144;
-  letter-spacing: -0.03em;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+  letter-spacing: -0.025em;
   font-weight: 400;
 }
 .kicker {
@@ -86,6 +105,13 @@ body {
 .telugu {
   font-family: var(--font-telugu);
   letter-spacing: 0;
+}
+
+/* ---------- zari frame: a double gold rule, the pattu's border ---------- */
+.zari-frame {
+  border: 1px solid var(--color-zari);
+  outline: 1px solid var(--color-zari);
+  outline-offset: 4px;
 }
 
 /* ---------- muggu drawing ---------- */
@@ -143,11 +169,174 @@ body {
   to { opacity: 1; transform: none; }
 }
 
+/* ============================================================= *
+ *  The journey — one scroll variable drives the whole film.
+ *  JS sets --p (0→1 through the section) and --s-end (how far the
+ *  camera must push for the doorway to fill this screen). Every
+ *  beat below is a clamp()ed slice of --p, eased with smoothstep.
+ * ============================================================= */
+.journey {
+  --p: 0;
+  --s-end: 3;
+  /* house geometry, in viewport units */
+  --floor: 17svh;
+  --door-h: 44svh;
+  --door-w: calc(var(--door-h) * 0.58);
+  --door-cy: calc(100svh - var(--floor) - var(--door-h) / 2);
+
+  /* beats */
+  --a: clamp(0, (var(--p) - 0.03) / 0.12, 1);  /* opening text leaves      */
+  --b: clamp(0, (var(--p) - 0.06) / 0.14, 1);  /* toranam swings in        */
+  --c: clamp(0, (var(--p) - 0.2) / 0.18, 1);   /* doors open               */
+  --d: clamp(0, (var(--p) - 0.3) / 0.32, 1);   /* camera through the door  */
+  --e: clamp(0, (var(--p) - 0.64) / 0.1, 1);   /* muhurtham details appear */
+  --f: clamp(0, (var(--p) - 0.76) / 0.1, 1);   /* families line appears    */
+  --bE: calc(var(--b) * var(--b) * (3 - 2 * var(--b)));
+  --cE: calc(var(--c) * var(--c) * (3 - 2 * var(--c)));
+  --dE: calc(var(--d) * var(--d) * (3 - 2 * var(--d)));
+  --S: pow(var(--s-end), var(--dE));
+
+  position: relative;
+  height: 420svh;
+  /* start under the (sticky, translucent) nav so the first frame is the full screen */
+  margin-top: -64px;
+}
+.journey-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--color-kumkum);
+}
+.house {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% var(--door-cy);
+  transform: scale(var(--S));
+  will-change: transform;
+}
+.doorway {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--door-cy) - var(--door-h) / 2);
+  width: var(--door-w);
+  height: var(--door-h);
+  translate: -50% 0;
+  overflow: hidden;
+  perspective: calc(var(--door-h) * 1.6);
+  border-radius: calc(var(--door-w) / 2) calc(var(--door-w) / 2) 0 0 / 18% 18% 0 0;
+}
+.interior {
+  position: absolute;
+  left: calc(50% - 50vw);
+  top: calc(50% - var(--door-cy));
+  width: 100vw;
+  height: 100svh;
+  transform-origin: 50vw var(--door-cy);
+  transform: scale(calc((1 + 0.3 * (1 - var(--dE))) / var(--S)));
+}
+.door-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  backface-visibility: hidden;
+  transition: none;
+}
+.door-panel.left {
+  left: 0;
+  transform-origin: 0 50%;
+  transform: rotateY(calc(-105deg * var(--cE)));
+  filter: brightness(calc(1 - 0.45 * var(--cE)));
+}
+.door-panel.right {
+  right: 0;
+  transform-origin: 100% 50%;
+  transform: rotateY(calc(105deg * var(--cE)));
+  filter: brightness(calc(1 - 0.45 * var(--cE)));
+}
+.toranam {
+  transform: translateY(calc(-60svh * (1 - var(--bE))));
+  opacity: var(--bE);
+}
+.toranam-sway {
+  transform-origin: 50% 0;
+  animation: sway 5s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from { transform: rotate(-0.6deg); }
+  to { transform: rotate(0.6deg); }
+}
+.beat-a {
+  opacity: calc(1 - var(--a));
+  transform: translateY(calc(-6svh * var(--a)));
+}
+.beat-e {
+  opacity: var(--e);
+  transform: translateY(calc(3svh * (1 - var(--e))));
+}
+.beat-f {
+  opacity: var(--f);
+  transform: translateY(calc(3svh * (1 - var(--f))));
+}
+.scroll-hint {
+  opacity: calc(1 - var(--a));
+}
+.flame {
+  transform-origin: 50% 100%;
+  animation: flicker 1.6s ease-in-out infinite alternate;
+}
+.flame.alt {
+  animation-duration: 1.9s;
+  animation-delay: -0.7s;
+}
+@keyframes flicker {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  35% { transform: scale(0.94, 1.06) skewX(2deg); }
+  70% { transform: scale(1.04, 0.96) skewX(-2deg); }
+  100% { transform: scale(0.97, 1.03) skewX(1deg); }
+}
+.glow {
+  animation: glow 2.4s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from { opacity: 0.75; }
+  to { opacity: 1; }
+}
+
+@media (min-width: 768px) {
+  .journey {
+    --floor: 16svh;
+    --door-h: 50svh;
+  }
+}
+/* short landscape screens (small laptops): a smaller door leaves room for the names */
+@media (min-width: 768px) and (max-height: 820px) {
+  .journey {
+    --floor: 13svh;
+    --door-h: 42svh;
+  }
+}
+
+/* reduced motion: no film — the doorstep scene as a still first screen */
+.journey[data-static="true"] {
+  height: 100svh;
+}
+.journey[data-static="true"] .journey-stage {
+  position: relative;
+}
+.journey[data-static="true"] .scroll-hint {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .muggu .muggu-line,
   .muggu .muggu-dot,
-  .hero-in {
+  .hero-in,
+  .flame,
+  .glow,
+  .toranam-sway {
     animation: none !important;
     stroke-dashoffset: 0 !important;
     opacity: 1 !important;

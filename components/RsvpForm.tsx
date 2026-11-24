@@ -21,7 +21,7 @@ const initialEvents = () =>
   Object.fromEntries(EVENTS.map((e) => [e.slug, { status: null, count: 1 }])) as Record<EventSlug, EventState>;
 
 const field =
-  "mt-2 block min-h-12 w-full rounded-xl border border-line bg-ground px-4 text-17 text-ink placeholder:text-ink-soft/80 focus:border-leaf focus:outline-none focus-visible:outline-2 focus-visible:outline-leaf aria-[invalid=true]:border-error";
+  "mt-2 block min-h-12 w-full rounded-xl border border-line bg-ivory-2/50 px-4 text-17 text-ink placeholder:text-ink-soft/80 focus:border-kumkum focus:outline-none focus-visible:outline-2 focus-visible:outline-kumkum aria-[invalid=true]:border-error";
 
 function FieldError({ id, msg }: { id: string; msg?: string }) {
   if (!msg) return null;
@@ -126,9 +126,9 @@ export function RsvpForm() {
           el.scrollIntoView({ block: "center" });
           el.focus({ preventScroll: true });
         }}
-        className="rounded-[var(--radius-card)] border border-line bg-surface p-6 outline-none sm:p-8"
+        className="on-paper rounded-[var(--radius-card)] zari-frame bg-ivory p-6 text-ink outline-none sm:p-8"
       >
-        <p className="kicker text-leaf">{phase.isUpdate ? "RSVP updated" : "RSVP received"}</p>
+        <p className="kicker text-kumkum">{phase.isUpdate ? "RSVP updated" : "RSVP received"}</p>
         <h3 className="display mt-2 text-40">Thank you, {phase.name}!</h3>
         <ul className="mt-6 space-y-2 text-17">
           {EVENTS.map((e) => {
@@ -167,7 +167,7 @@ export function RsvpForm() {
       onSubmit={onSubmit}
       noValidate
       aria-describedby={phase.kind === "error" ? id("form-error") : undefined}
-      className="relative rounded-[var(--radius-card)] border border-line bg-surface p-6 sm:p-8"
+      className="on-paper relative rounded-[var(--radius-card)] zari-frame bg-ivory p-6 text-ink sm:p-8"
     >
       {/* honeypot — hidden from people, irresistible to bots */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
@@ -248,7 +248,7 @@ export function RsvpForm() {
                   type="button"
                   aria-pressed={side === v}
                   onClick={() => setSide(side === v ? null : v)}
-                  className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-line px-4 text-17 transition-colors aria-pressed:border-leaf aria-pressed:bg-leaf aria-pressed:text-rice"
+                  className="inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-line px-3 text-17 transition-colors aria-pressed:border-kumkum aria-pressed:bg-kumkum aria-pressed:text-ivory"
                 >
                   {label}
                 </button>
@@ -277,7 +277,7 @@ export function RsvpForm() {
                   {STATUS_OPTIONS.map((o) => (
                     <label
                       key={o.value}
-                      className="inline-flex min-h-12 cursor-pointer items-center rounded-full border border-line px-6 text-17 transition-colors has-[:checked]:border-leaf has-[:checked]:bg-leaf has-[:checked]:text-rice has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-leaf"
+                      className="inline-flex min-h-12 cursor-pointer items-center rounded-full border border-line px-6 text-17 transition-colors has-[:checked]:border-kumkum has-[:checked]:bg-kumkum has-[:checked]:text-ivory has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-kumkum"
                     >
                       <input
                         type="radio"
@@ -320,18 +320,18 @@ export function RsvpForm() {
         </div>
 
         {phase.kind === "error" ? (
-          <p id={id("form-error")} role="alert" className="rounded-xl border border-error/40 bg-ground px-4 py-3 text-17 text-error">
+          <p id={id("form-error")} role="alert" className="rounded-xl border border-error/40 bg-ivory-2/50 px-4 py-3 text-17 text-error">
             {phase.message}
           </p>
         ) : null}
 
         <button
           type="submit"
-          className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-leaf px-8 text-17 font-semibold text-rice transition-colors hover:bg-leaf-deep disabled:cursor-wait sm:w-auto"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-kumkum px-8 text-17 font-semibold text-ivory transition-colors hover:bg-kumkum-deep disabled:cursor-wait sm:w-auto"
         >
           {sending ? (
             <>
-              <span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-rice/40 border-t-rice" />
+              <span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-ivory/40 border-t-ivory" />
               Sending…
             </>
           ) : (
