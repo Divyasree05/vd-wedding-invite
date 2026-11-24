@@ -11,6 +11,15 @@ Approved by Sai, Nov 23, 2026. Sources: the reel research PDF (17 invite reels) 
 DiVa is dark peacock-teal + antique gold + maroon, Cormorant/EB Garamond, an intro gate,
 mandala, falling petals. DIVI uses none of those: a kumkum-silk ground (not dark teal), no gate, no petals.
 
+## v4 (Nov 23, 2026): a photographic opening
+Sai: the drawn opening still looked cartoonish; put the names on the reveal; the sandalwood was too
+plain. Now: the opening film is real photography (Unsplash, credits in public/journey/CREDITS.md) —
+a carved double door on the maroon silk wall (split at its seam into two leaves that swing open, the
+frame is the same photo with the leaves masked out), the camera walks through into a stone temple
+doorway looking down to the gopuram (slow drift), names + Pelli Muhurtham appear over it, then real
+marigold-and-jasmine garlands melt in with the families' blessing. The sandalwood page carries the
+same buttas as the silk, tone on tone (maroon + gold, very faint) over a woven grain.
+
 ## v3 (Nov 23, 2026): sandalwood page, painterly realism
 Sai: the flat kumkum page red was "too colory" (the patterned maroon was fine) and the door art looked
 cartoonish. Research (2026 wedding stationery: ivory as the season's defining base, one jewel tone as
