@@ -1,6 +1,6 @@
 import { SITE } from "@/config/site";
 import { Rise } from "./Rise";
-import { Buttas, Kalasam } from "./journey/Art";
+import { Buttas } from "./journey/Art";
 
 type Side = (typeof SITE)["groom"] | (typeof SITE)["bride"];
 
@@ -22,13 +22,12 @@ function Person({ p, role, align }: { p: Side; role: string; align: "left" | "ri
 /** The patrika: an ivory invitation card with a zari border, on the silk. */
 export function Families() {
   return (
-    <section aria-labelledby="families-title" id="families" className="on-silk relative overflow-hidden bg-kumkum-deep">
+    <section aria-labelledby="families-title" id="families" className="reveal-sheet on-silk relative overflow-hidden bg-kumkum-deep">
       <Buttas className="absolute inset-0" opacity={0.28} />
       <div className="relative mx-auto max-w-[1000px] px-4 py-16 sm:px-8 sm:py-24">
-        <div className="zari-frame rounded-[var(--radius-card)] bg-ivory px-6 py-12 sm:px-16 sm:py-16">
+        <div className="reveal-unfold zari-frame rounded-[var(--radius-card)] bg-ivory px-6 py-12 sm:px-16 sm:py-16">
           <div className="flex flex-col items-center text-center">
-            <Kalasam className="h-16" />
-            <p lang="te" className="telugu mt-4 text-23 text-kumkum">
+            <p lang="te" className="telugu text-23 text-kumkum">
               శ్రీరస్తు · శుభమస్తు · అవిఘ్నమస్తు
             </p>
             <p className="kicker mt-6 text-kumkum">With the blessings of our families</p>

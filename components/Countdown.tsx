@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { MUHURTHAM } from "@/config/events";
+import { Buttas, PattuBorder } from "./journey/Art";
 
 function parts(ms: number) {
   const s = Math.max(0, Math.floor(ms / 1000));
@@ -12,7 +13,11 @@ function parts(ms: number) {
   };
 }
 
-/** Rendered after mount only, so server and client never disagree on the time. */
+/**
+ * A maroon silk band that slides up over the end of the opening film (the
+ * film folds into a card behind it), counting down to the Muhurtham.
+ * Rendered after mount only, so server and client never disagree on the time.
+ */
 export function Countdown() {
   const target = new Date(MUHURTHAM.startISO).getTime();
   const [now, setNow] = useState<number | null>(null);
@@ -42,25 +47,36 @@ export function Countdown() {
       ];
 
   return (
-    <section aria-label="Countdown" className="border-b border-line">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p className="kicker text-kumkum">Counting down to the Pelli Muhurtham</p>
+    <section
+      aria-label="Countdown"
+      className="on-silk relative z-10 -mt-[14svh] overflow-hidden rounded-t-[32px] bg-kumkum-deep shadow-[0_-24px_60px_rgba(0,0,0,0.45)]"
+    >
+      <Buttas className="absolute inset-0" opacity={0.22} />
+      <div className="relative mx-auto flex max-w-[1200px] flex-col items-center gap-6 px-4 pb-12 pt-12 text-center sm:px-8">
+        <p className="kicker text-zari-light">Counting down to the Pelli Muhurtham</p>
         {left !== null && left <= 0 ? (
-          <p className="display text-30 text-kumkum">Today we celebrate.</p>
+          <p className="display text-40 text-zari">Today we celebrate.</p>
         ) : (
-          <dl className="flex gap-8">
-            {cells.map((c) => (
-              <div key={c.label} className="flex items-baseline gap-2">
-                <dt className="sr-only">{c.label}</dt>
-                <dd className="display text-40 tabular-nums text-ink">{c.n}</dd>
-                <span aria-hidden className="text-13 text-ink-soft">
-                  {c.label}
-                </span>
+          <dl className="flex items-start justify-center gap-6 sm:gap-12">
+            {cells.map((c, i) => (
+              <div key={c.label} className="flex items-start gap-6 sm:gap-12">
+                {i > 0 ? <span aria-hidden className="mt-4 h-10 w-px bg-zari/40" /> : null}
+                <div className="flex flex-col items-center">
+                  <dt className="sr-only">{c.label}</dt>
+                  <dd className="display text-54 tabular-nums text-zari sm:text-72">{c.n}</dd>
+                  <span aria-hidden className="kicker mt-1 text-ivory/80">
+                    {c.label}
+                  </span>
+                </div>
               </div>
             ))}
           </dl>
         )}
+        <p className="text-17 text-ivory/85">
+          {MUHURTHAM.displayDate} · {MUHURTHAM.displayTime} · {MUHURTHAM.city}
+        </p>
       </div>
+      <PattuBorder height={30} className="relative" />
     </section>
   );
 }

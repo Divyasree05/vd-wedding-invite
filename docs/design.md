@@ -11,6 +11,21 @@ Approved by Sai, Nov 23, 2026. Sources: the reel research PDF (17 invite reels) 
 DiVa is dark peacock-teal + antique gold + maroon, Cormorant/EB Garamond, an intro gate,
 mandala, falling petals. DIVI uses none of those: a kumkum-silk ground (not dark teal), no gate, no petals.
 
+## v5 (Nov 24, 2026): the door blends in; cooler transitions
+- Doorstep: no more silk wall behind the photo. The door now glows in a dark entrance made from its
+  own light (a blurred, darkened copy of the photo), stands on polished stone that reflects it, with
+  the muggu poured in rice flour (SVG filter `rice-flour`: roughened edge, powder grain, dust halo).
+- Opening words: just శుభ వివాహం + **#VD** (dates live on the gopuram reveal and the countdown).
+  Hashtag placeholder is now #VD.
+- Garlands: the words sit low, over a pre-blurred copy of the same photo (soft focus where text is).
+- Exit: the film folds into a framed card while the maroon countdown band slides up over it.
+- Sections reveal with scroll-driven CSS (animation-timeline: view()): silk bands open from a
+  rounded sheet, cards rise with a slight tilt, the patrika unfolds. Static where unsupported.
+- Nav: hamburger + slide-in drawer (like DiVa's), #VD in the middle, RSVP on the right; the bar
+  hides while scrolling down.
+- Countdown: its own maroon silk band with big zari numerals (no longer the same colour as Events).
+- No drawn lamps or kalasam anywhere: the Muhurtham card carries a real lit kuthu vilakku photo.
+
 ## v4 (Nov 23, 2026): a photographic opening
 Sai: the drawn opening still looked cartoonish; put the names on the reveal; the sandalwood was too
 plain. Now: the opening film is real photography (Unsplash, credits in public/journey/CREDITS.md) —

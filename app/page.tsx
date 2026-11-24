@@ -21,7 +21,6 @@ export default function Home() {
       <SiteNav />
       <main>
         <Journey />
-        <PattuBorder height={30} />
         <Countdown />
         <Events />
         <PattuBorder height={30} />

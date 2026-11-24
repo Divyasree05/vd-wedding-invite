@@ -167,7 +167,7 @@ export function RsvpForm() {
       onSubmit={onSubmit}
       noValidate
       aria-describedby={phase.kind === "error" ? id("form-error") : undefined}
-      className="relative rounded-[var(--radius-card)] zari-frame bg-ivory p-6 text-ink sm:p-8"
+      className="reveal-card relative rounded-[var(--radius-card)] zari-frame bg-ivory p-6 text-ink sm:p-8"
     >
       {/* honeypot — hidden from people, irresistible to bots */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">

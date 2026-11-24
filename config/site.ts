@@ -1,7 +1,7 @@
 export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://divi-wedding.vercel.app",
   /** Placeholder — the couple has not chosen their hashtag yet. */
-  hashtag: "#DiVi",
+  hashtag: "#VD",
   groom: {
     short: "Vineeth",
     full: "Pottabathini Vineeth",

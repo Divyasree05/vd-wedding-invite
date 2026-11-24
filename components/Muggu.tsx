@@ -21,6 +21,8 @@ interface MugguProps {
   className?: string;
   /** Decorative by default; pass a label to expose it to screen readers. */
   label?: string;
+  /** Render as poured rice flour (needs <ArtDefs/> on the page). */
+  chalk?: boolean;
 }
 
 const UNIT = 20; // px between neighbouring grid points in the SVG's own units
@@ -44,6 +46,7 @@ export function Muggu({
   drawDelayMs = 450,
   className,
   label,
+  chalk = false,
 }: MugguProps) {
   const m = useMemo(() => makeMuggu(cols, rows), [cols, rows]);
   const ref = useRef<SVGSVGElement>(null);
@@ -100,7 +103,10 @@ export function Muggu({
         if (e.animationName === "draw") setState("done");
       }}
     >
-      <g transform={`translate(${tx} ${ty})${diamond ? ` rotate(45 ${w / 2} ${h / 2})` : ""}`}>
+      <g
+        transform={`translate(${tx} ${ty})${diamond ? ` rotate(45 ${w / 2} ${h / 2})` : ""}`}
+        filter={chalk ? "url(#rice-flour)" : undefined}
+      >
         {m.loops.map((loop, i) => (
           <path
             key={i}

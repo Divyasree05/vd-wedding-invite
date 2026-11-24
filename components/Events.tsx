@@ -1,8 +1,6 @@
 import { EVENTS, venueLabel, mapsUrl, type WeddingEvent } from "@/config/events";
 import { buildGoogleCalendarUrl, icsDataUri } from "@/lib/calendar";
 import { SectionHead } from "./SectionHead";
-import { Muggu } from "./Muggu";
-import { Lamp } from "./journey/Art";
 
 function Actions({ e }: { e: WeddingEvent }) {
   const maps = mapsUrl(e);
@@ -48,19 +46,18 @@ export function Events() {
       <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-start">
         <article
           aria-labelledby="ev-muhurtham"
-          className="zari-frame relative overflow-hidden rounded-[var(--radius-card)] bg-ivory p-6 text-ink sm:p-8 lg:col-span-7"
+          className="reveal-card zari-frame relative overflow-hidden rounded-[var(--radius-card)] bg-ivory text-ink lg:col-span-7"
         >
-          <Muggu
-            cols={3}
-            rows={4}
-            size={220}
-            diamond
-            lineColor="var(--color-line)"
-            dotColor="var(--color-line)"
-            strokeWidth={2}
-            className="pointer-events-none absolute -right-12 -top-12"
-          />
-          <Lamp className="pointer-events-none absolute bottom-6 right-6 hidden h-40 sm:block" />
+          {/* a real kuthu vilakku, lit for the Muhurtham */}
+          <div
+            role="img"
+            aria-label="A lit brass kuthu vilakku"
+            className="relative aspect-[16/7] bg-cover"
+            style={{ backgroundImage: "url(/journey/lamp.webp)", backgroundPosition: "60% 45%" }}
+          >
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ivory" />
+          </div>
+          <div className="relative -mt-6 p-6 pt-0 sm:p-8 sm:pt-0">
           <p lang="te" className="telugu relative text-30 text-kumkum">
             {muhurtham.teluguTitle}
           </p>
@@ -74,14 +71,15 @@ export function Events() {
           <div className="mt-4">
             <Venue e={muhurtham} />
           </div>
-          <div className="relative mt-8 sm:pr-16">
+          <div className="relative mt-8">
             <Actions e={muhurtham} />
+          </div>
           </div>
         </article>
 
         <article
           aria-labelledby="ev-reception"
-          className="zari-frame rounded-[var(--radius-card)] bg-ivory p-6 text-ink sm:p-8 lg:col-span-5 lg:mt-24"
+          className="reveal-card later zari-frame rounded-[var(--radius-card)] bg-ivory p-6 text-ink sm:p-8 lg:col-span-5 lg:mt-24"
         >
           <p lang="te" className="telugu text-30 text-kumkum">
             {reception.teluguTitle}
