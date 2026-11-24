@@ -1,0 +1,28 @@
+node_modules
+.next
+.env*
+!.env.example
+.DS_Store
+.vercel
+
+# build / tooling output
+/out
+/build
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# local scratch (not part of the app)
+.superpowers/
+
+# playwright
+/test-results
+/playwright-report
+/playwright/.cache
+
+# file-backed PGlite dev/e2e databases
+.pglite-dev
+.pglite-e2e
+*.pglite
+*.pglite-*
+.pglite*

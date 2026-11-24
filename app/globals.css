@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/* ============================================================= *
+ *  DiVi — "Muggu at sunrise"
+ *  Light, warm, morning. Every colour, size and space on the page
+ *  comes from here (docs/design.md). No pure greys, no gradients.
+ * ============================================================= */
+
+@theme {
+  --color-ground: #f7ecd6;     /* 60% — page */
+  --color-surface: #fdf7ea;    /* cards, form */
+  --color-line: #e6d3ae;       /* the one elevation: 1px borders */
+  --color-terracotta: #9e3f22; /* hero band, muggu ground */
+  --color-terracotta-deep: #7a2e18;
+  --color-rice: #fff9ee;       /* muggu lines, text on terracotta */
+  --color-leaf: #2e5b3a;       /* the ONE accent — primary actions */
+  --color-leaf-deep: #234a2e;
+  --color-turmeric: #e2a42b;   /* muggu dots, tiny highlights — never text */
+  --color-ink: #33221a;
+  --color-ink-soft: #6a5244;
+  --color-error: #9b2c1f;
+
+  --font-display: var(--nf-display), Georgia, serif;
+  --font-body: var(--nf-body), system-ui, sans-serif;
+  --font-telugu: var(--nf-telugu), var(--nf-body);
+
+  /* type scale — base 17, ratio 1.333. Nothing outside these steps. */
+  --text-13: 0.8125rem;
+  --text-13--line-height: 1.5;
+  --text-17: 1.0625rem;
+  --text-17--line-height: 1.6;
+  --text-23: 1.4375rem;
+  --text-23--line-height: 1.4;
+  --text-30: 1.875rem;
+  --text-30--line-height: 1.2;
+  --text-40: 2.5rem;
+  --text-40--line-height: 1.1;
+  --text-54: 3.375rem;
+  --text-54--line-height: 1.02;
+  --text-72: 4.5rem;
+  --text-72--line-height: 1;
+
+  --radius-card: 16px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-17);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-turmeric);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-leaf);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- type helpers ---------- */
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+.kicker {
+  font-size: var(--text-13);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.telugu {
+  font-family: var(--font-telugu);
+  letter-spacing: 0;
+}
+
+/* ---------- muggu drawing ---------- */
+.muggu-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* pathLength="1" on the path makes the dash maths length-independent */
+.muggu[data-draw="pending"] .muggu-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.muggu[data-draw="pending"] .muggu-dot {
+  opacity: 0;
+}
+.muggu[data-draw="go"] .muggu-dot {
+  animation: dot-in 400ms var(--ease-out-soft) both;
+  animation-delay: calc(var(--i) * 18ms);
+}
+.muggu[data-draw="go"] .muggu-line {
+  stroke-dasharray: 1;
+  animation: draw var(--draw-ms, 2600ms) cubic-bezier(0.45, 0.05, 0.25, 1) both;
+  animation-delay: var(--draw-delay, 450ms);
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes dot-in {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: scale(1); }
+}
+.muggu-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ---------- entrances: headings only, ~560ms ---------- */
+.rise {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 560ms var(--ease-out-soft), transform 560ms var(--ease-out-soft);
+}
+.rise[data-inview="true"] {
+  opacity: 1;
+  transform: none;
+}
+.hero-in {
+  animation: hero-in 700ms var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .muggu .muggu-line,
+  .muggu .muggu-dot,
+  .hero-in {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+  .rise {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

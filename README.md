@@ -1,0 +1,53 @@
+# DiVi — Vineeth & Divya Sree's wedding invitation
+
+A one-page invitation and RSVP site: "Muggu at sunrise". A white sikku muggu,
+drawn as one unbroken line, opens the page; the Pelli Muhurtham (Fri 12 Feb 2027,
+11:15 AM) and Reception (Sat 13 Feb 2027, 6:00 PM) in Dallas; both families; an
+RSVP form; photos. Design decisions: [docs/design.md](docs/design.md).
+
+Next.js 16 · React 19 · Tailwind v4 · Drizzle + Postgres · Gmail SMTP.
+
+## Edit the content
+
+Everything a family might change lives in two files:
+
+- `config/site.ts` — names, parents, hashtag (`#DiVi` is a placeholder), song, photos.
+- `config/events.ts` — dates, times, venues. While `venueName` is empty the site says
+  "Venue to be announced" and hides the directions button.
+
+Photos: put compressed JPGs (≤ 300 KB each, ~1600px long side) in `public/photos/` and
+list them in `SITE.photos` with real alt text. Song: an MP3 in `public/audio/`, then set
+`SITE.song` — the "Play our song" button appears by itself.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
+```
+
+No database needed locally: without `DATABASE_URL` a file-backed PGlite database is used.
+
+```bash
+npm test          # vitest
+npm run lint
+npm run typecheck
+```
+
+## Deploy (GitHub + Vercel)
+
+1. Create an **empty** GitHub repo (no README), then from this folder:
+   `git remote add origin git@github.com:<you>/<repo>.git && git push -u origin main`
+2. In Vercel: **Add New → Project → Import** that repo. Framework is detected.
+3. In the new Vercel project: **Storage → Create → Neon (Postgres)** and connect it.
+   That sets `DATABASE_URL`; the build applies the database migrations itself.
+4. **Settings → Environment Variables** (see `.env.example`): `NEXT_PUBLIC_SITE_URL`,
+   `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `RSVP_NOTIFY_EMAIL`, `ADMIN_TOKEN`. Redeploy.
+
+## RSVPs
+
+- Every RSVP is saved (one row per email; sending again updates it), the family gets an
+  email, and the guest gets a thank-you confirmation.
+- Download them all: `https://<site>/api/rsvps.csv?token=<ADMIN_TOKEN>` (last row = totals).
+
+The site asks search engines not to index it.
