@@ -134,6 +134,13 @@ body {
   background-size: 200px 200px;
 }
 
+/* ---------- the sandalwood page: same buttas as the silk, tone on tone ---------- */
+.sandal-silk {
+  background-color: var(--color-sandal);
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%238e1020' fill-opacity='0.16'%3E%3Cg transform='translate(14 14)'%3E%3Ccircle r='1.6'/%3E%3Ccircle cy='-4' r='1.3'/%3E%3Ccircle cy='4' r='1.3'/%3E%3Ccircle cx='-4' r='1.3'/%3E%3Ccircle cx='4' r='1.3'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%239c7426' fill-opacity='0.22'%3E%3Cg transform='translate(42 42)'%3E%3Ccircle r='1.6'/%3E%3Ccircle cy='-4' r='1.3'/%3E%3Ccircle cy='4' r='1.3'/%3E%3Ccircle cx='-4' r='1.3'/%3E%3Ccircle cx='4' r='1.3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.35' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.25  0 0 0 0 0.1  0.5 0 0 0 -0.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  background-size: 56px 56px, 220px 220px;
+}
+
 /* ---------- muggu drawing ---------- */
 .muggu-line {
   fill: none;

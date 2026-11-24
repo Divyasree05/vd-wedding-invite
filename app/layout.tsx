@@ -28,7 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       lang="en"
       className={`${displayFont.variable} ${bodyFont.variable} ${teluguFont.variable}`}
     >
-      <body>{children}</body>
+      <body className="sandal-silk">{children}</body>
     </html>
   );
 }

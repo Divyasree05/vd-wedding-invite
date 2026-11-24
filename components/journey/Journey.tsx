@@ -298,16 +298,23 @@ export function Journey() {
           <p className="scroll-hint mt-4 text-13 text-ivory/85">Scroll to step inside ↓</p>
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 top-[22svh] flex flex-col items-center px-6 text-center text-kumkum-dark">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[20svh] flex flex-col items-center px-6 text-center text-kumkum-dark">
           <div className="beat-e">
-            <p lang="te" className="telugu text-30">
-              {MUHURTHAM.teluguTitle}
+            <p className="display text-54 sm:text-72">
+              {SITE.groom.short} <span className="italic text-zari-deep">&amp;</span>{" "}
+              <span className="whitespace-nowrap">{SITE.bride.short}</span>
             </p>
-            <p className="display text-40 sm:text-54">{MUHURTHAM.title}</p>
+            <p className="kicker mt-4">
+              <span lang="te" className="telugu mr-2 text-23 normal-case tracking-normal">
+                {MUHURTHAM.teluguTitle}
+              </span>
+              {MUHURTHAM.title}
+            </p>
             <p className="mt-2 text-23">
               <span className="whitespace-nowrap">{MUHURTHAM.displayDate}</span>
+              <span aria-hidden> · </span>
+              <span className="whitespace-nowrap">{MUHURTHAM.displayTime}</span>
             </p>
-            <p className="display text-40">{MUHURTHAM.displayTime}</p>
             <p className="kicker mt-1">{MUHURTHAM.city}</p>
           </div>
           <p className="beat-f mt-6 max-w-[36ch] text-17">

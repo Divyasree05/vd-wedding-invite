@@ -42,7 +42,7 @@ export function Countdown() {
       ];
 
   return (
-    <section aria-label="Countdown" className="border-b border-line bg-sandal">
+    <section aria-label="Countdown" className="border-b border-line">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p className="kicker text-kumkum">Counting down to the Pelli Muhurtham</p>
         {left !== null && left <= 0 ? (
