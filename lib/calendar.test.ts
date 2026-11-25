@@ -6,8 +6,8 @@ const [muhurtham, reception] = EVENTS;
 
 describe("calendar", () => {
   it("converts Dallas time (CST, -06:00) to UTC", () => {
-    expect(buildIcs(muhurtham)).toContain("DTSTART:20270212T171500Z");
-    expect(buildIcs(reception)).toContain("DTSTART:20270214T000000Z");
+    expect(buildIcs(muhurtham)).toContain("DTSTART:20270212T153000Z");
+    expect(buildIcs(reception)).toContain("DTSTART:20270214T003000Z");
   });
 
   it("builds a Google Calendar link with the event title", () => {
@@ -17,12 +17,12 @@ describe("calendar", () => {
 });
 
 describe("venues", () => {
-  it("shows a placeholder and no map link until a venue is set", () => {
-    expect(venueLabel(muhurtham)).toBe("Venue to be announced");
-    expect(mapsUrl(muhurtham)).toBeNull();
+  it("shows a placeholder and no map link while a venue is unset", () => {
+    expect(venueLabel({ ...muhurtham, venueName: "" })).toBe("Venue to be announced");
+    expect(mapsUrl({ ...muhurtham, venueName: "" })).toBeNull();
   });
 
   it("builds a maps link once a venue exists", () => {
-    expect(mapsUrl({ ...muhurtham, venueName: "Some Hall" })).toContain("Some%20Hall%2C%20Dallas");
+    expect(mapsUrl({ ...muhurtham, venueName: "Some Hall" })).toContain("Some%20Hall%2C%20Aubrey");
   });
 });

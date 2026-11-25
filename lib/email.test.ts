@@ -31,7 +31,7 @@ describe("emails", () => {
 
   it("guest confirmation shows details only for events they're coming to", () => {
     const { text } = buildGuestConfirmationEmail(row);
-    expect(text).toContain("Pelli Muhurtham — Friday, 12 February 2027, 11:15 AM");
+    expect(text).toContain("Pelli Muhurtham — Friday, 12 February 2027, 9:30 AM");
     expect(text).not.toContain("Reception — Saturday");
   });
 

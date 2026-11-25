@@ -2,7 +2,7 @@
 
 Couple: **Pottabathini Vineeth** (S/O Aravind & Srilatha Pottabathini) and
 **Ramagiri Divya Sree** (D/O Ramakrishna & AnuRadha Ramagiri). Dallas, Texas.
-Hashtag `#DiVi` is a placeholder until the couple picks theirs.
+Hashtag `#VD`.
 
 Approved by Sai, Nov 23, 2026. Sources: the reel research PDF (17 invite reels) and
 `professional-ui-ux-for-claude.pdf` (general rules applied; its DiVa tokens are NOT used here).
@@ -10,6 +10,25 @@ Approved by Sai, Nov 23, 2026. Sources: the reel research PDF (17 invite reels) 
 ## Must not look like DiVa
 DiVa is dark peacock-teal + antique gold + maroon, Cormorant/EB Garamond, an intro gate,
 mandala, falling petals. DIVI uses none of those: a kumkum-silk ground (not dark teal), no gate, no petals.
+
+## v7 (Nov 25, 2026): painted pages, an envelope, a temple hero
+Asked for: open like a wedding card (reel 1), pages in reel 2's soft hand-painted style with words
+arriving together with the art, a Framer-style hero (big names gliding into a grand temple, birds at
+the sides), a photo strip that pauses on hover and opens large, photos one by one below, the song,
+countdown above a nicer RSVP, Telugu wedding card + party reception card with their photo blended in.
+- Art: original, made in Canva in a soft pastel gouache style (no reel art, no ChatGPT crops, no
+  people invented on the pages). public/art: cover (gopuram), procession, muhurtham, invited,
+  card-wedding, card-reception. The Framer site's couple image is not used (not licensed).
+- Pages are 9:16 paintings (`.page-art`, container queries, text in `cqw`); on desktop a tall panel
+  over a blurred copy of the same art. Art and text reveal together (IntersectionObserver).
+- Hero: one `--p` variable (0→1 over 230svh) scales into the gopuram while the names drift down.
+- Ambience is CSS only: SVG bird flocks at the edges, drifting motes, lamp/fire glows, a sun glow.
+  All off under reduced motion.
+- Envelope: sealed → opening → rising → filling → gone; music starts on the tap; skipped when the
+  URL has a #hash; "Skip the opening" always there.
+- Palette: cream #f7efd8, ink #3e3324, rose-maroon kumkum #9c2a4b, zari #b58a3e. Fonts: Pinyon
+  Script, Cormorant Garamond, Cinzel, Gurajada (Telugu).
+- Venue: The Bliss at Aubrey, Aubrey, Texas. Times in config/events.ts.
 
 ## v6 (Nov 24, 2026): the entrance is one real photograph
 The cut-out door never sat right on an invented background, so the opening is now a single photo of

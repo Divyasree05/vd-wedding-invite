@@ -1,55 +1,46 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { SITE } from "@/config/site";
+import { configureMusic, isMusicPlaying, pauseMusic, playMusic, subscribeMusic } from "@/lib/music";
 
-/** "Play our song" — only rendered once a song is configured in config/site.ts. */
+/** Play / pause the song (it starts when the envelope is opened). */
 export function MusicButton() {
-  const audio = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
 
-  useEffect(() => () => audio.current?.pause(), []);
+  useEffect(() => {
+    configureMusic(SITE.song);
+    const off = subscribeMusic(setPlaying);
+    const sync = setTimeout(() => setPlaying(isMusicPlaying()), 0);
+    return () => {
+      off();
+      clearTimeout(sync);
+    };
+  }, []);
 
   if (!SITE.song) return null;
-  const src = SITE.song;
-
-  async function toggle() {
-    if (!audio.current) {
-      audio.current = new Audio(src);
-      audio.current.loop = true;
-      audio.current.volume = 0.6;
-    }
-    if (playing) {
-      audio.current.pause();
-      setPlaying(false);
-    } else {
-      try {
-        await audio.current.play();
-        setPlaying(true);
-      } catch {
-        setPlaying(false);
-      }
-    }
-  }
 
   return (
     <button
       type="button"
-      onClick={toggle}
+      onClick={() => (playing ? pauseMusic() : void playMusic())}
       aria-pressed={playing}
-      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-zari/50 px-4 text-17 text-ivory/85 transition-colors hover:text-ivory"
+      aria-label={playing ? "Pause the song" : "Play the song"}
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-zari/50 bg-ivory/70 text-kumkum transition-colors hover:bg-ivory"
     >
       <span aria-hidden className="inline-flex h-4 items-end gap-[3px]">
-        {[0, 1, 2].map((i) => (
+        {[0, 1, 2, 3].map((i) => (
           <span
             key={i}
-            className="w-[3px] rounded-full bg-zari"
-            style={{ height: playing ? `${[10, 16, 7][i]}px` : "4px", transition: "height 300ms" }}
+            className="w-[3px] rounded-full bg-kumkum"
+            style={{
+              height: playing ? `${[9, 15, 6, 12][i]}px` : "3px",
+              transition: "height 300ms",
+              animation: playing ? `eq 0.${7 + i}s ease-in-out ${i * 0.1}s infinite alternate` : undefined,
+            }}
           />
         ))}
       </span>
-      <span className="hidden sm:inline">{playing ? "Pause our song" : "Play our song"}</span>
-      <span className="sm:hidden">{playing ? "Pause" : "Song"}</span>
     </button>
   );
 }

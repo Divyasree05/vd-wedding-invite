@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { displayFont, bodyFont, teluguFont } from "@/lib/fonts";
-import { SITE, COUPLE } from "@/config/site";
+import { scriptFont, serifFont, capsFont, teluguFont } from "@/lib/fonts";
+import { SITE } from "@/config/site";
 import { MUHURTHAM } from "@/config/events";
 import "./globals.css";
 
-const title = `${COUPLE} — Wedding Invitation`;
-const description = `${SITE.groom.full} & ${SITE.bride.full} are getting married — ${MUHURTHAM.displayDate}, ${MUHURTHAM.city}.`;
+const title = `${SITE.bride.short} weds ${SITE.groom.short} · ${SITE.hashtag}`;
+const description = `You're invited to the wedding of ${SITE.bride.short} and ${SITE.groom.short} — ${MUHURTHAM.displayDate}, ${MUHURTHAM.venueName}, ${MUHURTHAM.city}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -14,21 +14,21 @@ export const metadata: Metadata = {
   description,
   // Invite-only: keep it out of search engines.
   robots: { index: false, follow: false },
-  openGraph: { title, description, siteName: title, type: "website" },
+  openGraph: { title, description, siteName: title, type: "website", images: ["/art/cover.webp"] },
   twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#9e3f22",
+  themeColor: "#f7efd8",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${bodyFont.variable} ${teluguFont.variable}`}
+      className={`${scriptFont.variable} ${serifFont.variable} ${capsFont.variable} ${teluguFont.variable}`}
     >
-      <body className="sandal-silk">{children}</body>
+      <body className="paper">{children}</body>
     </html>
   );
 }

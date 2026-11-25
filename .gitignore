@@ -26,3 +26,7 @@ next-env.d.ts
 *.pglite
 *.pglite-*
 .pglite*
+
+# source photos and music (huge originals; web copies live in public/)
+/photos/
+/music/

@@ -1,24 +1,31 @@
-import { Fraunces, Instrument_Sans, Gurajada } from "next/font/google";
+import { Pinyon_Script, Cormorant_Garamond, Cinzel, Gurajada } from "next/font/google";
 
-/** Display: names, headings, big numerals. Soft, warm optical serif. */
-export const displayFont = Fraunces({
+/** Flowing script for the couple's names and section titles (as in the painted invites). */
+export const scriptFont = Pinyon_Script({
   subsets: ["latin"],
-  weight: "variable",
-  axes: ["SOFT", "opsz"],
-  style: ["normal", "italic"],
-  variable: "--nf-display",
+  weight: "400",
+  variable: "--nf-script",
   display: "swap",
 });
 
-/** Body, labels, form controls. */
-export const bodyFont = Instrument_Sans({
+/** Classic serif for everything you read. */
+export const serifFont = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--nf-serif",
+  display: "swap",
+});
+
+/** Small engraved capitals for kickers and labels. */
+export const capsFont = Cinzel({
   subsets: ["latin"],
   weight: ["400", "600"],
-  variable: "--nf-body",
+  variable: "--nf-caps",
   display: "swap",
 });
 
-/** Telugu accents only. */
+/** Telugu accents. */
 export const teluguFont = Gurajada({
   subsets: ["telugu"],
   weight: "400",

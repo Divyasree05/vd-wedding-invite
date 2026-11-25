@@ -12,30 +12,38 @@ export interface WeddingEvent {
   venueName: string;
   city: string;
   description: string;
+  /** e.g. "Muhurtham at 11:33 AM" — shown under the start time. */
+  highlight?: string;
 }
+
+/** The auspicious moment itself (the countdown counts to this). */
+export const MUHURTHAM_ISO = "2027-02-12T11:33:00-06:00";
 
 export const EVENTS: readonly WeddingEvent[] = [
   {
     slug: "muhurtham",
     title: "Pelli Muhurtham",
     teluguTitle: "పెళ్ళి ముహూర్తం",
-    startISO: "2027-02-12T11:15:00-06:00",
+    startISO: "2027-02-12T09:30:00-06:00",
+    endISO: "2027-02-12T13:30:00-06:00",
     displayDate: "Friday, 12 February 2027",
-    displayTime: "11:15 AM",
-    venueName: "",
-    city: "Dallas, Texas",
-    description: "The wedding ceremony of Vineeth and Divya Sree.",
+    displayTime: "9:30 AM",
+    highlight: "Muhurtham at 11:33 AM",
+    venueName: "The Bliss at Aubrey",
+    city: "Aubrey, Texas",
+    description: "The wedding of Divya Sree and Vineeth. Events begin at 9:30 AM; Muhurtham at 11:33 AM.",
   },
   {
     slug: "reception",
     title: "Reception",
     teluguTitle: "రిసెప్షన్",
-    startISO: "2027-02-13T18:00:00-06:00",
+    startISO: "2027-02-13T18:30:00-06:00",
     displayDate: "Saturday, 13 February 2027",
-    displayTime: "6:00 PM",
-    venueName: "",
-    city: "Dallas, Texas",
-    description: "An evening of dinner and celebration with Vineeth and Divya Sree.",
+    displayTime: "6:30 PM",
+    highlight: "An evening of love, laughter and celebration",
+    venueName: "The Bliss at Aubrey",
+    city: "Aubrey, Texas",
+    description: "Reception for Divya Sree and Vineeth: an evening of love, laughter and celebration.",
   },
 ];
 

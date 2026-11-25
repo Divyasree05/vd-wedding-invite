@@ -9,6 +9,7 @@ function mockGoogleFont() {
   };
 }
 
-export const Fraunces = mockGoogleFont;
-export const Instrument_Sans = mockGoogleFont;
+export const Pinyon_Script = mockGoogleFont;
+export const Cormorant_Garamond = mockGoogleFont;
+export const Cinzel = mockGoogleFont;
 export const Gurajada = mockGoogleFont;

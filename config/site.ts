@@ -1,25 +1,56 @@
 export const SITE = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://divi-wedding.vercel.app",
-  /** Placeholder — the couple has not chosen their hashtag yet. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vd-gilt.vercel.app",
   hashtag: "#VD",
-  groom: {
-    short: "Vineeth",
-    full: "Pottabathini Vineeth",
-    parents: "Aravind & Srilatha Pottabathini",
-    relation: "S/O",
-    family: "Pottabathini",
-  },
   bride: {
     short: "Divya Sree",
     full: "Ramagiri Divya Sree",
-    parents: "Ramakrishna & AnuRadha Ramagiri",
-    relation: "D/O",
+    parents: "Ramagiri Ramakrishna & AnuRadha",
+    relation: "D/o",
     family: "Ramagiri",
   },
-  /** Path under /public, e.g. "/audio/our-song.mp3". null hides the music button. */
-  song: null as string | null,
-  /** Couple photos under /public/photos. Empty shows the "coming soon" panel. */
-  photos: [] as { src: string; alt: string; width: number; height: number }[],
+  groom: {
+    short: "Vineeth",
+    full: "Pottabathini Vineeth",
+    parents: "Pottabathini Aravind & Srilatha",
+    relation: "S/o",
+    family: "Pottabathini",
+  },
+  /** Under /public. null hides the music button. */
+  song: "/audio/seetha-kalyanam.mp3" as string | null,
+  /** The reception card's photo (under /public). */
+  receptionPhoto: { src: "/photos/reception.webp", width: 933, height: 1400 },
 } as const;
 
-export const COUPLE = `${SITE.groom.short} & ${SITE.bride.short}`;
+export const COUPLE = `${SITE.bride.short} & ${SITE.groom.short}`;
+
+export interface Photo {
+  src: string;
+  thumb: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+const P = (n: number, w: number, h: number, alt: string): Photo => {
+  const id = `vd-${String(n).padStart(2, "0")}`;
+  return { src: `/photos/${id}.webp`, thumb: `/photos/${id}-thumb.webp`, width: w, height: h, alt };
+};
+
+/** The couple's engagement photographs (web copies of /photos originals). */
+export const PHOTOS: readonly Photo[] = [
+  P(2, 1200, 1800, "Divya Sree and Vineeth standing together in front of the floral backdrop"),
+  P(1, 1200, 1800, "Divya Sree in a gold silk saree, smiling"),
+  P(3, 1200, 1800, "Vineeth and Divya Sree laughing together"),
+  P(9, 1200, 1800, "Vineeth seated, smiling"),
+  P(4, 1200, 1800, "The couple sharing a quiet moment"),
+  P(6, 1800, 1200, "The couple on the floral stage"),
+  P(7, 1200, 1800, "Divya Sree beside the jasmine strings"),
+  P(10, 1200, 1800, "Divya Sree resting her head on Vineeth's shoulder"),
+  P(11, 1200, 1800, "Their hands with the engagement rings"),
+  P(5, 1200, 1800, "Vineeth and Divya Sree side by side"),
+  P(12, 1800, 1200, "The ring exchange"),
+  P(8, 1200, 1800, "Divya Sree on the white and gold sofa"),
+  P(13, 1800, 1349, "The couple walking in with family"),
+  P(14, 1800, 1349, "Family blessings for Divya Sree"),
+  P(15, 1800, 1349, "Family blessings for Vineeth"),
+];

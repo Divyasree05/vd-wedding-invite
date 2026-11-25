@@ -1,27 +1,28 @@
-import { SITE, COUPLE } from "@/config/site";
-import { Muggu } from "./Muggu";
-import { Countdown } from "./Countdown";
-import { Buttas, PattuBorder } from "./journey/Art";
+import { SITE } from "@/config/site";
 
 export function Footer() {
   return (
-    <footer className="reveal-sheet on-silk relative overflow-hidden bg-kumkum-dark">
-      <PattuBorder height={30} />
-      <Buttas className="absolute inset-0 top-[30px]" opacity={0.2} />
-      <div className="relative mx-auto flex max-w-[1200px] flex-col items-center gap-12 px-4 py-16 text-center sm:px-8 sm:py-24">
-        <Countdown />
-        <div className="flex w-full max-w-[420px] items-center gap-4" aria-hidden>
-          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-zari/50" />
-          <Muggu cols={2} rows={3} size={40} diamond lineColor="var(--color-zari)" dotColor="var(--color-ivory)" strokeWidth={3.4} />
-          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-zari/50" />
-        </div>
-        <div className="flex flex-col items-center gap-3">
-          <p className="display text-30 text-ivory">{COUPLE}</p>
-          <p className="kicker text-zari-light">{SITE.hashtag}</p>
-          <p className="max-w-[44ch] text-17 text-ivory/85">
-            With love, the {SITE.groom.family} and {SITE.bride.family} families
-          </p>
-        </div>
+    <footer className="relative overflow-hidden">
+      {/* the painted procession walks along the foot of the page */}
+      <div
+        aria-hidden
+        className="h-[clamp(150px,24vw,240px)] bg-no-repeat"
+        style={{
+          backgroundImage: "url(/art/procession.webp)",
+          backgroundSize: "auto 500%",
+          backgroundPosition: "50% 82%",
+          maskImage: "linear-gradient(to right, transparent, black 18%, black 82%, transparent)",
+          WebkitMaskImage: "linear-gradient(to right, transparent, black 18%, black 82%, transparent)",
+        }}
+      />
+      <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-2 px-4 pb-14 pt-6 text-center">
+        <p className="script text-[clamp(2.4rem,7vw,3.6rem)] text-kumkum">
+          {SITE.bride.short} &amp; {SITE.groom.short}
+        </p>
+        <p className="caps text-zari-deep">{SITE.hashtag}</p>
+        <p className="mt-2 italic text-ink-soft">
+          With love, the {SITE.bride.family} &amp; {SITE.groom.family} families
+        </p>
       </div>
     </footer>
   );

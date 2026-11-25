@@ -6,13 +6,14 @@ import { MusicButton } from "./MusicButton";
 
 const LINKS = [
   { href: "#top", label: "Home" },
+  { href: "#couple", label: "The Couple" },
+  { href: "#muhurtham", label: "Muhurtham" },
   { href: "#events", label: "Celebrations" },
-  { href: "#families", label: "Families" },
-  { href: "#rsvp", label: "RSVP" },
   { href: "#photos", label: "Photos" },
+  { href: "#rsvp", label: "RSVP" },
 ];
 
-/** Hides while you scroll down (so the film gets the whole screen), returns on any scroll up. */
+/** Hides while you scroll down, returns on any scroll up. */
 function useHideOnScroll() {
   const [hidden, setHidden] = useState(false);
   const last = useRef(0);
@@ -29,8 +30,6 @@ function useHideOnScroll() {
   return hidden;
 }
 
-/** A thin silk bar: hamburger on the left, #VD in the middle, RSVP on the
- *  right. The hamburger opens a drawer with the sections. */
 export function SiteNav() {
   const hidden = useHideOnScroll();
   const [open, setOpen] = useState(false);
@@ -53,28 +52,27 @@ export function SiteNav() {
   return (
     <>
       <header
-        className="on-silk sticky top-0 z-[70] border-b border-zari/30 bg-kumkum-dark/80 backdrop-blur-md transition-transform duration-300 ease-out motion-reduce:transition-none"
+        className="sticky top-0 z-[70] transition-transform duration-300 ease-out motion-reduce:transition-none"
         style={{ transform: hidden && !open ? "translateY(-100%)" : "none" }}
       >
-        <div className="mx-auto grid h-16 max-w-[1200px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-3 sm:px-6">
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="site-drawer"
             aria-label={open ? "Close menu" : "Open menu"}
-            className={`hamburger justify-self-start ${open ? "is-open" : ""}`}
+            className={`hamburger bg-ivory/70 ring-1 ring-zari/40 backdrop-blur-sm ${open ? "is-open" : ""}`}
           >
             <span aria-hidden className="hamburger-bar" />
             <span aria-hidden className="hamburger-bar" />
             <span aria-hidden className="hamburger-bar" />
           </button>
-          <span aria-hidden />
-          <div className="flex items-center gap-2 justify-self-end">
+          <div className="flex items-center gap-2">
             <MusicButton />
             <a
               href="#rsvp"
-              className="inline-flex min-h-11 items-center rounded-full bg-zari px-5 text-17 font-semibold text-kumkum-dark transition-colors hover:bg-zari-light"
+              className="inline-flex min-h-11 items-center rounded-full bg-kumkum px-5 font-serif text-[1rem] font-semibold text-ivory shadow-[0_8px_20px_-10px_rgba(122,31,58,0.7)] transition-colors hover:bg-kumkum-deep"
             >
               RSVP
             </a>
@@ -84,16 +82,16 @@ export function SiteNav() {
 
       <div aria-hidden onClick={() => setOpen(false)} className={`drawer-backdrop ${open ? "is-open" : ""}`} />
 
-      <nav id="site-drawer" aria-label="Sections" aria-hidden={!open} inert={!open} className={`drawer on-silk ${open ? "is-open" : ""}`}>
-        <p className="kicker text-zari-light">{SITE.groom.short} &amp; {SITE.bride.short}</p>
-        <ul className="mt-8 space-y-2">
+      <nav id="site-drawer" aria-label="Sections" aria-hidden={!open} inert={!open} className={`drawer paper ${open ? "is-open" : ""}`}>
+        <p className="caps text-zari-deep">{SITE.hashtag}</p>
+        <ul className="mt-6 space-y-1">
           {LINKS.map((l, i) => (
             <li key={l.href} style={{ "--i": i } as CSSProperties}>
               <a
                 ref={i === 0 ? firstLink : undefined}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="display block py-2 text-40 text-ivory transition-colors hover:text-zari-light"
+                className="script block py-1.5 text-[2.4rem] leading-tight text-kumkum transition-colors hover:text-kumkum-deep"
               >
                 {l.label}
               </a>
