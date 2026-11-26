@@ -100,7 +100,7 @@ export function buildGuestConfirmationEmail(row: RsvpRow) {
   const attending = lines.filter((l) => l.status === "yes" || l.status === "maybe");
   const subject = `Thank you for your RSVP — ${COUPLE}`;
   const detail = (l: (typeof lines)[number]) =>
-    `${l.event.title} — ${l.event.displayDate}, ${l.event.displayTime} · ${venueLabel(l.event)}, ${l.event.city}`;
+    `${l.event.title} — ${l.event.displayDate}, ${l.event.displayTime} · ${venueLabel(l.event)}, ${l.event.city} · Dress code: ${l.event.dressCode}`;
   const text = [
     `Dear ${first},`,
     "",
@@ -129,7 +129,7 @@ ${lines
 ${attending
   .map(
     (l) =>
-      `<p style="margin:16px 0 0;color:${C.inkSoft}">${escapeHtml(l.event.displayDate)} · ${escapeHtml(l.event.displayTime)}<br>${escapeHtml(venueLabel(l.event))}, ${escapeHtml(l.event.city)}</p>`,
+      `<p style="margin:16px 0 0;color:${C.inkSoft}">${escapeHtml(l.event.displayDate)} · ${escapeHtml(l.event.displayTime)}<br>${escapeHtml(venueLabel(l.event))}, ${escapeHtml(l.event.city)}<br>Dress code: <strong>${escapeHtml(l.event.dressCode)}</strong></p>`,
   )
   .join("")}
 <p style="margin:24px 0 0">You can change your answer any time on <a href="${SITE.url}" style="color:${C.leaf}">the invitation</a> using the same email.</p>

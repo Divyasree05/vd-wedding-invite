@@ -11,6 +11,31 @@ Approved by Sai, Nov 23, 2026. Sources: the reel research PDF (17 invite reels) 
 DiVa is dark peacock-teal + antique gold + maroon, Cormorant/EB Garamond, an intro gate,
 mandala, falling petals. DIVI uses none of those: a kumkum-silk ground (not dark teal), no gate, no petals.
 
+## v8 (Nov 26, 2026): grander, layered, moving
+Sai's review of v7: the envelope and birds looked cartoonish, the names didn't really go into the
+temple, section joins looked "not in sync", the cursive was too cursive.
+- Envelope: maroon Kanjeevaram silk (Canva texture) with a gold zari border, gold mandala liner,
+  a wax "VD" seal; screen reads "Wedding Invitation of VD", the envelope "Ramagiri & Pottabathini
+  Families' Wedding Invitation". Tap: seal breaks, flap folds back in 3D, the card (the first page
+  itself) slides out and zooms to fill the screen. ~2.2s. No skip link (hash links still skip).
+- Hero is layered (cut from cover.webp): sky, names, temple, lotus pond L/R (sway), arch frame
+  with "Om Shree Ganeshaya Namaha". Scrolling walks through the arch; the names sink behind the
+  gopuram; a light bloom opens into the couple page. Birds are SVG doves/parakeets (SMIL flap +
+  glide), kept to the band between the Om line and the names.
+- Couple page: lamps, ground strip and lower border erased; six bells ring; the baraat (6 cut-out
+  groups) steps and walks forward with the scroll; a real-petal shower plays once.
+- Muhurtham and Invited-by pages removed. Celebrations are portrait cards: an original Kalyanam
+  (Jeelakarra Bellam) painting for the wedding, a sunset party card with their photo for the
+  reception; gold dress-code ribbons (Traditional / Indo-western); only Add to calendar + Directions.
+- Photos: one ribbon with momentum (swipe/drag to speed up or reverse, eases back), pauses under
+  the mouse, tap zooms the photo from where it sits. Removed photo #1 and duplicates #4, #12.
+- Finale on maroon silk: Invited-by strip (Pottabathini & Ramagiri, "Please RSVP below"), gold
+  countdown, the form in a gold frame; silk footer, no procession band.
+- Every painted page is exactly 9:16 (cropped at the sides on tall phones) so cut-outs stay pinned;
+  edges feather into one paper colour (#fbf2da, both paintings colour-matched to it).
+- Fonts: Playfair Display italic for names/titles (less cursive, grander), Cormorant 500+ body.
+- Groom's father: Pottabathini Arvind Kumar.
+
 ## v7 (Nov 25, 2026): painted pages, an envelope, a temple hero
 Asked for: open like a wedding card (reel 1), pages in reel 2's soft hand-painted style with words
 arriving together with the art, a Framer-style hero (big names gliding into a grand temple, birds at

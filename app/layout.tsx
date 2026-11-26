@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7efd8",
+  themeColor: "#fbf2da",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       lang="en"
       className={`${scriptFont.variable} ${serifFont.variable} ${capsFont.variable} ${teluguFont.variable}`}
     >
-      <body className="paper">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

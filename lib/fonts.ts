@@ -1,9 +1,10 @@
-import { Pinyon_Script, Cormorant_Garamond, Cinzel, Gurajada } from "next/font/google";
+import { Playfair_Display, Cormorant_Garamond, Cinzel, Gurajada } from "next/font/google";
 
-/** Flowing script for the couple's names and section titles (as in the painted invites). */
-export const scriptFont = Pinyon_Script({
+/** Grand, high-contrast italic for the couple's names and section titles. */
+export const scriptFont = Playfair_Display({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--nf-script",
   display: "swap",
 });
@@ -11,7 +12,7 @@ export const scriptFont = Pinyon_Script({
 /** Classic serif for everything you read. */
 export const serifFont = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--nf-serif",
   display: "swap",
@@ -20,7 +21,7 @@ export const serifFont = Cormorant_Garamond({
 /** Small engraved capitals for kickers and labels. */
 export const capsFont = Cinzel({
   subsets: ["latin"],
-  weight: ["400", "600"],
+  weight: ["500", "600", "700"],
   variable: "--nf-caps",
   display: "swap",
 });

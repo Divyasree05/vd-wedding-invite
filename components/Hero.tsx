@@ -1,67 +1,58 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { SITE } from "@/config/site";
-import { Flock, Motes } from "./Ambience";
+import { useScrollVars } from "@/lib/scroll";
+import { Birds, type BirdPath } from "./Birds";
+
+// birds keep to the sky at the sides and above the names
+const BIRDS: BirdPath[] = [
+  { top: "13.4%", left: "-12%", from: ["0", "0"], to: ["62vw", "0.4vh"], size: 58, duration: 19, delay: -4, kind: "dove" },
+  { top: "15.2%", left: "-15%", from: ["0", "0"], to: ["60vw", "0.2vh"], size: 40, duration: 21, delay: -5.2, kind: "dove", depth: 0.45 },
+  { top: "13.8%", left: "106%", from: ["0", "0"], to: ["-62vw", "0.3vh"], size: 50, duration: 23, delay: -14, kind: "parakeet", flip: true },
+  { top: "62%", left: "-10%", from: ["0", "0"], to: ["22vw", "-8vh"], size: 40, duration: 24, delay: -9, kind: "parakeet", depth: 0.5 },
+  { top: "58%", left: "104%", from: ["0", "0"], to: ["-22vw", "-7vh"], size: 46, duration: 22, delay: -17, kind: "dove", flip: true, depth: 0.2 },
+];
 
 /**
- * The first page: "Divya Sree weds Vineeth" in the painted sky above the
- * temple. Scrolling glides into the gopuram while the names drift down into
- * it. One variable (--p, 0→1 through the section) drives the whole move.
+ * The first page. A layered painting: sky, the couple's names, the gopuram,
+ * the lotus pond and the carved arch in front. Scrolling walks you through
+ * the arch towards the temple; the names sink down behind the gopuram and
+ * the light opens into the next page.
  */
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const total = r.height - window.innerHeight;
-      const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-      el.style.setProperty("--p", p.toFixed(4));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
+  useScrollVars(ref);
 
   return (
     <section ref={ref} id="top" className="hero" aria-labelledby="hero-names">
       <div className="hero-stage">
-        <div aria-hidden className="scene-backdrop" style={{ backgroundImage: "url(/art/cover.webp)" }} />
-        {/* birds at the sides of the page, never over the names */}
-        <Flock top="18%" left="0" from={["-10vw", "0"]} to={["30vw", "-6vh"]} duration={30} />
-        <Flock top="30%" left="70vw" from={["0", "0"]} to={["34vw", "-8vh"]} duration={34} delay={-12} scale={0.8} />
-        <Flock top="55%" left="-6vw" from={["0", "0"]} to={["28vw", "-10vh"]} duration={38} delay={-22} scale={0.7} />
+        <Birds paths={BIRDS} className="hero-birds" />
 
-        <div className="page-art overflow-hidden">
-          <div aria-hidden className="hero-art absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url(/art/cover.webp)" }}>
-            <span className="sun-glow" />
-          </div>
-          <Motes count={10} />
+        <div className="page-art hero-page">
+          <div aria-hidden className="layer hero-sky" style={{ backgroundImage: "url(/art/hero/sky.webp)" }} />
 
-          {/* between the painted birds (above) and the gopuram (below) */}
-          <div className="hero-names page-text inset-x-[8cqw] top-[24.5%]">
+          {/* the names live between the sky and the temple, so they sink behind it */}
+          <div className="hero-names page-text inset-x-[7cqw] top-[22%]">
             <h1 id="hero-names" className="flex flex-col items-center">
-              <span className="script text-[13.5cqw] leading-[0.95] text-kumkum">{SITE.bride.short}</span>
-              <span className="font-serif text-[5.5cqw] italic leading-tight text-zari-deep">weds</span>
-              <span className="script text-[13.5cqw] leading-[0.95] text-kumkum">{SITE.groom.short}</span>
+              <span className="names-xl">{SITE.bride.short}</span>
+              <span className="weds">weds</span>
+              <span className="names-xl">{SITE.groom.short}</span>
             </h1>
           </div>
 
-          <p className="hero-hint t-caps absolute inset-x-0 bottom-[5%] text-center text-ink-soft">Scroll ↓</p>
+          <div aria-hidden className="layer hero-temple" style={{ backgroundImage: "url(/art/hero/temple.webp)" }} />
+          <div aria-hidden className="layer hero-lotus hero-lotus-l" style={{ backgroundImage: "url(/art/hero/lotusL.webp)" }} />
+          <div aria-hidden className="layer hero-lotus hero-lotus-r" style={{ backgroundImage: "url(/art/hero/lotusR.webp)" }} />
+          <div className="layer hero-frame" style={{ backgroundImage: "url(/art/hero/frame.webp)" }}>
+            <p className="om">|| Om Shree Ganeshaya Namaha ||</p>
+          </div>
+
+          <p className="hero-hint">
+            <span>Scroll</span>
+            <span aria-hidden className="hero-hint-line" />
+          </p>
+          <div aria-hidden className="hero-bloom" />
         </div>
       </div>
     </section>

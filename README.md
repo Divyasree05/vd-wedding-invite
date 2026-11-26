@@ -1,10 +1,11 @@
 # DiVi — Vineeth & Divya Sree's wedding invitation
 
-A one-page invitation and RSVP site in soft, hand-painted South Indian pages. A sealed #VD
-envelope opens on tap (and starts "Seetha Kalyanam"); "Divya Sree weds Vineeth" glides into the
-gopuram; painted pages for the couple, the Muhurtham (Fri 12 Feb 2027, events from 9:30 AM,
-Muhurtham 11:33 AM) and the Reception (Sat 13 Feb 2027, 6:30 PM) at The Bliss at Aubrey, Texas;
-a photo strip with a lightbox; a countdown; the RSVP form. Design decisions: [docs/design.md](docs/design.md).
+A one-page invitation and RSVP site in soft, hand-painted South Indian pages. A maroon-silk
+envelope sealed with a wax "VD" opens on tap (and starts "Seetha Kalyanam"); "Divya Sree weds
+Vineeth" sinks behind the gopuram as you scroll; the baraat walks under ringing bells; printed
+cards for the Muhurtham (Fri 12 Feb 2027, from 9:30 AM, Muhurtham 11:33 AM, Traditional) and the
+Reception (Sat 13 Feb 2027, 6:30 PM, Indo-western) at The Bliss at Aubrey, Texas; a swipeable
+photo ribbon; and the RSVP on maroon silk. Design decisions: [docs/design.md](docs/design.md).
 
 Next.js 16 · React 19 · Tailwind v4 · Drizzle + Postgres · Gmail SMTP.
 

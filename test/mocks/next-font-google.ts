@@ -9,7 +9,7 @@ function mockGoogleFont() {
   };
 }
 
-export const Pinyon_Script = mockGoogleFont;
+export const Playfair_Display = mockGoogleFont;
 export const Cormorant_Garamond = mockGoogleFont;
 export const Cinzel = mockGoogleFont;
 export const Gurajada = mockGoogleFont;

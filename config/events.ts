@@ -14,6 +14,8 @@ export interface WeddingEvent {
   description: string;
   /** e.g. "Muhurtham at 11:33 AM" — shown under the start time. */
   highlight?: string;
+  /** What to wear. */
+  dressCode: string;
 }
 
 /** The auspicious moment itself (the countdown counts to this). */
@@ -29,6 +31,7 @@ export const EVENTS: readonly WeddingEvent[] = [
     displayDate: "Friday, 12 February 2027",
     displayTime: "9:30 AM",
     highlight: "Muhurtham at 11:33 AM",
+    dressCode: "Traditional",
     venueName: "The Bliss at Aubrey",
     city: "Aubrey, Texas",
     description: "The wedding of Divya Sree and Vineeth. Events begin at 9:30 AM; Muhurtham at 11:33 AM.",
@@ -41,6 +44,7 @@ export const EVENTS: readonly WeddingEvent[] = [
     displayDate: "Saturday, 13 February 2027",
     displayTime: "6:30 PM",
     highlight: "An evening of love, laughter and celebration",
+    dressCode: "Indo-western",
     venueName: "The Bliss at Aubrey",
     city: "Aubrey, Texas",
     description: "Reception for Divya Sree and Vineeth: an evening of love, laughter and celebration.",

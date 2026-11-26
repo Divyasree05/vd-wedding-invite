@@ -37,7 +37,23 @@ export async function POST(request: Request) {
   }
 
   const record = normalizeRsvp(parsed.data);
-  const { row, isUpdate } = await upsertRsvp(await getDb(), record);
+  let saved: Awaited<ReturnType<typeof upsertRsvp>>;
+  try {
+    saved = await upsertRsvp(await getDb(), record);
+  } catch (err) {
+    // Most often: no database connected (DATABASE_URL missing on the host).
+    console.error("RSVP could not be saved:", err);
+    return NextResponse.json(
+      {
+        ok: false,
+        errors: {
+          _form: "Sorry, we couldn't save your reply just now. Please try again in a few minutes, or message the family directly.",
+        },
+      },
+      { status: 503 },
+    );
+  }
+  const { row, isUpdate } = saved;
 
   const [familyResult, guestResult] = await Promise.all([
     sendRsvpNotification(row, { isUpdate }),

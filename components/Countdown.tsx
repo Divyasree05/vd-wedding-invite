@@ -39,18 +39,16 @@ export function Countdown() {
 
   return (
     <div className="text-center">
-      <p className="caps text-zari-deep">Counting down to the Muhurtham</p>
+      <p className="kicker text-zari-light">Counting down to the Muhurtham</p>
       {left !== null && left <= 0 ? (
-        <p className="script mt-4 text-[clamp(2.6rem,7vw,4rem)] text-kumkum">Today we celebrate</p>
+        <p className="names-l mt-4 text-[clamp(2.6rem,7vw,4rem)] text-ivory">Today we celebrate</p>
       ) : (
         <dl className="mx-auto mt-6 grid max-w-[640px] grid-cols-4 gap-2 sm:gap-5">
           {cells.map((c) => (
-            <div key={c.label} className="rounded-[14px] bg-ivory/80 px-1 py-4 sm:px-2 ring-1 ring-zari/40 shadow-[0_14px_30px_-20px_rgba(70,40,10,0.5)]">
+            <div key={c.label} className="count-cell">
               <dt className="sr-only">{c.label}</dt>
-              <dd className="font-serif text-[clamp(2rem,6vw,3.25rem)] font-medium leading-none tabular-nums text-kumkum">
-                {c.n === undefined ? "–" : String(c.n).padStart(2, "0")}
-              </dd>
-              <span aria-hidden className="mt-2 block text-[0.6rem] font-semibold uppercase tracking-[0.06em] text-ink-soft [font-family:var(--font-caps)] sm:text-[0.72rem] sm:tracking-[0.16em]">
+              <dd className="count-num">{c.n === undefined ? "–" : String(c.n).padStart(2, "0")}</dd>
+              <span aria-hidden className="count-label">
                 {c.label}
               </span>
             </div>

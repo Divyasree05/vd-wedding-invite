@@ -7,7 +7,6 @@ import { MusicButton } from "./MusicButton";
 const LINKS = [
   { href: "#top", label: "Home" },
   { href: "#couple", label: "The Couple" },
-  { href: "#muhurtham", label: "Muhurtham" },
   { href: "#events", label: "Celebrations" },
   { href: "#photos", label: "Photos" },
   { href: "#rsvp", label: "RSVP" },
@@ -91,7 +90,7 @@ export function SiteNav() {
                 ref={i === 0 ? firstLink : undefined}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="script block py-1.5 text-[2.4rem] leading-tight text-kumkum transition-colors hover:text-kumkum-deep"
+                className="names-m block py-1.5 text-[2.2rem] leading-tight transition-colors hover:text-kumkum-deep"
               >
                 {l.label}
               </a>

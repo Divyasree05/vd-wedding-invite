@@ -11,7 +11,7 @@ export const SITE = {
   groom: {
     short: "Vineeth",
     full: "Pottabathini Vineeth",
-    parents: "Pottabathini Aravind & Srilatha",
+    parents: "Pottabathini Arvind Kumar & Srilatha",
     relation: "S/o",
     family: "Pottabathini",
   },
@@ -39,16 +39,13 @@ const P = (n: number, w: number, h: number, alt: string): Photo => {
 /** The couple's engagement photographs (web copies of /photos originals). */
 export const PHOTOS: readonly Photo[] = [
   P(2, 1200, 1800, "Divya Sree and Vineeth standing together in front of the floral backdrop"),
-  P(1, 1200, 1800, "Divya Sree in a gold silk saree, smiling"),
   P(3, 1200, 1800, "Vineeth and Divya Sree laughing together"),
   P(9, 1200, 1800, "Vineeth seated, smiling"),
-  P(4, 1200, 1800, "The couple sharing a quiet moment"),
   P(6, 1800, 1200, "The couple on the floral stage"),
   P(7, 1200, 1800, "Divya Sree beside the jasmine strings"),
   P(10, 1200, 1800, "Divya Sree resting her head on Vineeth's shoulder"),
   P(11, 1200, 1800, "Their hands with the engagement rings"),
   P(5, 1200, 1800, "Vineeth and Divya Sree side by side"),
-  P(12, 1800, 1200, "The ring exchange"),
   P(8, 1200, 1800, "Divya Sree on the white and gold sofa"),
   P(13, 1800, 1349, "The couple walking in with family"),
   P(14, 1800, 1349, "Family blessings for Divya Sree"),
