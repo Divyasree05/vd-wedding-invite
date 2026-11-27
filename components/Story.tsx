@@ -237,7 +237,7 @@ export function Story() {
               <Img src={`${A}/mountain.webp`} />
             </Layer>
             <Layer style={at(-4, 348, 436, 1570)}>
-              <Img src={`${A}/temple-telugu.webp`} />
+              <Img src={`${A}/temple-gopuram-2.webp`} />
             </Layer>
             <Layer style={at(-3, 1142, 436, 476)}>
               <Img src={`${A}/peacock-pillars.webp`} />
@@ -298,11 +298,7 @@ export function Story() {
             </h1>
 
             <div ref={temple} className="dl px plx-20" style={at(-4, 348, 436, 1570, 9)}>
-              <Img src={`${A}/temple-telugu.webp`} className="in-temple" />
-              {/* garlanded banana stems at the entrance; they ride with the temple so they share its parallax */}
-              <div aria-hidden className="in-temple" style={{ position: "absolute", left: d(4), top: d(-158), width: d(430), height: d(420) }}>
-                <Img src={`${A}/banana-plants.webp`} />
-              </div>
+              <Img src={`${A}/temple-gopuram-2.webp`} className="in-temple" />
             </div>
 
           </div>
