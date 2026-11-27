@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PHOTOS, type Photo } from "@/config/site";
-import { useScrollVars } from "@/lib/scroll";
+import { useReveal } from "@/lib/scroll";
 
 const BASE_SPEED = 38; // px per second, drifting left
 
@@ -20,7 +20,7 @@ export function Photos() {
   const track = useRef<HTMLDivElement>(null);
   const state = useRef({ x: 0, v: 0, hover: false, drag: false, lastX: 0, lastT: 0, moved: 0, paused: false });
   const [zoom, setZoom] = useState<Zoom | null>(null);
-  useScrollVars(section);
+  useReveal(section);
 
   // the drift loop
   useEffect(() => {
@@ -47,8 +47,21 @@ export function Photos() {
       el.style.transform = `translate3d(${s.x.toFixed(2)}px,0,0)`;
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    // only drift while the ribbon is on screen, so it costs nothing while you scroll elsewhere
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !raf) {
+        prev = performance.now();
+        raf = requestAnimationFrame(tick);
+      } else if (!e.isIntersecting && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    });
+    io.observe(el.parentElement ?? el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   useEffect(() => {
@@ -109,20 +122,21 @@ export function Photos() {
   const strip = [...PHOTOS, ...PHOTOS];
 
   return (
-    <section ref={section} id="photos" aria-labelledby="photos-title" className="chapter photos">
-      <div className="chapter-page py-24 sm:py-28">
-        <header className="px-4 text-center">
-          <p className="kicker text-zari-deep">Moments</p>
-          <h2 id="photos-title" className="names-l mt-2 text-[clamp(2.8rem,8vw,4.4rem)]">
+    <section ref={section} id="photos" aria-labelledby="photos-title" className="photos-section">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/art/darbar/images-wrap.webp" alt="" aria-hidden className="photos-wrap-top" />
+      <div>
+        <header className="photos-head" data-reveal>
+          <h2 id="photos-title" className="ref-heading">
             Our Story So Far
           </h2>
-          <p className="mt-3 italic text-ink-soft">
+          <p className="ref-sub">
             <span className="hidden [@media(hover:hover)]:inline">Rest on a photo to pause · </span>Swipe to move · Tap a photo to see it
           </p>
         </header>
 
         <div
-          className="ribbon mt-12"
+          className="ribbon mt-6"
           onPointerEnter={(e) => {
             if (e.pointerType === "mouse") state.current.hover = true;
           }}

@@ -11,6 +11,65 @@ Approved by Sai, Nov 23, 2026. Sources: the reel research PDF (17 invite reels) 
 DiVa is dark peacock-teal + antique gold + maroon, Cormorant/EB Garamond, an intro gate,
 mandala, falling petals. DIVI uses none of those: a kumkum-silk ground (not dark teal), no gate, no petals.
 
+## v12 (Nov 26, 2026): rebuilt on the Darbar Studios design
+Sai confirmed they bought the "Ram Mandir Signature" template from Darbar Studios, so its artwork is
+used (public/art/darbar, downloaded with permission; their couple's photos and their paid fonts are
+not). Layout copied from the reference at its 430px design width (components/Story.tsx, every value a
+design pixel via --d = column/430): sky, sun, clouds, mountains, bell arch + bells, names (Gilda Display
+for Gelgira, Carattere for "weds"/"with"), temple, our unrolling scroll where their invitation card sits,
+peacock garden and arched event cards (our two events + dress codes). Then photos (scalloped strip),
+Invited-by + white RSVP card, the countdown over the elephant pond, footer. Entrance = theirs (layers rise
+375/688/864px, arch scales 2.3→1, names turn in); scroll parallax = theirs (sun/clouds 0.7, mountains
+0.5, temple 0.2); Lenis smooth scroll. Scroll unroll and fades are transform-only (no clip-path/masks).
+
+## v11 (Nov 26, 2026): whole painting, a scroll that unrolls, smooth scrolling
+- First page is now one whole painting (cover.webp minus its painted birds) that fits the phone
+  width, so the pillars are never cut and no layer edges show. Only the gopuram and the lotus
+  clusters are overlays, cut from the same pixels (names sink behind the gopuram; lotus sway).
+  Entrance: the painting settles from warm light (scale 1.1→1), then names, weds, Om.
+- Second page: an old manuscript scroll (Canva parchment, CSS wooden/gold rollers) hangs under the
+  toranam; the page holds (230svh) while it unrolls downwards; petals fall once open.
+- Smooth scrolling with Lenis (duration 1.1), as on the reference site; paused while the envelope
+  is up. The envelope's bottom card reads "VD"; no auto-focus (that drew the red outline).
+
+## v10 (Nov 26, 2026): the reference site's way of doing things
+Inspected rammandirsignature.framer.website (Darbar Studios): the first page builds itself after
+"Tap to Enter" (temple rises, bell frame zooms 2.3→1, bells and names appear); birds are a
+20-bird boids flock (Three.js, colour rgb(36,0,0), max speed 3); type is Gelgira (names, terracotta
+rgba(171,86,38,.72)), Omeliana ("weds"), Minion Pro (text, dark brown rgb(95,37,15)).
+- Opening: the couple's own maroon card photo (Jayaram Cards style) perspective-corrected into a
+  flat envelope (feet painting kept, names erased) + a linen card beneath, both "Wedding
+  Invitation"; "Tap to Open" pill. No envelope opening: the cards dissolve into warm light.
+- First page builds on tap: gopuram + pond rise, the arch settles in from above, pillars slide in,
+  names blur into focus, then the Om line. Not pinned; on scroll the names drift behind the temple.
+- The arch/pillars are anchored to a screen-sized frame (min(100vw, 75svh)), not the 9:16
+  painting, so on phones they are never cut (the "cracks" were the arch ending mid-air).
+- Birds: a 2D-canvas port of the reference flock (cohesion/alignment/separation + slow target).
+- Fonts: Gilda Display (names, titles, upright), Pinyon Script ("weds", envelope), Crimson Pro.
+  Palette moved from rose-maroon to terracotta #a6512a / dark brown #5f250f.
+- Cards back to the earlier length (~0.73): a plain middle band removed from each painting.
+
+## v9 (Nov 26, 2026): one calm flow, light on phones
+Sai's review of v8: envelope not grand enough and too big, "VD" twice, cartoon birds, cracks and a
+missing lotus in the hero, laggy scroll on phones, a gap between pages, funny walking, jerky bells,
+cards and the maroon finale out of sync with the rest, text too bold and large. Reference: the
+Darbar Studios Framer site (rammandirsignature.framer.website) — one warm painting from top to end.
+- Envelope: ivory pearl paper (Canva texture), scalloped jharokha flap with a laser-cut jali window
+  backed in gold foil, gold edges, small wax "VD" seal, only "Wedding Invitation" on it; smaller.
+  Opening: seal lifts, flap folds back, card rises, then the scene dissolves through warm light
+  into the first page (~2s). The mandala behind turns slowly and is more visible.
+- Hero: layers cropped to their subjects (temple, lotus L/R, arch pillars L/R, arch top); sky is
+  plain paper. The balustrade holes under the lotus leaves are filled, and temple + pond move as
+  one, so nothing cracks open. JS writes transforms on those few layers only (lib/scroll.ts).
+  Birds are a far-off flock of fine specks. The couple page slides up over the last frame
+  (margin-top: -100svh) behind a paper veil, so there is no gap.
+- Couple page: bells sway like pendulums; the baraat glides with the scroll (no bobbing).
+- Celebrations: the couple's own Kalyanam artwork (9625 top + bottom, with the original page as
+  the base, old text erased) for the wedding card; a soft pastel reception card; dress code inside
+  each card under the time. Gold ornament dividers tie the sections together.
+- Photos: straight ribbon. Finale and footer on the same paper (no maroon silk).
+- Type: Playfair italic 500 for names/titles, smaller sizes; Cormorant 500 body.
+
 ## v8 (Nov 26, 2026): grander, layered, moving
 Sai's review of v7: the envelope and birds looked cartoonish, the names didn't really go into the
 temple, section joins looked "not in sync", the cursive was too cursive.

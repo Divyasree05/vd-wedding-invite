@@ -2,66 +2,81 @@
 
 import { useEffect, type RefObject } from "react";
 
-/**
- * One requestAnimationFrame loop for the whole page. Every registered
- * element gets three CSS variables, updated as you scroll:
- *   --p    0→1 while a tall sticky section scrolls through (hero, chapters)
- *   --in   0→1 as the element rises into view (bottom → middle of screen)
- *   --out  0→1 as it leaves through the top
- * CSS turns those into the camera moves and page-to-page transitions.
+/*
+ * Scroll-linked motion, kept cheap for phones: one requestAnimationFrame
+ * loop, and each subscriber writes transforms straight onto the few small
+ * layers it moves (no CSS variables cascading through whole sections).
  */
-type Entry = { el: HTMLElement; last: string };
-const entries = new Set<Entry>();
+type Sub = { el: HTMLElement; fn: (p: number) => void; last: number };
+const subs = new Set<Sub>();
 let raf = 0;
-let listening = false;
+let bound = false;
 
 const clamp = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n);
 
 function frame() {
   raf = 0;
   const vh = window.innerHeight;
-  for (const e of entries) {
-    const r = e.el.getBoundingClientRect();
-    if (r.bottom < -vh || r.top > vh * 2) continue;
+  for (const s of subs) {
+    const r = s.el.getBoundingClientRect();
+    if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) continue;
     const span = r.height - vh;
-    const p = span > 0 ? clamp(-r.top / span) : clamp(1 - r.bottom / (vh + r.height));
-    const inn = clamp((vh - r.top) / (vh * 0.65));
-    const out = clamp((vh * 0.9 - r.bottom) / (vh * 0.9));
-    const key = `${p.toFixed(3)}|${inn.toFixed(3)}|${out.toFixed(3)}`;
-    if (key === e.last) continue;
-    e.last = key;
-    e.el.style.setProperty("--p", p.toFixed(4));
-    e.el.style.setProperty("--in", inn.toFixed(4));
-    e.el.style.setProperty("--out", out.toFixed(4));
+    // tall sections: 0→1 while pinned; short ones: 0→1 from entering to leaving
+    const p = span > 1 ? clamp(-r.top / span) : clamp((vh - r.top) / (vh + r.height));
+    if (Math.abs(p - s.last) < 0.0005) continue;
+    s.last = p;
+    s.fn(p);
   }
 }
-
 function schedule() {
   if (!raf) raf = requestAnimationFrame(frame);
 }
 
-export function useScrollVars(ref: RefObject<HTMLElement | null>) {
+/** Calls `fn(progress)` on every frame the element's scroll progress changes. */
+export function useScrollProgress(ref: RefObject<HTMLElement | null>, fn: (p: number) => void, span?: number) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.style.setProperty("--p", "0");
-      el.style.setProperty("--in", "1");
-      el.style.setProperty("--out", "0");
+      fn(0);
       return;
     }
-    const entry: Entry = { el, last: "" };
-    entries.add(entry);
-    if (!listening) {
-      listening = true;
+    const sub: Sub = { el, fn, last: -1 };
+    subs.add(sub);
+    if (!bound) {
+      bound = true;
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule);
     }
     schedule();
     return () => {
-      entries.delete(entry);
+      subs.delete(sub);
     };
-  }, [ref]);
+    // fn is stable per component (defined with refs only)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ref, span]);
+}
+
+/** Sets data-in="true" once the element is well into view (CSS does the reveal). */
+export function useReveal(ref: RefObject<HTMLElement | null>, threshold = 0.18) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            (e.target as HTMLElement).dataset.in = "true";
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold, rootMargin: "0px 0px -8% 0px" },
+    );
+    io.observe(el);
+    el.querySelectorAll<HTMLElement>("[data-reveal]").forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, [ref, threshold]);
 }
 
 /** Fires once when the element first comes well into view. */
@@ -80,7 +95,6 @@ export function useOnceInView(ref: RefObject<HTMLElement | null>, cb: () => void
     );
     io.observe(el);
     return () => io.disconnect();
-    // cb is intentionally captured once
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ref, threshold]);
 }

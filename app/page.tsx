@@ -1,11 +1,11 @@
 import { SiteNav } from "@/components/SiteNav";
 import { Envelope } from "@/components/Envelope";
-import { Hero } from "@/components/Hero";
-import { CoupleScene } from "@/components/CoupleScene";
-import { Celebrations } from "@/components/Celebrations";
+import { Story } from "@/components/Story";
+import { CountdownScene } from "@/components/CountdownScene";
 import { Photos } from "@/components/Photos";
 import { Rsvp } from "@/components/Rsvp";
 import { Footer } from "@/components/Footer";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 export default function Home() {
   return (
@@ -16,14 +16,14 @@ export default function Home() {
       >
         Skip to the celebrations
       </a>
+      <SmoothScroll />
       <Envelope />
       <SiteNav />
       <main>
-        <Hero />
-        <CoupleScene />
-        <Celebrations />
+        <Story />
         <Photos />
         <Rsvp />
+        <CountdownScene />
       </main>
       <Footer />
     </>

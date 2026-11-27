@@ -1,35 +1,58 @@
-import { Playfair_Display, Cormorant_Garamond, Cinzel, Gurajada } from "next/font/google";
+import { Gilda_Display, Crimson_Pro, Pinyon_Script, Carattere, Noto_Serif_Telugu, Inter, Cinzel } from "next/font/google";
 
-/** Grand, high-contrast italic for the couple's names and section titles. */
-export const scriptFont = Playfair_Display({
+/** Elegant upright display serif for the couple's names and titles. */
+export const scriptFont = Gilda_Display({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: "400",
   variable: "--nf-script",
   display: "swap",
 });
 
-/** Classic serif for everything you read. */
-export const serifFont = Cormorant_Garamond({
+/** A calligraphic touch, used sparingly ("weds", the envelope). */
+export const flourishFont = Pinyon_Script({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "400",
+  variable: "--nf-flourish",
+  display: "swap",
+});
+
+/** Book serif for everything you read (close to Minion). */
+export const serifFont = Crimson_Pro({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--nf-serif",
   display: "swap",
 });
 
-/** Small engraved capitals for kickers and labels. */
-export const capsFont = Cinzel({
+/** The flowing "weds" / "with" (as on the reference). */
+export const carattereFont = Carattere({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--nf-caps",
+  weight: "400",
+  variable: "--nf-carattere",
   display: "swap",
 });
 
-/** Telugu accents. */
-export const teluguFont = Gurajada({
+/** Telugu lines (Ganesha namah, the shloka, event titles). */
+export const teluguFont = Noto_Serif_Telugu({
   subsets: ["telugu"],
-  weight: "400",
+  weight: ["400", "500"],
   variable: "--nf-telugu",
+  display: "swap",
+});
+
+/** The countdown digits. */
+export const interFont = Inter({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--nf-inter",
+  display: "swap",
+});
+
+/** Roman inscriptional capitals for the envelope cards: grand, carved, upright. */
+export const regalFont = Cinzel({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--nf-regal",
   display: "swap",
 });

@@ -61,7 +61,7 @@ export function SiteNav() {
             aria-expanded={open}
             aria-controls="site-drawer"
             aria-label={open ? "Close menu" : "Open menu"}
-            className={`hamburger bg-ivory/70 ring-1 ring-zari/40 backdrop-blur-sm ${open ? "is-open" : ""}`}
+            className={`hamburger bg-ivory/90 ring-1 ring-zari/40 ${open ? "is-open" : ""}`}
           >
             <span aria-hidden className="hamburger-bar" />
             <span aria-hidden className="hamburger-bar" />

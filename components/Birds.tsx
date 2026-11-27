@@ -1,111 +1,212 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef } from "react";
 
 /*
- * Painted birds in side view. Each one beats its wings a few times, then
- * glides, while it travels along a slow, slightly rising path and bobs on
- * the air. The wing shapes morph with SMIL (works in every browser).
+ * A small flock that wheels about the sky: classic "boids" (stay together,
+ * fly the same way, don't crowd), drawn as tiny dark birds whose wings beat
+ * in time with their speed. Same idea as the reference site's flock, done in
+ * plain 2D canvas so it stays light on phones. Pauses when off screen.
  */
-// one broad wing with separated primary feathers; every pose has the same
-// commands so SMIL can morph between them
-const WING = {
-  up: "M66 26 C62 16 56 8 46 2 L48 7 L42 5 L45 10 L38 9 L42 14 L34 14 L40 19 L33 21 L44 25 C50 27 56 28 60 29 Z",
-  hi: "M66 26 C60 18 50 11 36 7 L39 11 L32 10 L36 14 L29 14 L34 18 L27 19 L34 22 L29 24 L42 27 C50 28 56 29 60 29 Z",
-  mid: "M66 26 C56 20 42 17 22 18 L28 21 L20 23 L28 25 L21 28 L30 28 L25 32 L34 31 L31 34 L44 31 C50 30 56 30 60 29 Z",
-  down: "M66 26 C62 36 56 46 46 56 L47 50 L41 53 L43 47 L37 48 L41 43 L34 42 L40 38 L35 36 L46 33 C51 31 56 30 60 29 Z",
-};
-// three beats, then a long glide with the wings held a little high
-const FLAP = [WING.mid, WING.up, WING.mid, WING.down, WING.mid, WING.up, WING.mid, WING.down, WING.mid, WING.hi, WING.hi, WING.mid].join(";");
-const FLAP_TIMES = "0;0.06;0.12;0.18;0.24;0.3;0.36;0.42;0.48;0.56;0.88;1";
-const SPLINES = Array(11).fill("0.45 0 0.55 1").join(";");
+type V = { x: number; y: number; z: number };
+type Bird = { p: V; v: V; phase: number };
 
-const KINDS = {
-  dove: { back: "#9d917f", belly: "#f1ebe0", wing1: "#d9d0c2", wing2: "#8c7f6c", far: "#7d715f", beak: "#c98b5a", tail: "#8a7d6a" },
-  parakeet: { back: "#6f8f5c", belly: "#cfe0a8", wing1: "#a9c78a", wing2: "#5d7d4b", far: "#56724a", beak: "#c4573d", tail: "#5d7d4b" },
+const COUNT = 20;
+const MAX_SPEED = 3;
+const COHESION = 1.2;
+const BOUND = 220; // world units the flock keeps within
+const CAM_Z = 350;
+const COLOR = "rgba(52, 22, 10, 0.82)";
+
+const len = (a: V) => Math.hypot(a.x, a.y, a.z);
+const norm = (a: V, s = 1): V => {
+  const l = len(a) || 1;
+  return { x: (a.x / l) * s, y: (a.y / l) * s, z: (a.z / l) * s };
 };
 
-function Bird({ kind, id }: { kind: keyof typeof KINDS; id: string }) {
-  const c = KINDS[kind];
-  const begin = `-${(id.length % 5) * 0.37}s`;
-  const flap = (
-    <animate attributeName="d" dur="2.6s" repeatCount="indefinite" values={FLAP} keyTimes={FLAP_TIMES} calcMode="spline" keySplines={SPLINES} begin={begin} />
-  );
-  return (
-    <svg viewBox="0 0 112 60" className="block h-auto w-full overflow-visible" aria-hidden>
-      <defs>
-        <linearGradient id={`b-${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={c.back} />
-          <stop offset="0.55" stopColor={c.belly} />
-        </linearGradient>
-        <linearGradient id={`w-${id}`} x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={c.wing1} />
-          <stop offset="1" stopColor={c.wing2} />
-        </linearGradient>
-      </defs>
-      {/* far wing, behind the body, smaller and darker */}
-      <path fill={c.far} opacity="0.9" transform="translate(14 -2) scale(0.82)">
-        {flap}
-      </path>
-      {/* fanned tail */}
-      <path d="M27 30 L7 24 C6 27 6 29 7 31 C6 33 6 35 7 38 L27 34 Z" fill={c.tail} />
-      <path d="M9 27 L24 31 M9 35 L24 32" stroke={c.belly} strokeOpacity="0.35" strokeWidth="0.8" />
-      {/* plump body and head */}
-      <path
-        d="M24 30 C30 24 44 22 58 23 C68 23 76 24 84 22 C88 20 94 19 98 21 C101 23 102 25 101 27 L106 28.5 L100 29.6 C98 32 94 34 88 34 C80 37 66 40 50 39 C40 38 32 36 24 33 Z"
-        fill={`url(#b-${id})`}
-      />
-      <circle cx="96" cy="23.6" r="1.25" fill="#2a241c" />
-      <path d="M101 26.6 L107 28.4 L100.5 29.6 Z" fill={c.beak} />
-      {/* near wing */}
-      <path fill={`url(#w-${id})`}>{flap}</path>
-    </svg>
-  );
-}
+export function Birds({ className = "" }: { className?: string }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
 
-export type BirdPath = {
-  /** start and end, relative to the layer (vw/vh or %) */
-  from: [string, string];
-  to: [string, string];
-  top: string;
-  left: string;
-  size: number; // px
-  duration: number; // s
-  delay?: number; // s (negative = already on the way)
-  kind?: keyof typeof KINDS;
-  /** flying leftwards */
-  flip?: boolean;
-  /** 0..1, far birds are fainter */
-  depth?: number;
-};
+  useEffect(() => {
+    const cv = canvas.current;
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    if (!ctx) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function Birds({ paths, className = "" }: { paths: BirdPath[]; className?: string }) {
-  return (
-    <div aria-hidden className={`birds pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
-      {paths.map((b, i) => (
-        <div
-          key={i}
-          className="bird-path"
-          style={
-            {
-              top: b.top,
-              left: b.left,
-              width: b.size,
-              "--x0": b.from[0],
-              "--y0": b.from[1],
-              "--x1": b.to[0],
-              "--y1": b.to[1],
-              "--dur": `${b.duration}s`,
-              "--delay": `${b.delay ?? 0}s`,
-              "--depth": b.depth ?? 0,
-            } as CSSProperties
+    // deterministic start so it always looks composed
+    let seed = 7;
+    const rnd = () => {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647 - 0.5;
+    };
+    const birds: Bird[] = Array.from({ length: COUNT }, () => ({
+      p: { x: rnd() * 260, y: rnd() * 160 + 40, z: rnd() * 260 },
+      v: { x: rnd() * 2 + 1, y: rnd() * 1, z: rnd() * 2 },
+      phase: (rnd() + 0.5) * Math.PI * 2,
+    }));
+    // the flock drifts around a slow-moving point in the upper sky
+    const target: V = { x: 0, y: 70, z: 0 };
+
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let focal = 1;
+    const resize = () => {
+      const r = cv.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width;
+      h = r.height;
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      focal = h / 2 / Math.tan((30 * Math.PI) / 180);
+    };
+    resize();
+
+    let raf = 0;
+    let running = false;
+    let last = performance.now();
+    let t = 0;
+
+    const step = (dt: number) => {
+      t += dt;
+      target.x = Math.sin(t * 0.13) * 120;
+      target.y = 60 + Math.sin(t * 0.21) * 40;
+      for (let i = 0; i < COUNT; i++) {
+        const b = birds[i];
+        const acc: V = { x: 0, y: 0, z: 0 };
+        const coh: V = { x: 0, y: 0, z: 0 };
+        const ali: V = { x: 0, y: 0, z: 0 };
+        const sep: V = { x: 0, y: 0, z: 0 };
+        let n = 0;
+        for (let j = 0; j < COUNT; j++) {
+          if (i === j) continue;
+          const o = birds[j];
+          const dx = b.p.x - o.p.x;
+          const dy = b.p.y - o.p.y;
+          const dz = b.p.z - o.p.z;
+          const d2 = dx * dx + dy * dy + dz * dz;
+          if (d2 < 6400) {
+            coh.x += o.p.x;
+            coh.y += o.p.y;
+            coh.z += o.p.z;
+            ali.x += o.v.x;
+            ali.y += o.v.y;
+            ali.z += o.v.z;
+            n++;
+            if (d2 < 625 && d2 > 0) {
+              const d = Math.sqrt(d2);
+              sep.x += dx / d / d;
+              sep.y += dy / d / d;
+              sep.z += dz / d / d;
+            }
           }
-        >
-          <div className="bird-bob" style={{ animationDelay: `${-i * 0.7}s` }}>
-            <div style={{ transform: b.flip ? "scaleX(-1)" : undefined }}>
-              <Bird kind={b.kind ?? "dove"} id={`${i}${"x".repeat(i % 5)}`} />
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
+        }
+        if (n > 0) {
+          const c = norm({ x: coh.x / n - b.p.x, y: coh.y / n - b.p.y, z: coh.z / n - b.p.z }, COHESION);
+          const a = norm(ali, 0.5);
+          const s = norm(sep, 1.5);
+          acc.x += c.x + a.x + s.x;
+          acc.y += c.y + a.y + s.y;
+          acc.z += c.z + a.z + s.z;
+        }
+        const pull = norm({ x: target.x - b.p.x, y: target.y - b.p.y, z: target.z - b.p.z }, COHESION * 0.8);
+        acc.x += pull.x;
+        acc.y += pull.y;
+        acc.z += pull.z;
+        if (Math.abs(b.p.x) > BOUND) acc.x -= Math.sign(b.p.x) * 2;
+        if (Math.abs(b.p.y - 40) > BOUND * 0.7) acc.y -= Math.sign(b.p.y - 40) * 2;
+        if (Math.abs(b.p.z) > BOUND) acc.z -= Math.sign(b.p.z) * 2;
+        b.v.x += acc.x * dt * 5;
+        b.v.y += acc.y * dt * 5;
+        b.v.z += acc.z * dt * 5;
+        if (len(b.v) > MAX_SPEED) b.v = norm(b.v, MAX_SPEED);
+        b.p.x += b.v.x * dt * 40;
+        b.p.y += b.v.y * dt * 40;
+        b.p.z += b.v.z * dt * 40;
+      }
+    };
+
+    // the bird: two wing triangles and a little keel, like the reference geometry
+    const draw = () => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = COLOR;
+      const cx = w / 2;
+      const cy = h / 2;
+      const order = birds.map((_, i) => i).sort((a, b) => birds[a].p.z - birds[b].p.z);
+      for (const i of order) {
+        const b = birds[i];
+        const f = norm(b.v);
+        let r: V = { x: f.z, y: 0, z: -f.x };
+        if (len(r) < 1e-3) r = { x: 1, y: 0, z: 0 };
+        r = norm(r);
+        const u: V = { x: f.y * r.z - f.z * r.y, y: f.z * r.x - f.x * r.z, z: f.x * r.y - f.y * r.x };
+        const flap = Math.sin(t * len(b.v) * 4 + b.phase) * 1.5;
+        const P = (lx: number, ly: number, lz: number) => {
+          const X = b.p.x + r.x * lx + u.x * ly + f.x * lz;
+          const Y = b.p.y + r.y * lx + u.y * ly + f.y * lz;
+          const Z = b.p.z + r.z * lx + u.z * ly + f.z * lz;
+          const s = focal / (CAM_Z - Z);
+          return [cx + X * s, cy - Y * s] as const;
+        };
+        const nose = P(0, 0, 1.5);
+        const tail = P(0, 0, -1.5);
+        const lw = P(-3, flap, 0);
+        const rw = P(3, flap, 0);
+        const keel = P(0, 0.6, 0);
+        ctx.beginPath();
+        ctx.moveTo(tail[0], tail[1]);
+        ctx.lineTo(lw[0], lw[1]);
+        ctx.lineTo(nose[0], nose[1]);
+        ctx.lineTo(rw[0], rw[1]);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(tail[0], tail[1]);
+        ctx.lineTo(keel[0], keel[1]);
+        ctx.lineTo(nose[0], nose[1]);
+        ctx.closePath();
+        ctx.fill();
+      }
+    };
+
+    const loop = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      step(dt);
+      draw();
+      raf = requestAnimationFrame(loop);
+    };
+
+    if (reduce) {
+      for (let k = 0; k < 120; k++) step(0.016);
+      draw();
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && !running) {
+          running = true;
+          last = performance.now();
+          raf = requestAnimationFrame(loop);
+        } else if (!e.isIntersecting && running) {
+          running = false;
+          cancelAnimationFrame(raf);
+        }
+      },
+      { threshold: 0.05 },
+    );
+    io.observe(cv);
+    const ro = new ResizeObserver(resize);
+    ro.observe(cv);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      ro.disconnect();
+    };
+  }, []);
+
+  return <canvas ref={canvas} aria-hidden className={`pointer-events-none absolute ${className}`} />;
 }

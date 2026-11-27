@@ -9,7 +9,10 @@ function mockGoogleFont() {
   };
 }
 
-export const Playfair_Display = mockGoogleFont;
-export const Cormorant_Garamond = mockGoogleFont;
+export const Gilda_Display = mockGoogleFont;
+export const Crimson_Pro = mockGoogleFont;
+export const Pinyon_Script = mockGoogleFont;
+export const Carattere = mockGoogleFont;
+export const Noto_Serif_Telugu = mockGoogleFont;
+export const Inter = mockGoogleFont;
 export const Cinzel = mockGoogleFont;
-export const Gurajada = mockGoogleFont;
