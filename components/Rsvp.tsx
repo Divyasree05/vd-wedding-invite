@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { SITE } from "@/config/site";
+import { EVENTS, mapsUrl } from "@/config/events";
 import { useReveal } from "@/lib/scroll";
 import { RsvpForm } from "./RsvpForm";
 
@@ -9,6 +10,13 @@ import { RsvpForm } from "./RsvpForm";
 export function Rsvp() {
   const ref = useRef<HTMLElement>(null);
   useReveal(ref);
+  const directionsEvent = EVENTS.find((event) => event.venueName);
+  const directionsUrl = directionsEvent ? mapsUrl(directionsEvent) : null;
+  const mapEmbedUrl =
+    directionsEvent && directionsUrl
+      ? `https://maps.google.com/maps?q=${encodeURIComponent(`${directionsEvent.venueName}, ${directionsEvent.city}`)}&z=14&output=embed`
+      : null;
+
   return (
     <section ref={ref} id="rsvp" aria-labelledby="rsvp-title" className="rsvp-section">
       <div className="col col-pad">
@@ -17,10 +25,9 @@ export function Rsvp() {
           <img src="/art/darbar/top-design.webp" alt="" aria-hidden className="top-design" />
           <p className="invited-kicker">Invited by</p>
           <p className="invited-names">
-            The {SITE.groom.family} &amp; {SITE.bride.family} Families
-          </p>
-          <p className="invited-rsvp">
-            Please RSVP below <span aria-hidden>↓</span>
+            {SITE.groom.parents}
+            <br />
+            {SITE.bride.parents}
           </p>
         </div>
 
@@ -32,6 +39,33 @@ export function Rsvp() {
           <div className="rsvp-card">
             <RsvpForm />
           </div>
+          {directionsEvent && directionsUrl && mapEmbedUrl ? (
+            <section
+              aria-labelledby="venue-directions-title"
+              className="mx-auto mt-8 w-full max-w-[520px] overflow-hidden rounded-[30px] bg-gradient-to-br from-amber-900 via-[#86520f] to-[#a56616] text-ivory shadow-2xl"
+            >
+              <div className="px-6 py-6 text-center sm:px-8 sm:py-7">
+                <h3 id="venue-directions-title" className="font-serif text-2xl font-semibold text-amber-200">
+                  Directions to the venue
+                </h3>
+                <a
+                  href={directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full border border-amber-200/60 px-5 text-17 font-semibold text-amber-100 transition-colors hover:bg-white/10"
+                >
+                  Open in Google Maps
+                </a>
+              </div>
+              <iframe
+                title={`Map to ${directionsEvent.venueName}`}
+                src={mapEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="block h-64 w-full border-0 sm:h-72"
+              />
+            </section>
+          ) : null}
         </div>
       </div>
     </section>
