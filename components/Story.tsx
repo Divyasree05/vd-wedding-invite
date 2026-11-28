@@ -16,6 +16,9 @@ import { Petals } from "./Petals";
  * path, then the peacock garden and the celebration cards.
  */
 const A = "/art/darbar";
+const PEACOCK_TOP = 1240;
+const PEACOCK_HEIGHT = 2174;
+const SCENE_HEIGHT = PEACOCK_TOP + PEACOCK_HEIGHT;
 const d = (n: number) => `calc(${n} * var(--d))`;
 const at = (x: number, y: number, w: number, h?: number, z?: number): CSSProperties => ({
   left: d(x),
@@ -60,17 +63,31 @@ function EventCard({ e }: { e: WeddingEvent }) {
         <h3 className="ev-title">{isWedding ? "The Wedding" : e.title}</h3>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`${A}/countdown-divider.webp`} alt="" aria-hidden className="evc2-divider" />
-        <p className="ev-date">{e.displayDate}</p>
+        <p className="ev-date" style={{ fontSize: "1.25em" }}>{e.displayDate}</p>
         {isWedding ? (
           <>
-            <p className="ev-line">Events begin at {e.displayTime}</p>
             <p className="ev-line ev-accent">{e.highlight}</p>
+            <p className="ev-line">Celebrations commence at {e.displayTime}</p>
           </>
         ) : (
           <p className="ev-line">{e.displayTime} onwards</p>
         )}
-        <p className="ev-line">
-          {venueLabel(e)}, {e.city}
+        <p className="ev-line ev-location" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.35em" }}>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            width="1em"
+            height="1em"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <span>{venueLabel(e)}</span>
         </p>
         <p className="ev-dress">
           Dress code · <span>{e.dressCode}</span>
@@ -229,7 +246,7 @@ export function Story() {
     <section ref={root} id="top" className="story" aria-labelledby="hero-names">
       <div ref={backdrop} aria-hidden className="story-backdrop">
         <div className="col">
-          <div className="canvas" style={{ height: d(3600) }}>
+          <div className="canvas" style={{ height: d(SCENE_HEIGHT) }}>
             <Layer style={at(-3, -1, 434, 802)}>
               <Img src={`${A}/sky.webp`} className="cover" />
             </Layer>
@@ -242,7 +259,7 @@ export function Story() {
             <Layer style={at(-3, 1142, 436, 476)}>
               <Img src={`${A}/peacock-pillars.webp`} />
             </Layer>
-            <Layer style={at(-3, 1240, 436, 2174)}>
+            <Layer style={at(-3, PEACOCK_TOP, 436, PEACOCK_HEIGHT)}>
               <Img src={`${A}/peacock-bg.webp`} />
             </Layer>
             <div className="dl tan-fill" style={at(-3, 3380, 436, 700)} />
@@ -250,7 +267,7 @@ export function Story() {
         </div>
       </div>
       <div className="col">
-        <div className="canvas" style={{ height: d(3600) }}>
+        <div className="canvas" style={{ height: d(SCENE_HEIGHT) }}>
           {/* ---------- the opening scene ---------- */}
           <div className="grp grp-details">
             <Layer style={at(-3, -1, 434, 802, -1)}>
@@ -308,33 +325,28 @@ export function Story() {
             <Layer style={at(-3, 1142, 436, 476, 0)}>
               <Img src={`${A}/peacock-pillars.webp`} />
             </Layer>
-            <Layer style={at(-3, 1240, 436, 2174, 1)}>
+            <Layer style={at(-3, PEACOCK_TOP, 436, PEACOCK_HEIGHT, 1)}>
               <Img src={`${A}/peacock-bg.webp`} />
             </Layer>
             <div className="dl tan-fill" style={at(-3, 3380, 436, 700, 1)} />
 
-            <div id="events" className="dl ev-head" style={at(40, 1858, 350, undefined, 10)}>
-              <h2 className="ev-heading">The Celebrations</h2>
-              <p className="ev-sub">Mark your calendars, we can&rsquo;t wait to celebrate with you</p>
-            </div>
-
-            <div className="dl" style={at(29, 1950, 372, 700, 9)}>
+            <div className="dl" style={at(29, 1640, 372, 700, 9)}>
               <EventCard e={wedding} />
             </div>
-            <div className="dl" style={at(29, 2770, 372, 655, 9)}>
+            <div className="dl" style={at(29, 2480, 372, 655, 9)}>
               <EventCard e={reception} />
             </div>
 
-            <Layer style={at(-2, 2690, 71, 102, 8)}>
+            <Layer style={at(-2, 2400, 71, 102, 8)}>
               <Img src={`${A}/pillar-l1.webp`} />
             </Layer>
-            <Layer style={at(361, 2690, 70, 101, 8)}>
+            <Layer style={at(361, 2400, 70, 101, 8)}>
               <Img src={`${A}/pillar-r3.webp`} />
             </Layer>
-            <Layer style={at(-2, 3450, 71, 102, 8)}>
+            <Layer style={at(-2, 3180, 71, 102, 8)}>
               <Img src={`${A}/pillar-l3.webp`} />
             </Layer>
-            <Layer style={at(361, 3450, 70, 101, 8)}>
+            <Layer style={at(361, 3180, 70, 101, 8)}>
               <Img src={`${A}/pillar-r3.webp`} />
             </Layer>
           </div>

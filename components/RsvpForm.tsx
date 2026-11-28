@@ -232,29 +232,7 @@ export function RsvpForm() {
               onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
             />
           </div>
-          <fieldset>
-            <legend className="text-17 font-semibold">
-              You’re here for <span className="font-normal text-ink-soft">(optional)</span>
-            </legend>
-            <div className="mt-2 flex gap-2">
-              {(
-                [
-                  ["groom", "Groom’s side"],
-                  ["bride", "Bride’s side"],
-                ] as const
-              ).map(([v, label]) => (
-                <button
-                  key={v}
-                  type="button"
-                  aria-pressed={side === v}
-                  onClick={() => setSide(side === v ? null : v)}
-                  className="inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-line px-3 text-17 transition-colors aria-pressed:border-kumkum aria-pressed:bg-kumkum aria-pressed:text-ivory"
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </fieldset>
+       
         </div>
 
         <div

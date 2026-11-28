@@ -1244,6 +1244,39 @@ body {
   .ev-head {
     text-align: center;
   }
+  .ev-banner {
+    position: relative;
+    padding: calc(10 * var(--d)) calc(30 * var(--d));
+    border: 2px solid var(--color-zari);
+    border-radius: calc(14 * var(--d));
+    background: linear-gradient(180deg, #fef6ea, #ffe9aa);
+    box-shadow: 0 calc(5 * var(--d)) calc(14 * var(--d)) rgba(55, 30, 7, 0.22), inset 0 1px rgba(255, 255, 255, 0.85);
+  }
+  .ev-banner::before {
+    position: absolute;
+    inset: calc(4 * var(--d));
+    border: 1px solid rgba(181, 138, 62, 0.6);
+    border-radius: calc(9 * var(--d));
+    content: "";
+    pointer-events: none;
+  }
+  .ev-banner-flourish {
+    position: absolute;
+    top: 50%;
+    color: var(--color-zari-deep);
+    font-family: var(--font-serif);
+    font-size: calc(22 * var(--d));
+    line-height: 1;
+    text-shadow: 0 1px rgba(255, 255, 255, 0.65);
+    transform: translateY(-50%);
+  }
+  .ev-banner-flourish-left {
+    left: calc(9 * var(--d));
+  }
+  .ev-banner-flourish-right {
+    right: calc(9 * var(--d));
+    transform: translateY(-50%) rotate(180deg);
+  }
   .ev-heading {
     font-family: var(--font-serif);
     font-weight: 600;
