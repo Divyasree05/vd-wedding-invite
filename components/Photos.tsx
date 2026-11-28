@@ -128,10 +128,10 @@ export function Photos() {
       <div>
         <header className="photos-head" data-reveal>
           <h2 id="photos-title" className="ref-heading">
-            Our Story So Far
+            Memories to cherish
           </h2>
           <p className="ref-sub">
-            <span className="hidden [@media(hover:hover)]:inline">Rest on a photo to pause · </span>Swipe to move · Tap a photo to see it
+            <span className="hidden [@media(hover:hover)]:inline">  </span>
           </p>
         </header>
 

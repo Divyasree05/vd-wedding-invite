@@ -17,7 +17,7 @@ import { Petals } from "./Petals";
  */
 const A = "/art/darbar";
 const PEACOCK_TOP = 1240;
-const PEACOCK_HEIGHT = 2174;
+const PEACOCK_HEIGHT = 2074;
 const SCENE_HEIGHT = PEACOCK_TOP + PEACOCK_HEIGHT;
 const d = (n: number) => `calc(${n} * var(--d))`;
 const at = (x: number, y: number, w: number, h?: number, z?: number): CSSProperties => ({
@@ -262,7 +262,7 @@ export function Story() {
             <Layer style={at(-3, PEACOCK_TOP, 436, PEACOCK_HEIGHT)}>
               <Img src={`${A}/peacock-bg.webp`} />
             </Layer>
-            <div className="dl tan-fill" style={at(-3, 3380, 436, 700)} />
+            <div className="dl tan-fill" style={at(-3, SCENE_HEIGHT - 34, 436, 700)} />
           </div>
         </div>
       </div>
@@ -328,7 +328,7 @@ export function Story() {
             <Layer style={at(-3, PEACOCK_TOP, 436, PEACOCK_HEIGHT, 1)}>
               <Img src={`${A}/peacock-bg.webp`} />
             </Layer>
-            <div className="dl tan-fill" style={at(-3, 3380, 436, 700, 1)} />
+            <div className="dl tan-fill" style={at(-3, SCENE_HEIGHT - 34, 436, 700, 1)} />
 
             <div className="dl" style={at(29, 1640, 372, 700, 9)}>
               <EventCard e={wedding} />
@@ -337,10 +337,10 @@ export function Story() {
               <EventCard e={reception} />
             </div>
 
-            <Layer style={at(-2, 2400, 71, 102, 8)}>
+            <Layer style={at(-2, 2390, 71, 102, 8)}>
               <Img src={`${A}/pillar-l1.webp`} />
             </Layer>
-            <Layer style={at(361, 2400, 70, 101, 8)}>
+            <Layer style={at(361, 2390, 70, 101, 8)}>
               <Img src={`${A}/pillar-r3.webp`} />
             </Layer>
             <Layer style={at(-2, 3180, 71, 102, 8)}>

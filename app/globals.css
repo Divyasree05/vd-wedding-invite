@@ -1386,7 +1386,8 @@ body {
   .photos-wrap-top {
     display: block;
     width: 100%;
-    height: auto;
+    height: 6vw;
+    object-fit: fill;
     margin-top: -1.2rem;
     position: relative;
     z-index: 1;
@@ -1539,7 +1540,7 @@ body {
     display: block;
     width: 100%;
     height: auto;
-    margin-top: -40px;
+    margin-top: -200px;
   }
   .footer-names {
     font-family: var(--font-script);
