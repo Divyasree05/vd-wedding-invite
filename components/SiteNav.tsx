@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { SITE } from "@/config/site";
+import { EVENTS, mapsUrl } from "@/config/events";
 import { MusicButton } from "./MusicButton";
+
+const DIRECTIONS_URL = EVENTS.map(mapsUrl).find((url) => url !== null) ?? "#rsvp";
 
 const LINKS = [
   { href: "#top", label: "Home" },
@@ -10,6 +13,7 @@ const LINKS = [
   { href: "#events", label: "Celebrations" },
   { href: "#photos", label: "Photos" },
   { href: "#rsvp", label: "RSVP" },
+  { href: DIRECTIONS_URL, label: "Directions", external: true },
 ];
 
 /** Hides while you scroll down, returns on any scroll up. */
@@ -75,6 +79,14 @@ export function SiteNav() {
             >
               RSVP
             </a>
+            <a
+              href={DIRECTIONS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center rounded-full bg-kumkum px-5 font-serif text-[1rem] font-semibold text-ivory shadow-[0_8px_20px_-10px_rgba(122,31,58,0.7)] transition-colors hover:bg-kumkum-deep"
+            >
+              Directions
+            </a>
           </div>
         </div>
       </header>
@@ -90,6 +102,8 @@ export function SiteNav() {
                 ref={i === 0 ? firstLink : undefined}
                 href={l.href}
                 onClick={() => setOpen(false)}
+                target={l.external ? "_blank" : undefined}
+                rel={l.external ? "noopener noreferrer" : undefined}
                 className="names-m block py-1.5 text-[2.2rem] leading-tight transition-colors hover:text-kumkum-deep"
               >
                 {l.label}
