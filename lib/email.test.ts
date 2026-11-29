@@ -35,7 +35,7 @@ describe("family email", () => {
     expect(subject).toBe("New RSVP: Ravi <b>Kumar</b> · 3 coming");
     expect(text).toContain("Pelli Muhurtham: Joyfully attending · 3 guests");
     expect(text).toContain("Reception: Can't make it");
-    expect(text).toContain("Food: 2 vegetarian · 1 non-vegetarian");
+    expect(text).toContain("Reception food preference: 2 vegetarian · 1 non-vegetarian");
     expect(html).toContain("Ravi &lt;b&gt;Kumar&lt;/b&gt;");
     expect(html).not.toContain("<b>Kumar</b>");
   });
@@ -45,7 +45,7 @@ describe("family email", () => {
     const totals = computeTotals([row, { ...row, id: "2", email: "b@x.com", side: "bride", muhurthamCount: 2, vegCount: 2, nonvegCount: 0 }]);
     const { html, text } = buildRsvpEmail(row, { isUpdate: true, totals });
     expect(text).toContain("So far (2 replies): Pelli Muhurtham 5 coming");
-    expect(text).toContain("Plates 4 veg / 1 non-veg");
+    expect(text).toContain("Reception food: 4 veg / 1 non-veg");
     expect(text).toContain("/guests (password: sesame-123)");
     expect(html).toContain("sesame-123");
     expect(html).toContain("Updated RSVP: Ravi");

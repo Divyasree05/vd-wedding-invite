@@ -104,13 +104,13 @@ export default async function GuestsPage({ searchParams }: { searchParams: Promi
         <div className="gl-stat">
           <span className="gl-num">{totals.veg}</span>
           <span className="gl-label">
-            <i className="gl-food gl-veg" aria-hidden /> Veg plates
+            <i className="gl-food gl-veg" aria-hidden /> Veg · reception
           </span>
         </div>
         <div className="gl-stat">
           <span className="gl-num">{totals.nonveg}</span>
           <span className="gl-label">
-            <i className="gl-food gl-nonveg" aria-hidden /> Non-veg plates
+            <i className="gl-food gl-nonveg" aria-hidden /> Non-veg · reception
           </span>
         </div>
       </section>

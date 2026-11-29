@@ -39,9 +39,33 @@ describe("RsvpForm", () => {
     const body = JSON.parse(fetchMock.mock.calls[0][1].body);
     expect(body.events.muhurtham).toEqual({ status: "yes", count: 2 });
     expect(body.events.reception.status).toBeNull();
-    // plates default to the headcount as vegetarian until changed
-    expect(body.food).toEqual({ veg: 2, nonveg: 0 });
+    // food is asked for the reception only, so nothing is sent for the muhurtham alone
+    expect(body.food).toEqual({ veg: 0, nonveg: 0 });
     expect(screen.getByText(/Pelli Muhurtham:/).parentElement).toHaveTextContent("Joyfully yes · 2 guests");
+  });
+
+  it("asks for food preference only once they're coming to the reception", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ ok: true, isUpdate: false }), { status: 200 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    render(<RsvpForm />);
+    await fillBasics(user);
+    expect(screen.queryByText("Food preference")).not.toBeInTheDocument();
+    await user.click(screen.getAllByLabelText("Joyfully yes")[0]);
+    expect(screen.queryByText("Food preference")).not.toBeInTheDocument();
+    await user.click(screen.getAllByLabelText("Maybe")[1]);
+    expect(screen.getByText("Food preference")).toBeInTheDocument();
+    // two at the reception: defaults to both vegetarian, then one switches
+    await user.click(screen.getAllByRole("button", { name: "One more guest" })[1]);
+    await user.click(screen.getByRole("button", { name: "One fewer vegetarian" }));
+    await user.click(screen.getByRole("button", { name: "One more non-vegetarian" }));
+    await user.click(screen.getByRole("button", { name: "Send my RSVP" }));
+    await screen.findByText("Thank you, Ravi!");
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.events.reception).toEqual({ status: "maybe", count: 2 });
+    expect(body.food).toEqual({ veg: 1, nonveg: 1 });
   });
 
   it("shows a designed error when the network fails, keeping the answers", async () => {

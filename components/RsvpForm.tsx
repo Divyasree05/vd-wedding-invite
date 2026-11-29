@@ -90,10 +90,11 @@ export function RsvpForm() {
   const [values, setValues] = useState({ fullName: "", email: "", phone: "", message: "" });
 
   const coming = EVENTS.filter((e) => events[e.slug].status === "yes" || events[e.slug].status === "maybe");
-  const declinedAll = EVENTS.every((e) => events[e.slug].status === "no");
-  const headcount = coming.length ? coming.reduce((n, e) => Math.max(n, events[e.slug].count), 0) : 1;
-  // until they set plates themselves, assume everyone coming is vegetarian
-  const plates = food.touched ? food : { veg: headcount, nonveg: 0, touched: false };
+  // food is asked for the reception only
+  const reception = events.reception;
+  const atReception = reception.status === "yes" || reception.status === "maybe";
+  // until they set it themselves, assume everyone coming to the reception is vegetarian
+  const plates = food.touched ? food : { veg: reception.count, nonveg: 0, touched: false };
 
   const setEvent = (slug: EventSlug, patch: Partial<EventState>) =>
     setEvents((prev) => ({ ...prev, [slug]: { ...prev[slug], ...patch } }));
@@ -124,7 +125,7 @@ export function RsvpForm() {
           ...values,
           company,
           events,
-          food: coming.length ? { veg: plates.veg, nonveg: plates.nonveg } : { veg: 0, nonveg: 0 },
+          food: atReception ? { veg: plates.veg, nonveg: plates.nonveg } : { veg: 0, nonveg: 0 },
         }),
       });
       const data = (await res.json().catch(() => null)) as
@@ -318,48 +319,47 @@ export function RsvpForm() {
                     unit={`${s.count === 1 ? "guest" : "guests"}, including you`}
                   />
                 ) : null}
+                {e.slug === "reception" && atReception ? (
+                  <fieldset className="rf-food">
+                    <legend className="rf-label">Food preference</legend>
+                    <div className="rf-food-rows">
+                      <Stepper
+                        value={plates.veg}
+                        onChange={(n) => setPlates({ veg: n })}
+                        label="Vegetarian"
+                        min={0}
+                        max={50}
+                        moreLabel="One more vegetarian"
+                        fewerLabel="One fewer vegetarian"
+                        unit={
+                          <>
+                            <i className="rf-mark rf-mark-veg" aria-hidden /> Vegetarian
+                          </>
+                        }
+                      />
+                      <Stepper
+                        value={plates.nonveg}
+                        onChange={(n) => setPlates({ nonveg: n })}
+                        label="Non-vegetarian"
+                        min={0}
+                        max={50}
+                        moreLabel="One more non-vegetarian"
+                        fewerLabel="One fewer non-vegetarian"
+                        unit={
+                          <>
+                            <i className="rf-mark rf-mark-nonveg" aria-hidden /> Non-vegetarian
+                          </>
+                        }
+                      />
+                    </div>
+                  </fieldset>
+                ) : null}
               </fieldset>
             );
           })}
           <FieldError id={id("events-err")} msg={errors.events} />
         </div>
 
-        {/* shown from the start; hidden only once they've said no to everything */}
-        {!declinedAll ? (
-          <fieldset className="rf-food">
-            <legend className="rf-label">Veg or non-veg?</legend>
-            <div className="rf-food-rows">
-              <Stepper
-                value={plates.veg}
-                onChange={(n) => setPlates({ veg: n })}
-                label="Vegetarian plates"
-                min={0}
-                max={50}
-                moreLabel="One more vegetarian plate"
-                fewerLabel="One fewer vegetarian plate"
-                unit={
-                  <>
-                    <i className="rf-mark rf-mark-veg" aria-hidden /> Vegetarian
-                  </>
-                }
-              />
-              <Stepper
-                value={plates.nonveg}
-                onChange={(n) => setPlates({ nonveg: n })}
-                label="Non-vegetarian plates"
-                min={0}
-                max={50}
-                moreLabel="One more non-vegetarian plate"
-                fewerLabel="One fewer non-vegetarian plate"
-                unit={
-                  <>
-                    <i className="rf-mark rf-mark-nonveg" aria-hidden /> Non-vegetarian
-                  </>
-                }
-              />
-            </div>
-          </fieldset>
-        ) : null}
 
         <div className="rf-field">
           <label htmlFor={id("msg")} className="rf-label">

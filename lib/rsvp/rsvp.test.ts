@@ -49,6 +49,13 @@ describe("normalizeRsvp", () => {
     expect(rec.receptionCount).toBe(2);
     expect(rec.side).toBe("bride");
   });
+
+  it("keeps food preference only for reception guests", () => {
+    const at = normalizeRsvp(parse({ events: { muhurtham: { status: "no", count: 1 }, reception: { status: "yes", count: 4 } } }));
+    expect([at.vegCount, at.nonvegCount]).toEqual([3, 1]);
+    const notAt = normalizeRsvp(parse({ events: { muhurtham: { status: "yes", count: 4 }, reception: { status: "no", count: 1 } } }));
+    expect([notAt.vegCount, notAt.nonvegCount]).toEqual([0, 0]);
+  });
 });
 
 describe("repository + csv", () => {

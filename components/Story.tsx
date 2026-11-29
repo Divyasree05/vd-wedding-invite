@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { SITE } from "@/config/site";
 import { EVENTS, mapsUrl, venueLabel, type WeddingEvent } from "@/config/events";
 import { buildGoogleCalendarUrl } from "@/lib/calendar";
-import { useReveal } from "@/lib/scroll";
+import { useReveal, useScrollFade } from "@/lib/scroll";
 import { Birds } from "./Birds";
 import { Petals } from "./Petals";
 
@@ -45,7 +45,7 @@ function EventCard({ e }: { e: WeddingEvent }) {
   const maps = mapsUrl(e);
   const isWedding = e.slug === "muhurtham";
   return (
-    <div className="evc2" data-reveal>
+    <div className="evc2">
       <div className={`evc2-art ${isWedding ? "is-gods" : "is-photo"}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -133,6 +133,7 @@ export function Story() {
   const [wedding, reception] = EVENTS;
   const { bride, groom } = SITE;
   useReveal(root, 0.25);
+  useScrollFade(root, ".evc2");
 
   // wide screens: stretch the blurred copy of the painting sideways to fill the window
   useEffect(() => {
@@ -305,7 +306,7 @@ export function Story() {
             </Layer>
 
             {/* names, behind the temple */}
-            <h1 id="hero-names" className="dl names" style={at(21, 104, 386, undefined, 9)}>
+            <h1 id="hero-names" className="dl names" style={at(21, 150, 386, undefined, 9)}>
               <span ref={n1} className="nm-move nm-move-1">
                 <span className="nm in-n1">{bride.short}</span>
               </span>

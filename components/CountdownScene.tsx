@@ -44,7 +44,7 @@ export function CountdownScene() {
             <br />
             to forever begins
           </h2>
-          <p className="cd-sub">Our families are so happy you can join us in celebrating what we hope will be one of the happiest days of our lives</p>
+          <p className="cd-sub">Our happiness is made complete by the presence of those we love. With joyful hearts, we invite you to celebrate the beginning of our forever</p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/art/darbar/countdown-divider.webp" alt="" aria-hidden className="cd-divider" />
           {left !== null && left <= 0 ? (

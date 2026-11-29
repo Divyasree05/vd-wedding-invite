@@ -98,3 +98,62 @@ export function useOnceInView(ref: RefObject<HTMLElement | null>, cb: () => void
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ref, threshold]);
 }
+
+/**
+ * Fades the matching children in with the scroll: they begin as soon as their
+ * top edge comes onto the screen and are fully there by the time it is a
+ * third of the way up. Once shown they stay shown until they have left the
+ * screen completely, then reset so they can come in again.
+ */
+export function useScrollFade(ref: RefObject<HTMLElement | null>, selector: string) {
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const els = Array.from(root.querySelectorAll<HTMLElement>(selector));
+    if (!els.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach((el) => (el.style.opacity = "1"));
+      return;
+    }
+    const shown = new Set<HTMLElement>();
+    const last = new Map<HTMLElement, number>();
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      for (const el of els) {
+        const r = el.getBoundingClientRect();
+        const offscreen = r.top >= vh || r.bottom <= 0;
+        let e: number;
+        if (shown.has(el)) {
+          if (offscreen) shown.delete(el);
+          e = offscreen ? 0 : 1;
+        } else {
+          const t = clamp((vh - r.top) / (vh * 0.34));
+          e = t * t * (3 - 2 * t);
+          if (e >= 1) shown.add(el);
+        }
+        if (Math.abs((last.get(el) ?? -1) - e) < 0.002) continue;
+        last.set(el, e);
+        el.style.opacity = e.toFixed(3);
+        el.style.transform = e >= 1 ? "none" : `translate3d(0, ${((1 - e) * 28).toFixed(1)}px, 0) scale(${(0.96 + 0.04 * e).toFixed(4)})`;
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    els.forEach((el) => {
+      // a short ease on top of the scroll keeps it silky when a flick jumps several frames
+      el.style.transition = "opacity 260ms ease-out, transform 320ms ease-out";
+      el.style.willChange = "opacity, transform";
+    });
+    paint();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [ref, selector]);
+}

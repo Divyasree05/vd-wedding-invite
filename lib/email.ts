@@ -235,12 +235,12 @@ export function buildRsvpEmail(row: RsvpRow, { isUpdate, totals }: { isUpdate: b
     `${row.fullName} ${isUpdate ? "updated their" : "sent an"} RSVP.`,
     contact,
     ...list.map((a) => `${a.event.title}: ${a.answer}${a.guests ? ` · ${a.guests}` : ""}`),
-    food ? `Food: ${food}` : "",
+    food ? `Reception food preference: ${food}` : "",
     row.message ? `\nMessage: ${row.message}` : "",
     totals
       ? `\nSo far (${totals.replies} ${totals.replies === 1 ? "reply" : "replies"}): ${totals.events
           .map((t) => `${t.title} ${t.coming} coming${t.maybe ? ` + ${t.maybe} maybe` : ""}`)
-          .join(" · ")} · Plates ${totals.veg} veg / ${totals.nonveg} non-veg`
+          .join(" · ")} · Reception food: ${totals.veg} veg / ${totals.nonveg} non-veg`
       : "",
     password ? `\nGuest list: ${site()}/guests (password: ${password})` : "",
   ]
@@ -259,7 +259,7 @@ export function buildRsvpEmail(row: RsvpRow, { isUpdate, totals }: { isUpdate: b
     ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:22px;background:${C.ivory};border:1px solid ${C.goldSoft};border-radius:14px"><tr><td style="padding:14px 18px;font-size:16px;line-height:1.7;color:${C.ink}">
 <div style="font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:${C.inkSoft}">So far · ${totals.replies} ${totals.replies === 1 ? "reply" : "replies"}</div>
 ${totals.events.map((t) => `<div>${escapeHtml(t.title)}: <strong>${t.coming}</strong> coming${t.maybe ? `, ${t.maybe} maybe` : ""}</div>`).join("")}
-<div>Plates: <strong>${totals.veg}</strong> veg · <strong>${totals.nonveg}</strong> non-veg</div>
+<div>Reception food: <strong>${totals.veg}</strong> veg · <strong>${totals.nonveg}</strong> non-veg</div>
 </td></tr></table>`
     : "";
 
@@ -270,7 +270,7 @@ ${totals.events.map((t) => `<div>${escapeHtml(t.title)}: <strong>${t.coming}</st
 
   const body = `<div style="text-align:center;font-size:16px;color:${C.inkSoft}">${escapeHtml(contact)}</div>
 <div style="margin-top:16px">${answersHtml}</div>
-${food ? `<div style="font-size:17px;margin:4px 0">Plates: ${escapeHtml(food)}</div>` : ""}
+${food ? `<div style="font-size:17px;margin:4px 0">Reception food preference: ${escapeHtml(food)}</div>` : ""}
 ${row.message ? `<div style="margin-top:14px;padding:12px 16px;border-left:3px solid ${C.gold};background:${C.ivory};font-style:italic">&ldquo;${escapeHtml(row.message)}&rdquo;</div>` : ""}
 ${totalsHtml}
 ${access}`;

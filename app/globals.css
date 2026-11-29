@@ -1008,7 +1008,11 @@ body {
       drop-shadow(0 1px 0 rgba(40, 6, 8, 0.5));
   }
   .inv-front {
-    background: #7a1e22 url(/art/envelope-knot.webp) center / cover;
+    /* a tiny blurred copy paints instantly underneath while the real picture arrives */
+    background:
+      url(/art/envelope-knot.webp) center / cover,
+      url(data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAABQBgCdASooAB0APtFcpU6oJSMiKrgKAQAaCWYAuy/UgeOc1wZ3jtvL7bIjaoa7jElnQkaYZ75EoXn4cAD+wHPCATsKx1HoA6/8uwfWx1/A1uIREiEtn5n3K8Btn9HgQ26wAvkQq+8wojlhiNqMSJKYq3UHdd3ExEg6fvf4Q791Tq0IVK9EnsyohTww6Qd8jDBzKS11qfxEpMVmZfMGAMFqikJSDahG+r9o23CC231ADUz6xV4RaiFgAAA=) center / cover,
+      #7a1e22;
     transform: rotate(-1deg);
   }
   .inv-front-title {
@@ -1459,6 +1463,8 @@ body {
     text-align: center;
   }
   .nm {
+    /* a block, so the rise-and-turn entrance applies (inline text ignores transforms) */
+    display: inline-block;
     /* tall display serif with curled terminals, in normal case */
     font-family: var(--font-names);
     font-weight: 400;
@@ -1755,6 +1761,36 @@ body {
   .photos-section {
     padding-top: 8px;
   }
+  /* slim scroll thumb for phones: faint at rest, stronger while scrolling */
+  .scroll-cue {
+    position: fixed;
+    top: 12px;
+    right: 3px;
+    bottom: 12px;
+    width: 3px;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+  .scroll-cue[data-show="true"] {
+    opacity: 0.55;
+  }
+  .scroll-cue[data-show="true"][data-active] {
+    opacity: 0.95;
+    transition-duration: 150ms;
+  }
+  .scroll-cue-thumb {
+    width: 100%;
+    border-radius: 3px;
+    background: #ab5626;
+    box-shadow: 0 0 0 1px rgba(255, 240, 225, 0.6);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .scroll-cue {
+      display: none;
+    }
+  }
   /* soft paper with a pin while Google's map loads, instead of an empty box */
   .map-frame {
     background:
@@ -1898,8 +1934,10 @@ body {
     color: #6e3704;
   }
   .cd-sub {
-    max-width: 300px;
+    /* narrow enough to sit between the climbing roses on both sides */
+    max-width: min(250px, 66vw);
     margin: 12px auto 0;
+    text-wrap: balance;
     font-family: var(--font-serif);
     font-weight: 500;
     font-size: 0.92rem;

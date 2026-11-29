@@ -6,6 +6,7 @@ import { Photos } from "@/components/Photos";
 import { Rsvp } from "@/components/Rsvp";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { ScrollCue } from "@/components/ScrollCue";
 import { getGalleryPhotos } from "@/lib/gallery";
 
 export default async function Home() {
@@ -19,6 +20,7 @@ export default async function Home() {
         Skip to the celebrations
       </a>
       <SmoothScroll />
+      <ScrollCue />
       <Envelope />
       <SiteNav />
       <main>
