@@ -16,7 +16,7 @@ describe("rsvp schema", () => {
   it("requires an answer for at least one event", () => {
     const r = rsvpFormSchema.safeParse(
       sampleFormPayload({
-        events: { muhurtham: { status: null, count: 0 }, reception: { status: null, count: 0 } },
+        events: { muhurtham: { status: null, adults: 0 }, reception: { status: null, adults: 0 } },
       }),
     );
     expect(r.success).toBe(false);
@@ -25,7 +25,7 @@ describe("rsvp schema", () => {
   it("requires a headcount of at least 1 for a yes", () => {
     const r = rsvpFormSchema.safeParse(
       sampleFormPayload({
-        events: { muhurtham: { status: "yes", count: 0 }, reception: { status: null, count: 0 } },
+        events: { muhurtham: { status: "yes", adults: 0 }, reception: { status: null, adults: 0 } },
       }),
     );
     expect(r.success).toBe(false);
@@ -41,7 +41,7 @@ describe("normalizeRsvp", () => {
   it("keeps counts for yes and maybe, zeroes no", () => {
     const rec = normalizeRsvp(
       parse({
-        events: { muhurtham: { status: "no", count: 3 }, reception: { status: "maybe", count: 2 } },
+        events: { muhurtham: { status: "no", adults: 3 }, reception: { status: "maybe", adults: 2 } },
       }),
     );
     expect(rec.muhurthamStatus).toBe("no");
@@ -50,10 +50,24 @@ describe("normalizeRsvp", () => {
     expect(rec.side).toBe("bride");
   });
 
+  it("stores adults and kids per event, with their total", () => {
+    const rec = normalizeRsvp(parse({ events: { muhurtham: { status: "yes", adults: 2, kids: 3 }, reception: { status: "no", adults: 2, kids: 1 } } }));
+    expect([rec.muhurthamAdults, rec.muhurthamKids, rec.muhurthamCount]).toEqual([2, 3, 5]);
+    expect([rec.receptionAdults, rec.receptionKids, rec.receptionCount]).toEqual([0, 0, 0]);
+  });
+
+  it("needs at least one adult for a yes, and reads an old count-only answer as adults", () => {
+    const kidsOnly = rsvpFormSchema.safeParse(sampleFormPayload({ events: { muhurtham: { status: "yes", adults: 0, kids: 2 }, reception: { status: null } } }));
+    expect(kidsOnly.success).toBe(false);
+    // an older page might still send only `count`
+    const old = rsvpFormSchema.parse(sampleFormPayload({ events: { muhurtham: { status: "yes", count: 3 }, reception: { status: null } } }));
+    expect(old.events.muhurtham).toEqual({ status: "yes", adults: 3, kids: 0, count: 3 });
+  });
+
   it("keeps food preference only for reception guests", () => {
-    const at = normalizeRsvp(parse({ events: { muhurtham: { status: "no", count: 1 }, reception: { status: "yes", count: 4 } } }));
+    const at = normalizeRsvp(parse({ events: { muhurtham: { status: "no", adults: 1 }, reception: { status: "yes", adults: 4 } } }));
     expect([at.vegCount, at.nonvegCount]).toEqual([3, 1]);
-    const notAt = normalizeRsvp(parse({ events: { muhurtham: { status: "yes", count: 4 }, reception: { status: "no", count: 1 } } }));
+    const notAt = normalizeRsvp(parse({ events: { muhurtham: { status: "yes", adults: 4 }, reception: { status: "no", adults: 1 } } }));
     expect([notAt.vegCount, notAt.nonvegCount]).toEqual([0, 0]);
   });
 });
@@ -67,7 +81,7 @@ describe("repository + csv", () => {
       db,
       normalizeRsvp(
         parse({
-          events: { muhurtham: { status: "yes", count: 6 }, reception: { status: "yes", count: 6 } },
+          events: { muhurtham: { status: "yes", adults: 6 }, reception: { status: "yes", adults: 6 } },
         }),
       ),
     );
@@ -78,9 +92,9 @@ describe("repository + csv", () => {
 
     const csv = rowsToCsv(rows).split("\r\n");
     expect(csv[0]).toBe(
-      "full_name,email,phone,side,message,created_at,updated_at,muhurtham_status,muhurtham_count,reception_status,reception_count,veg_count,nonveg_count",
+      "full_name,email,phone,side,message,created_at,updated_at,muhurtham_status,muhurtham_adults,muhurtham_kids,muhurtham_count,reception_status,reception_adults,reception_kids,reception_count,veg_count,nonveg_count",
     );
-    expect(csv.at(-1)).toBe("TOTALS,,,,,,,1,6,1,6,3,1");
+    expect(csv.at(-1)).toBe("TOTALS,,,,,,,1,6,0,6,1,6,0,6,3,1");
   });
 
   it("neutralises spreadsheet formulas in guest text", async () => {

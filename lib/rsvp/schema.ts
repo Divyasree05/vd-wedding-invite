@@ -1,9 +1,22 @@
 import { z } from "zod";
 
-export const eventEntrySchema = z.object({
-  status: z.enum(["yes", "no", "maybe"]).nullable().default(null),
-  count: z.coerce.number().int().min(0).max(50).default(0),
-});
+const people = z.coerce.number().int().min(0).max(50);
+
+/**
+ * One event's answer: adults and kids. `count` (their total) is worked out
+ * here; an older page that still sends only `count` is read as all adults.
+ */
+export const eventEntrySchema = z
+  .object({
+    status: z.enum(["yes", "no", "maybe"]).nullable().default(null),
+    adults: people.optional(),
+    kids: people.default(0),
+    count: people.optional(),
+  })
+  .transform((e) => {
+    const adults = e.adults ?? e.count ?? 0;
+    return { status: e.status, adults, kids: e.kids, count: adults + e.kids };
+  });
 
 export const foodSchema = z
   .object({
@@ -34,11 +47,14 @@ export const rsvpFormSchema = z
   )
   .refine(
     (data) =>
-      Object.values(data.events).every((e) => e.status !== "yes" || e.count >= 1),
+      Object.values(data.events).every((e) => e.status !== "yes" || e.adults >= 1),
     {
-      message: "Please tell us how many of you are coming",
+      message: "Please tell us how many adults are coming",
       path: ["events"],
     },
   );
 
-export type RsvpFormInput = z.infer<typeof rsvpFormSchema>;
+/** What the server works with after validation (adults, kids and their total per event). */
+export type RsvpFormInput = z.output<typeof rsvpFormSchema>;
+/** What the page sends. */
+export type RsvpFormPayload = z.input<typeof rsvpFormSchema>;

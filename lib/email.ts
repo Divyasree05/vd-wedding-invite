@@ -4,6 +4,7 @@ import { EVENTS, MUHURTHAM_ISO, mapsUrl, venueLabel, type WeddingEvent } from "@
 import { SITE, COUPLE } from "@/config/site";
 import { buildGoogleCalendarUrl } from "@/lib/calendar";
 import type { Totals } from "@/lib/rsvp/totals";
+import { partyOf, partyText } from "@/lib/rsvp/totals";
 
 /* ------------------------------------------------------------------------------------------
  * Sending. Gmail SMTP: GMAIL_USER + GMAIL_APP_PASSWORD (a 16-character App Password; spaces
@@ -82,9 +83,10 @@ type Status = keyof typeof STATUS_LABEL;
 function answers(row: RsvpRow) {
   return EVENTS.map((e) => {
     const status = row[`${e.slug}Status` as keyof RsvpRow] as Status | null;
-    const count = Number(row[`${e.slug}Count` as keyof RsvpRow]) || 0;
+    const party = partyOf(row, e.slug);
+    const count = party.total;
     const answer = status ? STATUS_LABEL[status] : "No answer";
-    const guests = status === "yes" || status === "maybe" ? `${count} ${count === 1 ? "guest" : "guests"}` : "";
+    const guests = status === "yes" || status === "maybe" ? partyText(party) : "";
     return { event: e, status, count, answer, guests };
   });
 }
@@ -239,7 +241,7 @@ export function buildRsvpEmail(row: RsvpRow, { isUpdate, totals }: { isUpdate: b
     row.message ? `\nMessage: ${row.message}` : "",
     totals
       ? `\nSo far (${totals.replies} ${totals.replies === 1 ? "reply" : "replies"}): ${totals.events
-          .map((t) => `${t.title} ${t.coming} coming${t.maybe ? ` + ${t.maybe} maybe` : ""}`)
+          .map((t) => `${t.title} ${t.coming} coming (${partyText({ adults: t.comingAdults, kids: t.comingKids })})${t.maybe ? ` + ${t.maybe} maybe` : ""}`)
           .join(" · ")} · Reception food: ${totals.veg} veg / ${totals.nonveg} non-veg`
       : "",
     password ? `\nGuest list: ${site()}/guests (password: ${password})` : "",
@@ -258,7 +260,7 @@ export function buildRsvpEmail(row: RsvpRow, { isUpdate, totals }: { isUpdate: b
   const totalsHtml = totals
     ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:22px;background:${C.ivory};border:1px solid ${C.goldSoft};border-radius:14px"><tr><td style="padding:14px 18px;font-size:16px;line-height:1.7;color:${C.ink}">
 <div style="font-size:13px;letter-spacing:0.2em;text-transform:uppercase;color:${C.inkSoft}">So far · ${totals.replies} ${totals.replies === 1 ? "reply" : "replies"}</div>
-${totals.events.map((t) => `<div>${escapeHtml(t.title)}: <strong>${t.coming}</strong> coming${t.maybe ? `, ${t.maybe} maybe` : ""}</div>`).join("")}
+${totals.events.map((t) => `<div>${escapeHtml(t.title)}: <strong>${t.coming}</strong> coming <span style="color:${C.inkSoft}">(${partyText({ adults: t.comingAdults, kids: t.comingKids })})</span>${t.maybe ? `, ${t.maybe} maybe` : ""}</div>`).join("")}
 <div>Reception food: <strong>${totals.veg}</strong> veg · <strong>${totals.nonveg}</strong> non-veg</div>
 </td></tr></table>`
     : "";

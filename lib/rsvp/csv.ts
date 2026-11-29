@@ -1,12 +1,13 @@
 import type { RsvpRow } from "@/db/schema";
 import { EVENT_SLUGS } from "@/config/events";
+import { partyOf } from "./totals";
 
 const BASE_COLS = [
   "full_name", "email", "phone", "side", "message", "created_at", "updated_at",
 ] as const;
 
 function eventCols(): string[] {
-  return EVENT_SLUGS.flatMap((s) => [`${s}_status`, `${s}_count`]);
+  return EVENT_SLUGS.flatMap((s) => [`${s}_status`, `${s}_adults`, `${s}_kids`, `${s}_count`]);
 }
 
 function esc(value: unknown): string {
@@ -37,10 +38,10 @@ export function rowsToCsv(rows: RsvpRow[]): string {
       r.createdAt.toISOString(),
       r.updatedAt.toISOString(),
     ];
-    const events = EVENT_SLUGS.flatMap((s) => [
-      r[statusKey(s)] ?? "",
-      r[countKey(s)] ?? 0,
-    ]);
+    const events = EVENT_SLUGS.flatMap((s) => {
+      const p = partyOf(r, s);
+      return [r[statusKey(s)] ?? "", p.adults, p.kids, p.total];
+    });
     return [...base, ...events, r.vegCount ?? 0, r.nonvegCount ?? 0].map(esc).join(",");
   });
 
@@ -48,8 +49,10 @@ export function rowsToCsv(rows: RsvpRow[]): string {
     "TOTALS", "", "", "", "", "", "",
     ...EVENT_SLUGS.flatMap((s) => {
       const yes = rows.filter((r) => r[statusKey(s)] === "yes").length;
+      const adults = rows.reduce((n, r) => n + partyOf(r, s).adults, 0);
+      const kids = rows.reduce((n, r) => n + partyOf(r, s).kids, 0);
       const sum = rows.reduce((n, r) => n + (Number(r[countKey(s)]) || 0), 0);
-      return [yes, sum];
+      return [yes, adults, kids, sum];
     }),
     rows.reduce((n, r) => n + (Number(r.vegCount) || 0), 0),
     rows.reduce((n, r) => n + (Number(r.nonvegCount) || 0), 0),

@@ -20,8 +20,12 @@ const row: RsvpRow = {
   updatedAt: new Date("2026-12-01T00:00:00Z"),
   muhurthamStatus: "yes",
   muhurthamCount: 3,
+  muhurthamAdults: 2,
+  muhurthamKids: 1,
   receptionStatus: "no",
   receptionCount: 0,
+  receptionAdults: 0,
+  receptionKids: 0,
   vegCount: 2,
   nonvegCount: 1,
   reminderSentAt: null,
@@ -33,7 +37,7 @@ describe("family email", () => {
   it("lists each answer, the plates, and escapes guest text", () => {
     const { subject, html, text } = buildRsvpEmail(row, { isUpdate: false });
     expect(subject).toBe("New RSVP: Ravi <b>Kumar</b> · 3 coming");
-    expect(text).toContain("Pelli Muhurtham: Joyfully attending · 3 guests");
+    expect(text).toContain("Pelli Muhurtham: Joyfully attending · 2 adults, 1 kid");
     expect(text).toContain("Reception: Can't make it");
     expect(text).toContain("Reception food preference: 2 vegetarian · 1 non-vegetarian");
     expect(html).toContain("Ravi &lt;b&gt;Kumar&lt;/b&gt;");
@@ -90,7 +94,7 @@ describe("reminder email", () => {
     const { subject, text, html } = buildReminderEmail(row, feb1);
     expect(subject).toBe("The wedding month is here! · Divya Sree & Vineeth");
     expect(text).toContain("Dear Ravi, just 11 days to go.");
-    expect(text).toContain("Pelli Muhurtham · 3 guests");
+    expect(text).toContain("Pelli Muhurtham · 2 adults, 1 kid");
     expect(text).not.toContain("Reception");
     expect(html.match(/<img /g)).toHaveLength(1);
   });

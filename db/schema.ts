@@ -15,11 +15,16 @@ export const rsvps = pgTable("rsvps", {
   message: text("message"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  // per event: adults and kids as answered, and their total (count) for the headcounts
   muhurthamStatus: status("muhurtham_status"),
   muhurthamCount: count("muhurtham_count"),
+  muhurthamAdults: count("muhurtham_adults"),
+  muhurthamKids: count("muhurtham_kids"),
   receptionStatus: status("reception_status"),
   receptionCount: count("reception_count"),
-  // food, one answer per family: how many vegetarian / non-vegetarian plates
+  receptionAdults: count("reception_adults"),
+  receptionKids: count("reception_kids"),
+  // food preference, asked for the reception only: vegetarian / non-vegetarian
   vegCount: count("veg_count"),
   nonvegCount: count("nonveg_count"),
   // set once the "wedding month is here" reminder has gone to this guest, so a

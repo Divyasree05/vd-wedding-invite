@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { SITE } from "@/config/site";
 import { EVENTS, mapsUrl } from "@/config/events";
 import { useReveal } from "@/lib/scroll";
@@ -32,19 +32,23 @@ export function Rsvp() {
           <p className="invited-names">{SITE.bride.parents.replace("& ", "&\u00a0")}</p>
         </div>
 
-        <div data-reveal className="rsvp-wrap">
-          <h2 id="rsvp-title" className="rsvp-heading">
+        {/* each piece rises in on its own as it reaches the screen, a beat apart */}
+        <div className="rsvp-wrap">
+          <h2 id="rsvp-title" className="rsvp-heading" data-reveal>
             Please confirm your presence
           </h2>
-          <p className="rsvp-sub">One reply for your whole family: tell us which celebrations you can make and how many of you are coming.</p>
-          <p className="rsvp-by">
+          <p className="rsvp-sub" data-reveal style={{ "--rd": "90ms" } as CSSProperties}>
+            One reply for your whole family: tell us which celebrations you can make and how many of you are coming.
+          </p>
+          <p className="rsvp-by" data-reveal style={{ "--rd": "170ms" } as CSSProperties}>
             Kindly reply by <strong>{SITE.rsvpBy.display}</strong>
           </p>
-          <div className="rsvp-card">
+          <div className="rsvp-card" data-reveal style={{ "--rd": "240ms" } as CSSProperties}>
             <RsvpForm />
           </div>
           {directionsEvent && directionsUrl && mapEmbedUrl ? (
             <section
+              data-reveal
               aria-labelledby="venue-directions-title"
               className="mx-auto mt-8 w-full max-w-[520px] overflow-hidden rounded-[30px] bg-gradient-to-br from-amber-900 via-[#86520f] to-[#a56616] text-ivory shadow-2xl"
             >

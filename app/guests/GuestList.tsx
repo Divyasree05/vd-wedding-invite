@@ -12,9 +12,10 @@ export interface GuestRow {
   message: string | null;
   updatedAt: string;
   muhurthamStatus: "yes" | "no" | "maybe" | null;
-  muhurthamCount: number;
+  /** "2 adults, 1 kid" */
+  muhurthamParty: string;
   receptionStatus: "yes" | "no" | "maybe" | null;
-  receptionCount: number;
+  receptionParty: string;
   vegCount: number;
   nonvegCount: number;
 }
@@ -27,7 +28,7 @@ const FILTERS: { id: Filter; label: string }[] = [
 ];
 
 const statusOf = (r: GuestRow, slug: string) => r[`${slug}Status` as keyof GuestRow] as GuestRow["muhurthamStatus"];
-const countOf = (r: GuestRow, slug: string) => Number(r[`${slug}Count` as keyof GuestRow]) || 0;
+const partyOf = (r: GuestRow, slug: string) => String(r[`${slug}Party` as keyof GuestRow] ?? "");
 const isComing = (r: GuestRow) => EVENTS.some((e) => ["yes", "maybe"].includes(statusOf(r, e.slug) ?? ""));
 
 const when = (iso: string) =>
@@ -92,7 +93,7 @@ export function GuestList({ rows }: { rows: GuestRow[] }) {
             <dl className="gl-events">
               {EVENTS.map((e) => {
                 const s = statusOf(r, e.slug);
-                const n = countOf(r, e.slug);
+                const n = partyOf(r, e.slug);
                 return (
                   <div key={e.slug} className="gl-ev">
                     <dt>{e.title}</dt>
@@ -105,6 +106,7 @@ export function GuestList({ rows }: { rows: GuestRow[] }) {
             </dl>
             {r.vegCount || r.nonvegCount ? (
               <p className="gl-plates">
+                <span className="gl-plates-k">Reception food</span>
                 {r.vegCount ? (
                   <span>
                     <i className="gl-food gl-veg" aria-hidden /> {r.vegCount} veg

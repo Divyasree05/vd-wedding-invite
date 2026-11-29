@@ -22,7 +22,15 @@ delete files there, commit and push; the next deploy shows exactly what's in the
 No code to edit, and no numbers left behind. Any JPG/PNG/WEBP straight off a phone or
 camera works (the site makes small web copies itself). They show in filename order, so
 name them `01-...`, `02-...`; the words after the number describe the photo for screen
-readers (`07-their-hands-with-the-engagement-rings.webp`). Song: an MP3 in `public/audio/`, then set
+readers (`07-their-hands-with-the-engagement-rings.webp`).
+
+Link preview picture (what WhatsApp/iMessage show when the link is shared): put your picture in
+`public/` (for example `public/share/couple.jpg`, ideally a JPG about 1200×630 px and under ~300 KB), then in
+`app/layout.tsx` change `images: ["/art/cover.webp"]` (inside `openGraph`) to that path without `public`,
+e.g. `images: ["/share/couple.jpg"]`, and push. WhatsApp caches previews, so after a change share the link
+as `https://vd-gilt.vercel.app/?v=2` (any new number) to see the new picture straight away.
+
+Song: an MP3 in `public/audio/`, then set
 `SITE.song` — the "Play our song" button appears by itself.
 
 ## Run it locally

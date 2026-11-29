@@ -27,7 +27,7 @@ describe("reminder sender", () => {
     const db = await makeTestDb();
     __setDbForTests(db);
     const add = (email: string, m: "yes" | "no" | "maybe" | null, r: "yes" | "no" | "maybe" | null) =>
-      upsertRsvp(db, normalizeRsvp(rsvpFormSchema.parse(sampleFormPayload({ email, events: { muhurtham: { status: m, count: m === "no" ? 0 : 2 }, reception: { status: r, count: r === "no" ? 0 : 2 } } }))));
+      upsertRsvp(db, normalizeRsvp(rsvpFormSchema.parse(sampleFormPayload({ email, events: { muhurtham: { status: m, adults: m === "no" ? 0 : 2 }, reception: { status: r, adults: r === "no" ? 0 : 2 } } }))));
     await add("coming@x.com", "yes", "no");
     await add("maybe@x.com", null, "maybe");
     await add("notcoming@x.com", "no", "no");

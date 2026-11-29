@@ -32,16 +32,16 @@ describe("RsvpForm", () => {
     await fillBasics(user);
     const yes = screen.getAllByLabelText("Joyfully yes");
     await user.click(yes[0]);
-    await user.click(screen.getAllByRole("button", { name: "One more guest" })[0]);
+    await user.click(screen.getByRole("button", { name: "One more adult for the Pelli Muhurtham" }));
     await user.click(screen.getByRole("button", { name: "Send my RSVP" }));
 
     expect(await screen.findByText("Thank you, Ravi!")).toBeInTheDocument();
     const body = JSON.parse(fetchMock.mock.calls[0][1].body);
-    expect(body.events.muhurtham).toEqual({ status: "yes", count: 2 });
+    expect(body.events.muhurtham).toEqual({ status: "yes", adults: 2, kids: 0 });
     expect(body.events.reception.status).toBeNull();
     // food is asked for the reception only, so nothing is sent for the muhurtham alone
     expect(body.food).toEqual({ veg: 0, nonveg: 0 });
-    expect(screen.getByText(/Pelli Muhurtham:/).parentElement).toHaveTextContent("Joyfully yes · 2 guests");
+    expect(screen.getByText(/Pelli Muhurtham:/).parentElement).toHaveTextContent("Joyfully yes · 2 adults");
   });
 
   it("asks for food preference only once they're coming to the reception", async () => {
@@ -57,14 +57,14 @@ describe("RsvpForm", () => {
     expect(screen.queryByText("Food preference")).not.toBeInTheDocument();
     await user.click(screen.getAllByLabelText("Maybe")[1]);
     expect(screen.getByText("Food preference")).toBeInTheDocument();
-    // two at the reception: defaults to both vegetarian, then one switches
-    await user.click(screen.getAllByRole("button", { name: "One more guest" })[1]);
+    // an adult and a kid at the reception: defaults to both vegetarian, then one switches
+    await user.click(screen.getByRole("button", { name: "One more kid for the Reception" }));
     await user.click(screen.getByRole("button", { name: "One fewer vegetarian" }));
     await user.click(screen.getByRole("button", { name: "One more non-vegetarian" }));
     await user.click(screen.getByRole("button", { name: "Send my RSVP" }));
     await screen.findByText("Thank you, Ravi!");
     const body = JSON.parse(fetchMock.mock.calls[0][1].body);
-    expect(body.events.reception).toEqual({ status: "maybe", count: 2 });
+    expect(body.events.reception).toEqual({ status: "maybe", adults: 1, kids: 1 });
     expect(body.food).toEqual({ veg: 1, nonveg: 1 });
   });
 

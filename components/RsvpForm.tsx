@@ -5,7 +5,7 @@ import { EVENTS, type EventSlug } from "@/config/events";
 import { Petals } from "./Petals";
 
 type Status = "yes" | "maybe" | "no";
-type EventState = { status: Status | null; count: number };
+type EventState = { status: Status | null; adults: number; kids: number };
 type Phase =
   | { kind: "idle" }
   | { kind: "sending" }
@@ -33,7 +33,7 @@ const REACTION: Record<EventSlug, Record<Status, string>> = {
 };
 
 const initialEvents = () =>
-  Object.fromEntries(EVENTS.map((e) => [e.slug, { status: null, count: 1 }])) as Record<EventSlug, EventState>;
+  Object.fromEntries(EVENTS.map((e) => [e.slug, { status: null, adults: 1, kids: 0 }])) as Record<EventSlug, EventState>;
 
 function FieldError({ id, msg }: { id: string; msg?: string }) {
   if (!msg) return null;
@@ -44,38 +44,55 @@ function FieldError({ id, msg }: { id: string; msg?: string }) {
   );
 }
 
-function Stepper({
+/** "2 adults, 1 kid" */
+function partyLabel(adults: number, kids: number) {
+  const a = `${adults} ${adults === 1 ? "adult" : "adults"}`;
+  return kids ? `${a}, ${kids} ${kids === 1 ? "kid" : "kids"}` : a;
+}
+
+/** One counter row: the label on the left, − number + lined up on the right. */
+function CountRow({
+  label,
+  hint,
+  icon,
   value,
   onChange,
-  label,
-  min = 1,
+  min = 0,
   max = 20,
-  unit,
-  moreLabel = "One more guest",
-  fewerLabel = "One fewer guest",
+  moreLabel,
+  fewerLabel,
 }: {
+  label: string;
+  hint?: string;
+  icon?: ReactNode;
   value: number;
   onChange: (n: number) => void;
-  label: string;
   min?: number;
   max?: number;
-  unit: ReactNode;
-  moreLabel?: string;
-  fewerLabel?: string;
+  moreLabel: string;
+  fewerLabel: string;
 }) {
   return (
-    <div className="rf-stepper" role="group" aria-label={label}>
-      <button type="button" className="rf-step" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} aria-label={fewerLabel}>
-        −
-      </button>
-      {/* re-keyed so the number pops each time it changes */}
-      <output key={value} className="rf-count" aria-live="polite">
-        {value}
-      </output>
-      <button type="button" className="rf-step" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label={moreLabel}>
-        +
-      </button>
-      <span className="rf-unit">{unit}</span>
+    <div className="rf-row" role="group" aria-label={label}>
+      <span className="rf-row-label">
+        {icon}
+        <span>
+          {label}
+          {hint ? <span className="rf-row-hint">{hint}</span> : null}
+        </span>
+      </span>
+      <span className="rf-row-step">
+        <button type="button" className="rf-step" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} aria-label={fewerLabel}>
+          −
+        </button>
+        {/* re-keyed so the number pops each time it changes */}
+        <output key={value} className="rf-count" aria-live="polite">
+          {value}
+        </output>
+        <button type="button" className="rf-step" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label={moreLabel}>
+          +
+        </button>
+      </span>
     </div>
   );
 }
@@ -94,7 +111,7 @@ export function RsvpForm() {
   const reception = events.reception;
   const atReception = reception.status === "yes" || reception.status === "maybe";
   // until they set it themselves, assume everyone coming to the reception is vegetarian
-  const plates = food.touched ? food : { veg: reception.count, nonveg: 0, touched: false };
+  const plates = food.touched ? food : { veg: reception.adults + reception.kids, nonveg: 0, touched: false };
 
   const setEvent = (slug: EventSlug, patch: Partial<EventState>) =>
     setEvents((prev) => ({ ...prev, [slug]: { ...prev[slug], ...patch } }));
@@ -124,7 +141,7 @@ export function RsvpForm() {
         body: JSON.stringify({
           ...values,
           company,
-          events,
+          events: Object.fromEntries(EVENTS.map((e) => [e.slug, { status: events[e.slug].status, adults: events[e.slug].adults, kids: events[e.slug].kids }])),
           food: atReception ? { veg: plates.veg, nonveg: plates.nonveg } : { veg: 0, nonveg: 0 },
         }),
       });
@@ -185,7 +202,7 @@ export function RsvpForm() {
             return (
               <li key={e.slug}>
                 <span className="rf-done-ev">{e.title}:</span> {label}
-                {s.status === "yes" || s.status === "maybe" ? ` · ${s.count} ${s.count === 1 ? "guest" : "guests"}` : ""}
+                {s.status === "yes" || s.status === "maybe" ? ` · ${partyLabel(s.adults, s.kids)}` : ""}
               </li>
             );
           })}
@@ -312,44 +329,46 @@ export function RsvpForm() {
                   </p>
                 ) : null}
                 {s.status === "yes" || s.status === "maybe" ? (
-                  <Stepper
-                    value={s.count}
-                    onChange={(n) => setEvent(e.slug, { count: n })}
-                    label={`Guests for the ${e.title}`}
-                    unit={`${s.count === 1 ? "guest" : "guests"}, including you`}
-                  />
+                  <div className="rf-rows">
+                    <CountRow
+                      label="Adults"
+                      hint="including you"
+                      value={s.adults}
+                      min={1}
+                      onChange={(n) => setEvent(e.slug, { adults: n })}
+                      moreLabel={`One more adult for the ${e.title}`}
+                      fewerLabel={`One fewer adult for the ${e.title}`}
+                    />
+                    <CountRow
+                      label="Kids"
+                      value={s.kids}
+                      onChange={(n) => setEvent(e.slug, { kids: n })}
+                      moreLabel={`One more kid for the ${e.title}`}
+                      fewerLabel={`One fewer kid for the ${e.title}`}
+                    />
+                  </div>
                 ) : null}
                 {e.slug === "reception" && atReception ? (
                   <fieldset className="rf-food">
                     <legend className="rf-label">Food preference</legend>
-                    <div className="rf-food-rows">
-                      <Stepper
-                        value={plates.veg}
-                        onChange={(n) => setPlates({ veg: n })}
+                    <div className="rf-rows">
+                      <CountRow
                         label="Vegetarian"
-                        min={0}
+                        icon={<i className="rf-mark rf-mark-veg" aria-hidden />}
+                        value={plates.veg}
                         max={50}
+                        onChange={(n) => setPlates({ veg: n })}
                         moreLabel="One more vegetarian"
                         fewerLabel="One fewer vegetarian"
-                        unit={
-                          <>
-                            <i className="rf-mark rf-mark-veg" aria-hidden /> Vegetarian
-                          </>
-                        }
                       />
-                      <Stepper
-                        value={plates.nonveg}
-                        onChange={(n) => setPlates({ nonveg: n })}
+                      <CountRow
                         label="Non-vegetarian"
-                        min={0}
+                        icon={<i className="rf-mark rf-mark-nonveg" aria-hidden />}
+                        value={plates.nonveg}
                         max={50}
+                        onChange={(n) => setPlates({ nonveg: n })}
                         moreLabel="One more non-vegetarian"
                         fewerLabel="One fewer non-vegetarian"
-                        unit={
-                          <>
-                            <i className="rf-mark rf-mark-nonveg" aria-hidden /> Non-vegetarian
-                          </>
-                        }
                       />
                     </div>
                   </fieldset>

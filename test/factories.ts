@@ -1,6 +1,6 @@
-import type { RsvpFormInput } from "@/lib/rsvp/schema";
+import type { RsvpFormPayload } from "@/lib/rsvp/schema";
 
-export function sampleFormPayload(overrides: Partial<RsvpFormInput> = {}): RsvpFormInput {
+export function sampleFormPayload(overrides: Partial<RsvpFormPayload> = {}): RsvpFormPayload {
   return {
     fullName: "Ravi Kumar",
     email: "Ravi.Kumar@Example.com",
@@ -8,8 +8,8 @@ export function sampleFormPayload(overrides: Partial<RsvpFormInput> = {}): RsvpF
     side: "bride",
     message: "So happy for you both!",
     events: {
-      muhurtham: { status: "yes", count: 4 },
-      reception: { status: "maybe", count: 2 },
+      muhurtham: { status: "yes", adults: 3, kids: 1 },
+      reception: { status: "maybe", adults: 2, kids: 0 },
     },
     food: { veg: 3, nonveg: 1 },
     ...overrides,

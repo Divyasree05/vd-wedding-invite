@@ -57,26 +57,31 @@ export function useScrollProgress(ref: RefObject<HTMLElement | null>, fn: (p: nu
   }, [ref, span]);
 }
 
-/** Sets data-in="true" once the element is well into view (CSS does the reveal). */
-export function useReveal(ref: RefObject<HTMLElement | null>, threshold = 0.18) {
+/**
+ * Sets data-in="true" on each [data-reveal] piece the moment its top edge comes
+ * onto the screen (CSS does the reveal). It doesn't wait for a share of the
+ * piece to be visible, so tall blocks like the RSVP form never sit blank.
+ * Anything already scrolled past (e.g. a link straight to #rsvp) shows at once.
+ */
+export function useReveal(ref: RefObject<HTMLElement | null>, _threshold?: number) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting) {
+          if (e.isIntersecting || e.boundingClientRect.top < 0) {
             (e.target as HTMLElement).dataset.in = "true";
             io.unobserve(e.target);
           }
         }
       },
-      { threshold, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0, rootMargin: "0px 0px -4% 0px" },
     );
     io.observe(el);
     el.querySelectorAll<HTMLElement>("[data-reveal]").forEach((c) => io.observe(c));
     return () => io.disconnect();
-  }, [ref, threshold]);
+  }, [ref]);
 }
 
 /** Fires once when the element first comes well into view. */

@@ -17,7 +17,9 @@ export function normalizeRsvp(input: RsvpFormInput): RsvpInsert {
     // event and needs the tentative numbers too. "no" / null always store 0.
     const counts = entry.status === "yes" || entry.status === "maybe";
     rec[`${slug}Status`] = entry.status;
-    rec[`${slug}Count`] = counts ? entry.count : 0;
+    rec[`${slug}Adults`] = counts ? entry.adults : 0;
+    rec[`${slug}Kids`] = counts ? entry.kids : 0;
+    rec[`${slug}Count`] = counts ? entry.adults + entry.kids : 0;
   }
   // food preference is asked for the reception only
   const atReception = input.events.reception.status === "yes" || input.events.reception.status === "maybe";

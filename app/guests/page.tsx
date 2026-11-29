@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { getDb } from "@/db/client";
 import { listRsvps } from "@/lib/rsvp/repository";
-import { computeTotals } from "@/lib/rsvp/totals";
+import { computeTotals, partyOf, partyText } from "@/lib/rsvp/totals";
 import { GUESTS_COOKIE, isValidGuestsCookie } from "@/lib/rsvp/adminAuth";
 import { SITE } from "@/config/site";
 import { GuestList, type GuestRow } from "./GuestList";
@@ -66,9 +66,9 @@ export default async function GuestsPage({ searchParams }: { searchParams: Promi
       message: r.message,
       updatedAt: r.updatedAt.toISOString(),
       muhurthamStatus: r.muhurthamStatus,
-      muhurthamCount: r.muhurthamCount,
+      muhurthamParty: partyText(partyOf(r, "muhurtham")),
       receptionStatus: r.receptionStatus,
-      receptionCount: r.receptionCount,
+      receptionParty: partyText(partyOf(r, "reception")),
       vegCount: r.vegCount,
       nonvegCount: r.nonvegCount,
     }));
@@ -97,7 +97,11 @@ export default async function GuestsPage({ searchParams }: { searchParams: Promi
             <span className="gl-num">{t.coming}</span>
             <span className="gl-label">{t.title}</span>
             <span className="gl-subnum">
-              coming{t.maybe ? ` · ${t.maybe} maybe` : ""} · {t.noReplies} can&rsquo;t
+              coming{t.coming ? ` · ${partyText({ adults: t.comingAdults, kids: t.comingKids })}` : ""}
+            </span>
+            <span className="gl-subnum">
+              {t.maybe ? `${t.maybe} maybe · ` : ""}
+              {t.noReplies} can&rsquo;t
             </span>
           </div>
         ))}
