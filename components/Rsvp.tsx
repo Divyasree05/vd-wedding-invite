@@ -66,7 +66,7 @@ export function Rsvp() {
                 src={mapEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="block h-64 w-full border-0 sm:h-72"
+                className="map-frame block h-64 w-full border-0 sm:h-72"
               />
             </section>
           ) : null}

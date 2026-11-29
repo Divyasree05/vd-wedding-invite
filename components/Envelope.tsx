@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import { SITE } from "@/config/site";
 import { configureMusic, playMusic } from "@/lib/music";
 
@@ -36,6 +37,10 @@ const BORDER = wavyRect(136, 100, 6, 0.9, 5);
  * (#rsvp…) skip it.
  */
 export function Envelope() {
+  // the opening screen's pictures jump the queue ahead of the first-page art
+  preload("/art/envelope-knot.webp", { as: "image", fetchPriority: "high" });
+  preload("/art/linen-2.webp", { as: "image", fetchPriority: "high" });
+  preload("/art/liner.webp", { as: "image", fetchPriority: "high" });
   const [stage, setStage] = useState<Stage>("sealed");
   const timers = useRef<number[]>([]);
   const openBtn = useRef<HTMLButtonElement>(null);

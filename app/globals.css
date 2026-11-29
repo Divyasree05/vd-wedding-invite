@@ -1755,6 +1755,12 @@ body {
   .photos-section {
     padding-top: 8px;
   }
+  /* soft paper with a pin while Google's map loads, instead of an empty box */
+  .map-frame {
+    background:
+      radial-gradient(circle at 50% 46%, rgba(171, 86, 38, 0.18) 0 7px, transparent 8px),
+      radial-gradient(circle at 50% 50%, #f7e6cc 0%, #efd6b0 70%, #e6c79a 100%);
+  }
   .photos-fade {
     position: absolute;
     left: 0;

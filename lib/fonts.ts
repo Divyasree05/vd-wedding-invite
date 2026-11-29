@@ -6,6 +6,7 @@ export const scriptFont = Gilda_Display({
   weight: "400",
   variable: "--nf-script",
   display: "swap",
+  preload: false, // not on the opening screen; fetched when first used
 });
 
 /** A calligraphic touch, used sparingly ("weds", the envelope). */
@@ -14,6 +15,7 @@ export const flourishFont = Pinyon_Script({
   weight: "400",
   variable: "--nf-flourish",
   display: "swap",
+  preload: false, // not on the opening screen; fetched when first used
 });
 
 /** Book serif for everything you read (close to Minion). */
@@ -39,6 +41,7 @@ export const teluguFont = Noto_Serif_Telugu({
   weight: ["400", "500"],
   variable: "--nf-telugu",
   display: "swap",
+  preload: false, // not on the opening screen; fetched when first used
 });
 
 /** The countdown digits. */
@@ -47,6 +50,7 @@ export const interFont = Inter({
   weight: ["600", "700"],
   variable: "--nf-inter",
   display: "swap",
+  preload: false, // not on the opening screen; fetched when first used
 });
 
 /** High-contrast display serif with curled terminals: the couple's names on the first page. */
