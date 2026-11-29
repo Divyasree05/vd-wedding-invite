@@ -29,6 +29,9 @@ export function Rsvp() {
             Please confirm your presence
           </h2>
           <p className="rsvp-sub">One reply for your whole family: tell us which celebrations you can make and how many of you are coming.</p>
+          <p className="rsvp-by">
+            Kindly reply by <strong>{SITE.rsvpBy.display}</strong>
+          </p>
           <div className="rsvp-card">
             <RsvpForm />
           </div>

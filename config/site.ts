@@ -17,6 +17,10 @@ export const SITE = {
   },
   /** Under /public. null hides the music button. */
   song: "/audio/seetha-kalyanam.mp3" as string | null,
+  /** Kindly reply by — about two weeks before the Muhurtham. */
+  rsvpBy: { iso: "2027-01-29", display: "Friday, 29 January 2027" },
+  /** The one reminder email ("the wedding month is here"): 1 Feb 2027, 9:00 AM Central. */
+  reminderAtISO: "2027-02-01T09:00:00-06:00",
   /** The reception card's photo (under /public). */
   receptionPhoto: { src: "/photos/reception.webp", width: 933, height: 1400 },
 } as const;

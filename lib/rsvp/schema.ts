@@ -5,6 +5,13 @@ export const eventEntrySchema = z.object({
   count: z.coerce.number().int().min(0).max(50).default(0),
 });
 
+export const foodSchema = z
+  .object({
+    veg: z.coerce.number().int().min(0).max(50).default(0),
+    nonveg: z.coerce.number().int().min(0).max(50).default(0),
+  })
+  .default({ veg: 0, nonveg: 0 });
+
 export const rsvpFormSchema = z
   .object({
     fullName: z.string().trim().min(1, "Please enter your name").max(120),
@@ -16,6 +23,7 @@ export const rsvpFormSchema = z
       muhurtham: eventEntrySchema,
       reception: eventEntrySchema,
     }),
+    food: foodSchema,
   })
   .refine(
     (data) => Object.values(data.events).some((e) => e.status !== null),

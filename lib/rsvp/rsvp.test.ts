@@ -71,9 +71,9 @@ describe("repository + csv", () => {
 
     const csv = rowsToCsv(rows).split("\r\n");
     expect(csv[0]).toBe(
-      "full_name,email,phone,side,message,created_at,updated_at,muhurtham_status,muhurtham_count,reception_status,reception_count",
+      "full_name,email,phone,side,message,created_at,updated_at,muhurtham_status,muhurtham_count,reception_status,reception_count,veg_count,nonveg_count",
     );
-    expect(csv.at(-1)).toBe("TOTALS,,,,,,,1,6,1,6");
+    expect(csv.at(-1)).toBe("TOTALS,,,,,,,1,6,1,6,3,1");
   });
 
   it("neutralises spreadsheet formulas in guest text", async () => {

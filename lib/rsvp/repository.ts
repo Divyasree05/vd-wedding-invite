@@ -1,4 +1,4 @@
-import { asc, eq } from "drizzle-orm";
+import { asc, eq, inArray } from "drizzle-orm";
 import type { AppDb } from "@/db/client";
 import { rsvps, type RsvpRow, type RsvpInsert } from "@/db/schema";
 
@@ -33,4 +33,10 @@ export async function upsertRsvp(
 
 export async function listRsvps(db: AppDb): Promise<RsvpRow[]> {
   return db.select().from(rsvps).orderBy(asc(rsvps.createdAt));
+}
+
+/** Stamp the guests who have just been sent the reminder. */
+export async function markReminderSent(db: AppDb, ids: string[], at = new Date()): Promise<void> {
+  if (!ids.length) return;
+  await db.update(rsvps).set({ reminderSentAt: at }).where(inArray(rsvps.id, ids));
 }

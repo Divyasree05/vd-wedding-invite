@@ -26,7 +26,17 @@ export function SmoothScroll() {
     sync();
     const mo = new MutationObserver(sync);
     mo.observe(html, { attributes: true, attributeFilter: ["style"] });
+    // components ask for a scroll through Lenis (a native scrollIntoView gets undone by its glide)
+    const onScrollTo = (e: Event) => {
+      const el = (e as CustomEvent<{ el: HTMLElement }>).detail?.el;
+      if (!el) return;
+      e.preventDefault();
+      lenis.resize();
+      lenis.scrollTo(el, { offset: -Math.round(window.innerHeight * 0.18), duration: 1.1, force: true });
+    };
+    window.addEventListener("app:scrollto", onScrollTo);
     return () => {
+      window.removeEventListener("app:scrollto", onScrollTo);
       cancelAnimationFrame(raf);
       mo.disconnect();
       lenis.destroy();

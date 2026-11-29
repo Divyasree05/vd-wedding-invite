@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { rsvpFormSchema } from "@/lib/rsvp/schema";
 import { normalizeRsvp } from "@/lib/rsvp/normalize";
-import { upsertRsvp } from "@/lib/rsvp/repository";
+import { upsertRsvp, listRsvps } from "@/lib/rsvp/repository";
+import { computeTotals, type Totals } from "@/lib/rsvp/totals";
 import { getDb } from "@/db/client";
 import { sendRsvpNotification, sendGuestConfirmation } from "@/lib/email";
 import { EVENT_SLUGS, type EventSlug } from "@/config/events";
@@ -55,8 +56,16 @@ export async function POST(request: Request) {
   }
   const { row, isUpdate } = saved;
 
+  // running totals for the family's email (best effort — never blocks the reply)
+  let totals: Totals | undefined;
+  try {
+    totals = computeTotals(await listRsvps(await getDb()));
+  } catch (err) {
+    console.error("RSVP totals unavailable:", err);
+  }
+
   const [familyResult, guestResult] = await Promise.all([
-    sendRsvpNotification(row, { isUpdate }),
+    sendRsvpNotification(row, { isUpdate, totals }),
     sendGuestConfirmation(row),
   ]);
   if (!familyResult.sent && !familyResult.skipped) {

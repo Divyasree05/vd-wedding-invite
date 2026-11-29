@@ -39,6 +39,8 @@ describe("RsvpForm", () => {
     const body = JSON.parse(fetchMock.mock.calls[0][1].body);
     expect(body.events.muhurtham).toEqual({ status: "yes", count: 2 });
     expect(body.events.reception.status).toBeNull();
+    // plates default to the headcount as vegetarian until changed
+    expect(body.food).toEqual({ veg: 2, nonveg: 0 });
     expect(screen.getByText(/Pelli Muhurtham:/).parentElement).toHaveTextContent("Joyfully yes · 2 guests");
   });
 

@@ -19,5 +19,9 @@ export function normalizeRsvp(input: RsvpFormInput): RsvpInsert {
     rec[`${slug}Status`] = entry.status;
     rec[`${slug}Count`] = counts ? entry.count : 0;
   }
+  // plates only matter if they're coming to something
+  const coming = EVENT_SLUGS.some((s) => input.events[s].status === "yes" || input.events[s].status === "maybe");
+  rec.vegCount = coming ? input.food.veg : 0;
+  rec.nonvegCount = coming ? input.food.nonveg : 0;
   return rec as RsvpInsert;
 }

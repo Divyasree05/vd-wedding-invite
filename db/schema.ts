@@ -19,6 +19,12 @@ export const rsvps = pgTable("rsvps", {
   muhurthamCount: count("muhurtham_count"),
   receptionStatus: status("reception_status"),
   receptionCount: count("reception_count"),
+  // food, one answer per family: how many vegetarian / non-vegetarian plates
+  vegCount: count("veg_count"),
+  nonvegCount: count("nonveg_count"),
+  // set once the "wedding month is here" reminder has gone to this guest, so a
+  // retried or repeated cron run never emails anyone twice
+  reminderSentAt: timestamp("reminder_sent_at", { withTimezone: true }),
 });
 
 export type RsvpRow = typeof rsvps.$inferSelect;

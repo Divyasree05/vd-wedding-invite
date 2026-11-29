@@ -25,7 +25,7 @@ function countKey(slug: string) {
 }
 
 export function rowsToCsv(rows: RsvpRow[]): string {
-  const header = [...BASE_COLS, ...eventCols()].join(",");
+  const header = [...BASE_COLS, ...eventCols(), "veg_count", "nonveg_count"].join(",");
 
   const body = rows.map((r) => {
     const base = [
@@ -41,7 +41,7 @@ export function rowsToCsv(rows: RsvpRow[]): string {
       r[statusKey(s)] ?? "",
       r[countKey(s)] ?? 0,
     ]);
-    return [...base, ...events].map(esc).join(",");
+    return [...base, ...events, r.vegCount ?? 0, r.nonvegCount ?? 0].map(esc).join(",");
   });
 
   const totals = [
@@ -51,6 +51,8 @@ export function rowsToCsv(rows: RsvpRow[]): string {
       const sum = rows.reduce((n, r) => n + (Number(r[countKey(s)]) || 0), 0);
       return [yes, sum];
     }),
+    rows.reduce((n, r) => n + (Number(r.vegCount) || 0), 0),
+    rows.reduce((n, r) => n + (Number(r.nonvegCount) || 0), 0),
   ].map(esc).join(",");
 
   return [header, ...body, totals].join("\r\n");

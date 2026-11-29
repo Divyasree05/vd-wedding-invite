@@ -48,6 +48,17 @@ npm run typecheck
 
 ## RSVPs
 
+- **Guests** get a designed thank-you email (animated floral header, their answers, event cards
+  with dress codes, Add to calendar and Directions). Replies close Friday, 29 January 2027.
+- **The family** (`RSVP_NOTIFY_EMAIL`) gets every reply with running totals (people per event,
+  veg / non-veg plates, bride's / groom's side) plus a link to the private guest list and its password.
+- **Guest list:** `https://<site>/guests`, password = `ADMIN_TOKEN`. Live totals, search, filters,
+  and a spreadsheet download.
+- **Reminder:** one "the wedding month is here" email on 1 Feb 2027 at 9:00 AM Central to everyone who
+  said yes or maybe (Vercel Cron, needs `CRON_SECRET`). Each guest gets it once. To check who would get it:
+  `https://<site>/api/reminders/send?dry=1` while signed in to the guest list.
+- **Email previews:** `https://<site>/api/email-preview?kind=guest|family|reminder|regrets` (signed in).
+
 - Every RSVP is saved (one row per email; sending again updates it), the family gets an
   email, and the guest gets a thank-you confirmation.
 - Download them all: `https://<site>/api/rsvps.csv?token=<ADMIN_TOKEN>` (last row = totals).

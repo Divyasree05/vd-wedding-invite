@@ -151,6 +151,9 @@ export function Story() {
     // where the browser can tie animations to the scroll itself (CSS scroll timelines), the
     // parallax and the names run off the main thread from CSS; this loop only unrolls the scroll
     const cssScroll = typeof CSS !== "undefined" && CSS.supports?.("animation-timeline: scroll()");
+    // the scroll unrolling also runs from CSS (a view timeline on the paper) where supported;
+    // this loop then only watches for the moment to shower petals
+    const cssUnroll = typeof CSS !== "undefined" && CSS.supports?.("view-timeline: --paper block");
     let raf = 0;
     // the paper track never moves inside the scene, so measure it once (and on resize)
     // instead of reading layout again after writing styles every frame
@@ -196,7 +199,7 @@ export function Story() {
         const top = r.top + paperTop;
         const u = ease(Math.min(1, Math.max(0, (vh * 0.92 - top) / (paperH * 0.95))));
         const hidden = ((1 - u) * 100).toFixed(2);
-        if (hidden !== lastHidden) {
+        if (!cssUnroll && hidden !== lastHidden) {
           lastHidden = hidden;
           if (win.current) win.current.style.transform = `translate3d(0, -${hidden}%, 0)`;
           if (sheet.current) sheet.current.style.transform = `translate3d(0, ${hidden}%, 0)`;

@@ -11,6 +11,7 @@ export function sampleFormPayload(overrides: Partial<RsvpFormInput> = {}): RsvpF
       muhurtham: { status: "yes", count: 4 },
       reception: { status: "maybe", count: 2 },
     },
+    food: { veg: 3, nonveg: 1 },
     ...overrides,
   };
 }

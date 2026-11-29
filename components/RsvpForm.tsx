@@ -1,10 +1,13 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { EVENTS, type EventSlug } from "@/config/events";
+import { SITE } from "@/config/site";
+import { Petals } from "./Petals";
 
 type Status = "yes" | "maybe" | "no";
 type EventState = { status: Status | null; count: number };
+type Side = "bride" | "groom";
 type Phase =
   | { kind: "idle" }
   | { kind: "sending" }
@@ -17,16 +20,32 @@ const STATUS_OPTIONS: { value: Status; label: string }[] = [
   { value: "no", label: "Can’t make it" },
 ];
 
+/** A small, warm reaction under each answer. */
+const REACTION: Record<EventSlug, Record<Status, string>> = {
+  muhurtham: {
+    yes: "Wonderful! We’ll save you a seat by the mandapam.",
+    maybe: "No pressure, we’ll keep a laddu aside for you.",
+    no: "We’ll miss you! Your blessings mean the world.",
+  },
+  reception: {
+    yes: "Yay! Get your dancing shoes ready.",
+    maybe: "We hope the evening works out for you!",
+    no: "We’ll miss you on the dance floor!",
+  },
+};
+
+const SIDES: { value: Side; title: string; sub: string; img: string }[] = [
+  { value: "bride", title: "Bride’s side", sub: `${SITE.bride.short}’s family & friends`, img: "/art/side-bride.webp" },
+  { value: "groom", title: "Groom’s side", sub: `${SITE.groom.short}’s family & friends`, img: "/art/side-groom.webp" },
+];
+
 const initialEvents = () =>
   Object.fromEntries(EVENTS.map((e) => [e.slug, { status: null, count: 1 }])) as Record<EventSlug, EventState>;
-
-const field =
-  "mt-2 block min-h-12 w-full rounded-xl border border-line bg-ivory-2/50 px-4 text-17 text-ink placeholder:text-ink-soft/80 focus:border-kumkum focus:outline-none focus-visible:outline-2 focus-visible:outline-kumkum aria-[invalid=true]:border-error";
 
 function FieldError({ id, msg }: { id: string; msg?: string }) {
   if (!msg) return null;
   return (
-    <p id={id} className="mt-2 text-13 font-semibold text-error">
+    <p id={id} className="rf-error">
       {msg}
     </p>
   );
@@ -36,25 +55,34 @@ function Stepper({
   value,
   onChange,
   label,
+  min = 1,
+  max = 20,
+  unit,
+  moreLabel = "One more guest",
+  fewerLabel = "One fewer guest",
 }: {
   value: number;
   onChange: (n: number) => void;
   label: string;
+  min?: number;
+  max?: number;
+  unit: ReactNode;
+  moreLabel?: string;
+  fewerLabel?: string;
 }) {
-  const btn =
-    "inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-23 text-ink transition-colors hover:border-ink-soft disabled:opacity-40";
   return (
-    <div className="flex items-center gap-4" role="group" aria-label={label}>
-      <button type="button" className={btn} onClick={() => onChange(Math.max(1, value - 1))} disabled={value <= 1} aria-label="One fewer guest">
+    <div className="rf-stepper" role="group" aria-label={label}>
+      <button type="button" className="rf-step" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} aria-label={fewerLabel}>
         −
       </button>
-      <output className="display w-8 text-center text-30 tabular-nums" aria-live="polite">
+      {/* re-keyed so the number pops each time it changes */}
+      <output key={value} className="rf-count" aria-live="polite">
         {value}
       </output>
-      <button type="button" className={btn} onClick={() => onChange(Math.min(20, value + 1))} disabled={value >= 20} aria-label="One more guest">
+      <button type="button" className="rf-step" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label={moreLabel}>
         +
       </button>
-      <span className="text-17 text-ink-soft">{value === 1 ? "guest" : "guests"}, including you</span>
+      <span className="rf-unit">{unit}</span>
     </div>
   );
 }
@@ -63,13 +91,22 @@ export function RsvpForm() {
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [events, setEvents] = useState(initialEvents);
-  const [side, setSide] = useState<"bride" | "groom" | null>(null);
+  const [side, setSide] = useState<Side | null>(null);
+  const [food, setFood] = useState({ veg: 0, nonveg: 0, touched: false });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [values, setValues] = useState({ fullName: "", email: "", phone: "", message: "" });
 
+  const coming = EVENTS.filter((e) => events[e.slug].status === "yes" || events[e.slug].status === "maybe");
+  const declinedAll = EVENTS.every((e) => events[e.slug].status === "no");
+  const headcount = coming.length ? coming.reduce((n, e) => Math.max(n, events[e.slug].count), 0) : 1;
+  // until they set plates themselves, assume everyone coming is vegetarian
+  const plates = food.touched ? food : { veg: headcount, nonveg: 0, touched: false };
+
   const setEvent = (slug: EventSlug, patch: Partial<EventState>) =>
     setEvents((prev) => ({ ...prev, [slug]: { ...prev[slug], ...patch } }));
+  const setPlates = (patch: Partial<{ veg: number; nonveg: number }>) =>
+    setFood({ veg: plates.veg, nonveg: plates.nonveg, ...patch, touched: true });
 
   async function onSubmit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
@@ -91,7 +128,13 @@ export function RsvpForm() {
       const res = await fetch("/api/rsvp", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...values, side, company, events }),
+        body: JSON.stringify({
+          ...values,
+          side,
+          company,
+          events,
+          food: coming.length ? { veg: plates.veg, nonveg: plates.nonveg } : { veg: 0, nonveg: 0 },
+        }),
       });
       const data = (await res.json().catch(() => null)) as
         | { ok: true; isUpdate: boolean }
@@ -115,7 +158,6 @@ export function RsvpForm() {
   }
 
   if (phase.kind === "done") {
-    const coming = EVENTS.filter((e) => events[e.slug].status === "yes" || events[e.slug].status === "maybe");
     return (
       <div
         role="status"
@@ -123,35 +165,45 @@ export function RsvpForm() {
         // the form is much taller than this card — bring the guest to it
         ref={(el) => {
           if (!el) return;
-          el.scrollIntoView({ block: "center" });
           el.focus({ preventScroll: true });
+          // smooth-scroll the thank-you into view once the page has settled at its new
+          // (shorter) height — through Lenis when it's running
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+              const handled = !window.dispatchEvent(new CustomEvent("app:scrollto", { detail: { el }, cancelable: true }));
+              if (!handled) el.scrollIntoView?.({ block: "center", behavior: "smooth" });
+            }),
+          );
         }}
-        className="rounded-[var(--radius-card)] zari-frame bg-ivory p-6 text-ink outline-none sm:p-8"
+        className="rf-done"
       >
-        <p className="kicker text-kumkum">{phase.isUpdate ? "RSVP updated" : "RSVP received"}</p>
-        <h3 className="display mt-2 text-40">Thank you, {phase.name}!</h3>
-        <ul className="mt-6 space-y-2 text-17">
+        <Petals play count={28} seed={5} />
+        <div className="rf-done-couple" aria-hidden>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/art/side-bride.webp" alt="" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/art/side-groom.webp" alt="" />
+        </div>
+        <p className="rf-kicker">{phase.isUpdate ? "RSVP updated" : "RSVP received"}</p>
+        <h3 className="rf-done-title">Thank you, {phase.name}!</h3>
+        <ul className="rf-done-list">
           {EVENTS.map((e) => {
             const s = events[e.slug];
             const label = STATUS_OPTIONS.find((o) => o.value === s.status)?.label ?? "No answer";
             return (
               <li key={e.slug}>
-                <span className="font-semibold">{e.title}:</span> {label}
+                <span className="rf-done-ev">{e.title}:</span> {label}
                 {s.status === "yes" || s.status === "maybe" ? ` · ${s.count} ${s.count === 1 ? "guest" : "guests"}` : ""}
               </li>
             );
           })}
         </ul>
-        <p className="mt-6 max-w-[56ch] text-17 text-ink-soft">
+        <p className="rf-done-note">
           {coming.length
-            ? "A confirmation is on its way to your inbox. We can’t wait to celebrate with you."
+            ? "See you at the mandapam! A confirmation with the dates, dress codes and directions is on its way to your inbox."
             : "We’ll miss you, and we’re grateful for your blessings. A confirmation is on its way to your inbox."}
         </p>
-        <button
-          type="button"
-          onClick={() => setPhase({ kind: "idle" })}
-          className="mt-8 inline-flex min-h-11 items-center rounded-full border border-line px-6 text-17 text-ink transition-colors hover:border-ink-soft"
-        >
+        <button type="button" onClick={() => setPhase({ kind: "idle" })} className="rf-btn rf-btn-ghost">
           Change my answer
         </button>
       </div>
@@ -162,13 +214,7 @@ export function RsvpForm() {
   const id = (k: string) => `${uid}-${k}`;
 
   return (
-    <form
-      ref={formRef}
-      onSubmit={onSubmit}
-      noValidate
-      aria-describedby={phase.kind === "error" ? id("form-error") : undefined}
-      className="reveal-card relative rounded-[var(--radius-card)] zari-frame bg-ivory p-6 text-ink sm:p-8"
-    >
+    <form ref={formRef} onSubmit={onSubmit} noValidate aria-describedby={phase.kind === "error" ? id("form-error") : undefined} className="rf">
       {/* honeypot — hidden from people, irresistible to bots */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
@@ -177,88 +223,85 @@ export function RsvpForm() {
         </label>
       </div>
 
-      <fieldset disabled={sending} className="space-y-6">
+      <fieldset disabled={sending} className="rf-body">
         <legend className="sr-only">Your RSVP</legend>
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div>
-            <label htmlFor={id("name")} className="text-17 font-semibold">
-              Your name
-            </label>
-            <input
-              id={id("name")}
-              className={field}
-              autoComplete="name"
-              value={values.fullName}
-              onChange={(e) => setValues((v) => ({ ...v, fullName: e.target.value }))}
-              aria-invalid={!!errors.fullName}
-              aria-describedby={errors.fullName ? id("name-err") : undefined}
-            />
-            <FieldError id={id("name-err")} msg={errors.fullName} />
-          </div>
-          <div>
-            <label htmlFor={id("email")} className="text-17 font-semibold">
-              Email
-            </label>
-            <input
-              id={id("email")}
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              className={field}
-              value={values.email}
-              onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
-              aria-invalid={!!errors.email}
-              aria-describedby={`${id("email-hint")}${errors.email ? ` ${id("email-err")}` : ""}`}
-            />
-            <p id={id("email-hint")} className="mt-2 text-13 text-ink-soft">
-              Use the same email later to change your answer.
-            </p>
-            <FieldError id={id("email-err")} msg={errors.email} />
-          </div>
+        <div className="rf-field">
+          <label htmlFor={id("name")} className="rf-label">
+            Your name
+          </label>
+          <input
+            id={id("name")}
+            className="rf-input"
+            autoComplete="name"
+            placeholder="e.g. Ravi Kumar"
+            value={values.fullName}
+            onChange={(e) => setValues((v) => ({ ...v, fullName: e.target.value }))}
+            aria-invalid={!!errors.fullName}
+            aria-describedby={errors.fullName ? id("name-err") : undefined}
+          />
+          <FieldError id={id("name-err")} msg={errors.fullName} />
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div>
-            <label htmlFor={id("phone")} className="text-17 font-semibold">
-              Phone <span className="font-normal text-ink-soft">(optional)</span>
-            </label>
-            <input
-              id={id("phone")}
-              type="tel"
-              autoComplete="tel"
-              className={field}
-              value={values.phone}
-              onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
-            />
-          </div>
-          <fieldset>
-            <legend className="text-17 font-semibold">
-              You’re here for <span className="font-normal text-ink-soft">(optional)</span>
-            </legend>
-            <div className="mt-2 flex gap-2">
-              {(
-                [
-                  ["groom", "Groom’s side"],
-                  ["bride", "Bride’s side"],
-                ] as const
-              ).map(([v, label]) => (
-                <button
-                  key={v}
-                  type="button"
-                  aria-pressed={side === v}
-                  onClick={() => setSide(side === v ? null : v)}
-                  className="inline-flex min-h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full border border-line px-3 text-17 transition-colors aria-pressed:border-kumkum aria-pressed:bg-kumkum aria-pressed:text-ivory"
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </fieldset>
+        <div className="rf-field">
+          <label htmlFor={id("email")} className="rf-label">
+            Email
+          </label>
+          <input
+            id={id("email")}
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            className="rf-input"
+            placeholder="you@example.com"
+            value={values.email}
+            onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
+            aria-invalid={!!errors.email}
+            aria-describedby={`${id("email-hint")}${errors.email ? ` ${id("email-err")}` : ""}`}
+          />
+          <p id={id("email-hint")} className="rf-hint">
+            We’ll send your confirmation here. Use the same email later to change your answer.
+          </p>
+          <FieldError id={id("email-err")} msg={errors.email} />
         </div>
+
+        <div className="rf-field">
+          <label htmlFor={id("phone")} className="rf-label">
+            Phone <span className="rf-opt">(optional)</span>
+          </label>
+          <input
+            id={id("phone")}
+            type="tel"
+            autoComplete="tel"
+            className="rf-input"
+            value={values.phone}
+            onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
+          />
+        </div>
+
+        <fieldset className="rf-field">
+          <legend className="rf-label">
+            You’re celebrating with <span className="rf-opt">(optional)</span>
+          </legend>
+          <div className="rf-sides">
+            {SIDES.map((s) => (
+              <button key={s.value} type="button" aria-pressed={side === s.value} onClick={() => setSide(side === s.value ? null : s.value)} className="rf-side">
+                <span className="rf-side-art" aria-hidden>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={s.img} alt="" />
+                </span>
+                <span className="rf-side-title">{s.title}</span>
+                <span className="rf-side-sub">{s.sub}</span>
+                <span className="rf-side-tick" aria-hidden>
+                  ✓
+                </span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
 
         <div
-          className="space-y-6 border-t border-line pt-6"
+          className="rf-events"
           tabIndex={errors.events ? -1 : undefined}
           data-events-error={errors.events ? "" : undefined}
           aria-describedby={errors.events ? id("events-err") : undefined}
@@ -266,19 +309,19 @@ export function RsvpForm() {
           {EVENTS.map((e) => {
             const s = events[e.slug];
             return (
-              <fieldset key={e.slug}>
-                <legend className="w-full">
-                  <span className="display text-30">{e.title}</span>
-                  <span className="mt-1 block text-17 text-ink-soft">
+              <fieldset key={e.slug} className="rf-event">
+                <legend className="rf-event-head">
+                  <span className="rf-event-te" lang="te">
+                    {e.teluguTitle}
+                  </span>
+                  <span className="rf-event-title">{e.title}</span>
+                  <span className="rf-event-when">
                     {e.displayDate} · {e.displayTime}
                   </span>
                 </legend>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="rf-choices">
                   {STATUS_OPTIONS.map((o) => (
-                    <label
-                      key={o.value}
-                      className="inline-flex min-h-12 cursor-pointer items-center rounded-full border border-line px-6 text-17 transition-colors has-[:checked]:border-kumkum has-[:checked]:bg-kumkum has-[:checked]:text-ivory has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-kumkum"
-                    >
+                    <label key={o.value} className={`rf-choice rf-choice-${o.value}`}>
                       <input
                         type="radio"
                         name={`${uid}-${e.slug}`}
@@ -291,14 +334,18 @@ export function RsvpForm() {
                     </label>
                   ))}
                 </div>
+                {s.status ? (
+                  <p key={s.status} className={`rf-react rf-react-${s.status}`} aria-live="polite">
+                    {REACTION[e.slug][s.status]}
+                  </p>
+                ) : null}
                 {s.status === "yes" || s.status === "maybe" ? (
-                  <div className="mt-4">
-                    <Stepper
-                      value={s.count}
-                      onChange={(n) => setEvent(e.slug, { count: n })}
-                      label={`Guests for the ${e.title}`}
-                    />
-                  </div>
+                  <Stepper
+                    value={s.count}
+                    onChange={(n) => setEvent(e.slug, { count: n })}
+                    label={`Guests for the ${e.title}`}
+                    unit={`${s.count === 1 ? "guest" : "guests"}, including you`}
+                  />
                 ) : null}
               </fieldset>
             );
@@ -306,38 +353,74 @@ export function RsvpForm() {
           <FieldError id={id("events-err")} msg={errors.events} />
         </div>
 
-        <div>
-          <label htmlFor={id("msg")} className="text-17 font-semibold">
-            A note for the couple <span className="font-normal text-ink-soft">(optional)</span>
+        {/* shown from the start; hidden only once they've said no to everything */}
+        {!declinedAll ? (
+          <fieldset className="rf-food">
+            <legend className="rf-label">Veg or non-veg?</legend>
+            <div className="rf-food-rows">
+              <Stepper
+                value={plates.veg}
+                onChange={(n) => setPlates({ veg: n })}
+                label="Vegetarian plates"
+                min={0}
+                max={50}
+                moreLabel="One more vegetarian plate"
+                fewerLabel="One fewer vegetarian plate"
+                unit={
+                  <>
+                    <i className="rf-mark rf-mark-veg" aria-hidden /> Vegetarian
+                  </>
+                }
+              />
+              <Stepper
+                value={plates.nonveg}
+                onChange={(n) => setPlates({ nonveg: n })}
+                label="Non-vegetarian plates"
+                min={0}
+                max={50}
+                moreLabel="One more non-vegetarian plate"
+                fewerLabel="One fewer non-vegetarian plate"
+                unit={
+                  <>
+                    <i className="rf-mark rf-mark-nonveg" aria-hidden /> Non-vegetarian
+                  </>
+                }
+              />
+            </div>
+          </fieldset>
+        ) : null}
+
+        <div className="rf-field">
+          <label htmlFor={id("msg")} className="rf-label">
+            A note for the couple <span className="rf-opt">(optional)</span>
           </label>
           <textarea
             id={id("msg")}
             rows={3}
-            className={`${field} py-3`}
+            className="rf-input rf-textarea"
+            placeholder="Your wishes, a memory, a blessing…"
             value={values.message}
             onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
           />
         </div>
 
         {phase.kind === "error" ? (
-          <p id={id("form-error")} role="alert" className="rounded-xl border border-error/40 bg-ivory-2/50 px-4 py-3 text-17 text-error">
+          <p id={id("form-error")} role="alert" className="rf-alert">
             {phase.message}
           </p>
         ) : null}
 
-        <button
-          type="submit"
-          className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-kumkum px-8 text-17 font-semibold text-ivory transition-colors hover:bg-kumkum-deep disabled:cursor-wait sm:w-auto"
-        >
+        <button type="submit" className="rf-btn rf-submit">
           {sending ? (
             <>
-              <span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-ivory/40 border-t-ivory" />
+              <span aria-hidden className="rf-spin" />
               Sending…
             </>
           ) : (
             "Send my RSVP"
           )}
         </button>
+        <p className="rf-deadline">Kindly reply by {SITE.rsvpBy.display}</p>
       </fieldset>
     </form>
   );
