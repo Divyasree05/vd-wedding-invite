@@ -87,7 +87,7 @@ export function Envelope() {
       <div aria-hidden className="intro-light" />
 
       <div className="intro-col">
-        <button ref={openBtn} type="button" onClick={open} className="invite-stack" aria-label="Open the wedding invitation">
+        <button ref={openBtn} type="button" onClick={open} className="invite-stack" aria-label="Open the wedding invitation" tabIndex={-1}>
           {/* the card beneath */}
           <span className="inv-card inv-back">
             <svg viewBox="0 0 136 100" preserveAspectRatio="none" className="inv-border" aria-hidden>
@@ -104,10 +104,12 @@ export function Envelope() {
           </span>
         </button>
 
-        <p className="tap-pill" aria-hidden>
-          <span className="tap-line" />
-          <span className="tap-text">Tap to Open</span>
-          <span className="tap-line tap-line-r" />
+        <p className="tap-pill">
+          <span className="tap-line" aria-hidden />
+          <button type="button" onClick={open} className="tap-text">
+            Tap to Open
+          </button>
+          <span className="tap-line tap-line-r" aria-hidden />
         </p>
       </div>
     </div>

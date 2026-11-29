@@ -13,12 +13,16 @@ Next.js 16 · React 19 · Tailwind v4 · Drizzle + Postgres · Gmail SMTP.
 
 Everything a family might change lives in two files:
 
-- `config/site.ts` — names, parents, hashtag (`#DiVi` is a placeholder), song, photos.
+- `config/site.ts` — names, parents, hashtag, song.
 - `config/events.ts` — dates, times, venues. While `venueName` is empty the site says
   "Venue to be announced" and hides the directions button.
 
-Photos: put compressed JPGs (≤ 300 KB each, ~1600px long side) in `public/photos/` and
-list them in `SITE.photos` with real alt text. Song: an MP3 in `public/audio/`, then set
+Photos: the photo ribbon is simply every image in `public/gallery/`. To change it, add or
+delete files there, commit and push; the next deploy shows exactly what's in the folder.
+No code to edit, and no numbers left behind. Any JPG/PNG/WEBP straight off a phone or
+camera works (the site makes small web copies itself). They show in filename order, so
+name them `01-...`, `02-...`; the words after the number describe the photo for screen
+readers (`07-their-hands-with-the-engagement-rings.webp`). Song: an MP3 in `public/audio/`, then set
 `SITE.song` — the "Play our song" button appears by itself.
 
 ## Run it locally

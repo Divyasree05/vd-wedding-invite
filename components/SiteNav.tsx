@@ -9,8 +9,7 @@ const DIRECTIONS_URL = EVENTS.map(mapsUrl).find((url) => url !== null) ?? "#rsvp
 
 const LINKS = [
   { href: "#top", label: "Home" },
-  { href: "#couple", label: "The Couple" },
-  { href: "#events", label: "Celebrations" },
+  { href: "#couple", label: "Couple & Celebrations" },
   { href: "#photos", label: "Photos" },
   { href: "#rsvp", label: "RSVP" },
   { href: DIRECTIONS_URL, label: "Directions", external: true },

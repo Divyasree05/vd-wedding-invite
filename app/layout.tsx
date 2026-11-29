@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { scriptFont, flourishFont, serifFont, teluguFont, carattereFont, interFont, regalFont } from "@/lib/fonts";
+import { scriptFont, flourishFont, serifFont, teluguFont, carattereFont, interFont, regalFont, namesFont } from "@/lib/fonts";
 import { SITE } from "@/config/site";
 import { MUHURTHAM } from "@/config/events";
 import "./globals.css";
@@ -26,7 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html
       lang="en"
-      className={`${scriptFont.variable} ${flourishFont.variable} ${serifFont.variable} ${teluguFont.variable} ${carattereFont.variable} ${interFont.variable} ${regalFont.variable}`}
+      className={`${scriptFont.variable} ${flourishFont.variable} ${serifFont.variable} ${teluguFont.variable} ${carattereFont.variable} ${interFont.variable} ${regalFont.variable} ${namesFont.variable}`}
     >
       <body>{children}</body>
     </html>

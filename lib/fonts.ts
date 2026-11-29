@@ -1,4 +1,4 @@
-import { Gilda_Display, Crimson_Pro, Pinyon_Script, Carattere, Noto_Serif_Telugu, Inter, Cinzel } from "next/font/google";
+import { Gilda_Display, Crimson_Pro, Pinyon_Script, Carattere, Noto_Serif_Telugu, Inter, Cinzel, Kalnia } from "next/font/google";
 
 /** Elegant upright display serif for the couple's names and titles. */
 export const scriptFont = Gilda_Display({
@@ -46,6 +46,14 @@ export const interFont = Inter({
   subsets: ["latin"],
   weight: ["600", "700"],
   variable: "--nf-inter",
+  display: "swap",
+});
+
+/** High-contrast display serif with curled terminals: the couple's names on the first page. */
+export const namesFont = Kalnia({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--nf-names",
   display: "swap",
 });
 

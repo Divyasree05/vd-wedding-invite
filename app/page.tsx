@@ -6,12 +6,14 @@ import { Photos } from "@/components/Photos";
 import { Rsvp } from "@/components/Rsvp";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { getGalleryPhotos } from "@/lib/gallery";
 
-export default function Home() {
+export default async function Home() {
+  const photos = await getGalleryPhotos();
   return (
     <>
       <a
-        href="#events"
+        href="#couple"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-kumkum focus:px-4 focus:py-2 focus:text-ivory"
       >
         Skip to the celebrations
@@ -21,7 +23,7 @@ export default function Home() {
       <SiteNav />
       <main>
         <Story />
-        <Photos />
+        <Photos photos={photos} />
         <Rsvp />
         <CountdownScene />
       </main>

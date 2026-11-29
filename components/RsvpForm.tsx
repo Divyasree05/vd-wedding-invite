@@ -2,12 +2,10 @@
 
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { EVENTS, type EventSlug } from "@/config/events";
-import { SITE } from "@/config/site";
 import { Petals } from "./Petals";
 
 type Status = "yes" | "maybe" | "no";
 type EventState = { status: Status | null; count: number };
-type Side = "bride" | "groom";
 type Phase =
   | { kind: "idle" }
   | { kind: "sending" }
@@ -33,11 +31,6 @@ const REACTION: Record<EventSlug, Record<Status, string>> = {
     no: "We’ll miss you on the dance floor!",
   },
 };
-
-const SIDES: { value: Side; title: string; sub: string; img: string }[] = [
-  { value: "bride", title: "Bride’s side", sub: `${SITE.bride.short}’s family & friends`, img: "/art/side-bride.webp" },
-  { value: "groom", title: "Groom’s side", sub: `${SITE.groom.short}’s family & friends`, img: "/art/side-groom.webp" },
-];
 
 const initialEvents = () =>
   Object.fromEntries(EVENTS.map((e) => [e.slug, { status: null, count: 1 }])) as Record<EventSlug, EventState>;
@@ -91,7 +84,6 @@ export function RsvpForm() {
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [events, setEvents] = useState(initialEvents);
-  const [side, setSide] = useState<Side | null>(null);
   const [food, setFood] = useState({ veg: 0, nonveg: 0, touched: false });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
@@ -130,7 +122,6 @@ export function RsvpForm() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           ...values,
-          side,
           company,
           events,
           food: coming.length ? { veg: plates.veg, nonveg: plates.nonveg } : { veg: 0, nonveg: 0 },
@@ -279,26 +270,6 @@ export function RsvpForm() {
           />
         </div>
 
-        <fieldset className="rf-field">
-          <legend className="rf-label">
-            You’re celebrating with <span className="rf-opt">(optional)</span>
-          </legend>
-          <div className="rf-sides">
-            {SIDES.map((s) => (
-              <button key={s.value} type="button" aria-pressed={side === s.value} onClick={() => setSide(side === s.value ? null : s.value)} className="rf-side">
-                <span className="rf-side-art" aria-hidden>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.img} alt="" />
-                </span>
-                <span className="rf-side-title">{s.title}</span>
-                <span className="rf-side-sub">{s.sub}</span>
-                <span className="rf-side-tick" aria-hidden>
-                  ✓
-                </span>
-              </button>
-            ))}
-          </div>
-        </fieldset>
 
         <div
           className="rf-events"
@@ -420,7 +391,6 @@ export function RsvpForm() {
             "Send my RSVP"
           )}
         </button>
-        <p className="rf-deadline">Kindly reply by {SITE.rsvpBy.display}</p>
       </fieldset>
     </form>
   );

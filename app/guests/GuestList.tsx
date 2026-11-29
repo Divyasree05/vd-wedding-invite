@@ -19,13 +19,11 @@ export interface GuestRow {
   nonvegCount: number;
 }
 
-type Filter = "all" | "bride" | "groom" | "coming" | "not";
+type Filter = "all" | "coming" | "not";
 const FILTERS: { id: Filter; label: string }[] = [
   { id: "all", label: "Everyone" },
   { id: "coming", label: "Coming" },
   { id: "not", label: "Can’t make it" },
-  { id: "bride", label: "Bride’s side" },
-  { id: "groom", label: "Groom’s side" },
 ];
 
 const statusOf = (r: GuestRow, slug: string) => r[`${slug}Status` as keyof GuestRow] as GuestRow["muhurthamStatus"];
@@ -43,8 +41,6 @@ export function GuestList({ rows }: { rows: GuestRow[] }) {
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return rows.filter((r) => {
-      if (filter === "bride" && r.side !== "bride") return false;
-      if (filter === "groom" && r.side !== "groom") return false;
       if (filter === "coming" && !isComing(r)) return false;
       if (filter === "not" && isComing(r)) return false;
       if (!needle) return true;

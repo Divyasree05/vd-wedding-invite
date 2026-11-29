@@ -24,11 +24,12 @@ export function Rsvp() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/art/darbar/top-design.webp" alt="" aria-hidden className="top-design" />
           <p className="invited-kicker">Invited by</p>
-          <p className="invited-names">
-            {SITE.groom.parents}
-            <br />
-            {SITE.bride.parents}
-          </p>
+          {/* keep "& Name" together so each couple breaks neatly on phones */}
+          <p className="invited-names">{SITE.groom.parents.replace("& ", "&\u00a0")}</p>
+          <span className="invited-divider" aria-hidden>
+            <span />
+          </span>
+          <p className="invited-names">{SITE.bride.parents.replace("& ", "&\u00a0")}</p>
         </div>
 
         <div data-reveal className="rsvp-wrap">

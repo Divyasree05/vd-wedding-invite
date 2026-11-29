@@ -16,3 +16,4 @@ export const Carattere = mockGoogleFont;
 export const Noto_Serif_Telugu = mockGoogleFont;
 export const Inter = mockGoogleFont;
 export const Cinzel = mockGoogleFont;
+export const Kalnia = mockGoogleFont;

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { PHOTOS, type Photo } from "@/config/site";
+import type { Photo } from "@/config/site";
 import { useReveal } from "@/lib/scroll";
 
 const BASE_SPEED = 38; // px per second, drifting left
@@ -15,7 +15,7 @@ type Zoom = { photo: Photo; from: DOMRect; open: boolean };
  * The mouse resting on it pauses it. Tap a photo and it grows from where it
  * is; tap again and it goes back.
  */
-export function Photos() {
+export function Photos({ photos }: { photos: readonly Photo[] }) {
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const state = useRef({ x: 0, v: 0, hover: false, drag: false, lastX: 0, lastT: 0, moved: 0, paused: false });
@@ -69,10 +69,10 @@ export function Photos() {
   }, [zoom]);
 
   const openPhoto = useCallback((i: number, el: HTMLElement) => {
-    const photo = PHOTOS[i % PHOTOS.length];
+    const photo = photos[i % photos.length];
     setZoom({ photo, from: el.getBoundingClientRect(), open: false });
     requestAnimationFrame(() => requestAnimationFrame(() => setZoom((z) => (z ? { ...z, open: true } : z))));
-  }, []);
+  }, [photos]);
 
   const close = useCallback(() => {
     setZoom((z) => (z ? { ...z, open: false } : z));
@@ -119,21 +119,20 @@ export function Photos() {
     }
   };
 
-  const strip = [...PHOTOS, ...PHOTOS];
+  const strip = [...photos, ...photos];
+
+  if (!photos.length) return null;
 
   return (
     <section ref={section} id="photos" aria-labelledby="photos-title" className="photos-section">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/art/darbar/images-wrap.webp" alt="" aria-hidden className="photos-wrap-top" />
+      {/* the gold of the first page melts into the cream here, instead of a hard edge */}
+      <div aria-hidden className="photos-fade" />
+      <h2 id="photos-title" className="sr-only">
+        Photos
+      </h2>
       <div>
-        <header className="photos-head" data-reveal>
-          <p className="ref-sub">
-            <span className="hidden [@media(hover:hover)]:inline">  </span>
-          </p>
-        </header>
-
         <div
-          className="ribbon mt-6"
+          className="ribbon"
           onPointerEnter={(e) => {
             if (e.pointerType === "mouse") state.current.hover = true;
           }}
@@ -156,8 +155,8 @@ export function Photos() {
                 className="ribbon-photo"
                 style={{ aspectRatio: `${p.width} / ${p.height}` }}
                 aria-label={`Open photo: ${p.alt}`}
-                tabIndex={i < PHOTOS.length ? 0 : -1}
-                aria-hidden={i >= PHOTOS.length || undefined}
+                tabIndex={i < photos.length ? 0 : -1}
+                aria-hidden={i >= photos.length || undefined}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
