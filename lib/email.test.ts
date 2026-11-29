@@ -62,7 +62,7 @@ describe("guest email", () => {
     const { subject, text, html } = buildGuestConfirmationEmail(row);
     expect(subject).toBe("RSVP received · Divya Sree & Vineeth");
     expect(text).toContain("Your RSVP is received.");
-    expect(text).toContain("Friday, 12 February 2027, 9:30 AM · Traditional");
+    expect(text).toContain("Friday, 12th February 2027, 9:30 AM · Traditional");
     expect(text).not.toContain("Saturday");
     expect(html).toContain("Add to calendar");
     // one picture only

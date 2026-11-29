@@ -1,6 +1,6 @@
 export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vd-gilt.vercel.app",
-  hashtag: "#VD",
+  hashtag: "#VDraasinaKatha",
   bride: {
     short: "Divya Sree",
     full: "Ramagiri Divya Sree",

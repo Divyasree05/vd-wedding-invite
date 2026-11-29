@@ -116,8 +116,12 @@ body {
     font-size: 13.4cqw;
     color: rgba(166, 81, 42, 0.92);
   }
-  .names-l { font-size: 10.5cqw; }
-  .names-m { font-size: 9cqw; }
+  .names-l {
+    font-size: 10.5cqw;
+  }
+  .names-m {
+    font-size: 9cqw;
+  }
   .weds {
     font-family: var(--font-flourish);
     font-size: 7.4cqw;
@@ -166,7 +170,10 @@ body {
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--color-kumkum-deep);
-    transition: background-color 250ms, color 250ms, border-color 250ms;
+    transition:
+      background-color 250ms,
+      color 250ms,
+      border-color 250ms;
   }
   .pill:hover {
     background: var(--color-kumkum);
@@ -189,8 +196,20 @@ body {
   /* on wide screens the painting melts into the paper at its sides */
   @media (min-aspect-ratio: 9/16) and (min-width: 700px) {
     .page-art {
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-      mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 7%,
+        #000 93%,
+        transparent
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 7%,
+        #000 93%,
+        transparent
+      );
     }
   }
   .page-text {
@@ -202,8 +221,15 @@ body {
     text-align: center;
     color: var(--color-ink);
   }
-  .t-serif-m { font-size: 4.3cqw; line-height: 1.5; }
-  .t-serif-s { font-size: 3.6cqw; line-height: 1.45; color: var(--color-ink-soft); }
+  .t-serif-m {
+    font-size: 4.3cqw;
+    line-height: 1.5;
+  }
+  .t-serif-s {
+    font-size: 3.6cqw;
+    line-height: 1.45;
+    color: var(--color-ink-soft);
+  }
 
   /* ============================================================= *
    *  The first page: one whole painting that settles in on tap.
@@ -214,7 +240,11 @@ body {
     margin-top: -64px;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    background: radial-gradient(ellipse 70% 55% at 50% 30%, #fffbf1, var(--color-paper) 75%);
+    background: radial-gradient(
+      ellipse 70% 55% at 50% 30%,
+      #fffbf1,
+      var(--color-paper) 75%
+    );
   }
   .hero-page {
     background-color: transparent;
@@ -230,12 +260,20 @@ body {
   }
   .fade-bottom {
     bottom: 0;
-    background: linear-gradient(to bottom, rgba(251, 242, 218, 0), var(--color-paper));
+    background: linear-gradient(
+      to bottom,
+      rgba(251, 242, 218, 0),
+      var(--color-paper)
+    );
   }
   .fade-top {
     top: 0;
     height: 7%;
-    background: linear-gradient(to top, rgba(251, 242, 218, 0), var(--color-paper));
+    background: linear-gradient(
+      to top,
+      rgba(251, 242, 218, 0),
+      var(--color-paper)
+    );
   }
   .scene {
     position: absolute;
@@ -287,14 +325,25 @@ body {
     color: var(--color-zari-deep);
   }
   /* the entrance: the painting settles from warm light, then the names arrive */
-  .hero:not([data-enter]) :is(.in-scene, .in-name-1, .in-name-2, .in-weds, .in-om) {
+  .hero:not([data-enter])
+    :is(.in-scene, .in-name-1, .in-name-2, .in-weds, .in-om) {
     opacity: 0;
   }
-  .hero[data-enter] .in-scene { animation: scene-in 2s var(--ease-grand) both; }
-  .hero[data-enter] .in-name-1 { animation: name-in 1.6s var(--ease-out-soft) 0.9s both; }
-  .hero[data-enter] .in-weds { animation: soft-in 1.4s ease 1.25s both; }
-  .hero[data-enter] .in-name-2 { animation: name-in 1.6s var(--ease-out-soft) 1.4s both; }
-  .hero[data-enter] .in-om { animation: soft-up 1.4s var(--ease-out-soft) 1.7s both; }
+  .hero[data-enter] .in-scene {
+    animation: scene-in 2s var(--ease-grand) both;
+  }
+  .hero[data-enter] .in-name-1 {
+    animation: name-in 1.6s var(--ease-out-soft) 0.9s both;
+  }
+  .hero[data-enter] .in-weds {
+    animation: soft-in 1.4s ease 1.25s both;
+  }
+  .hero[data-enter] .in-name-2 {
+    animation: name-in 1.6s var(--ease-out-soft) 1.4s both;
+  }
+  .hero[data-enter] .in-om {
+    animation: soft-up 1.4s var(--ease-out-soft) 1.7s both;
+  }
 
   /* ---------- petals ---------- */
   .petals {
@@ -367,7 +416,16 @@ body {
     height: 4.4cqw;
     margin-inline: -4.5cqw;
     border-radius: 2.2cqw;
-    background: linear-gradient(180deg, #4a2410 0%, #8a5226 22%, #e0b46e 42%, #f6dc9f 50%, #b07a3c 64%, #6b3a17 85%, #3e1d0b 100%);
+    background: linear-gradient(
+      180deg,
+      #4a2410 0%,
+      #8a5226 22%,
+      #e0b46e 42%,
+      #f6dc9f 50%,
+      #b07a3c 64%,
+      #6b3a17 85%,
+      #3e1d0b 100%
+    );
     box-shadow: 0 1.2cqw 2cqw -0.6cqw rgba(60, 30, 10, 0.45);
   }
   .roller::before,
@@ -379,11 +437,21 @@ body {
     height: 5.6cqw;
     translate: 0 -50%;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fff1c4, #d9a84f 40%, #8a5a1e 75%, #5a3510);
+    background: radial-gradient(
+      circle at 35% 35%,
+      #fff1c4,
+      #d9a84f 40%,
+      #8a5a1e 75%,
+      #5a3510
+    );
     box-shadow: 0 0.6cqw 1.2cqw rgba(60, 30, 10, 0.35);
   }
-  .roller::before { left: -3.6cqw; }
-  .roller::after { right: -3.6cqw; }
+  .roller::before {
+    left: -3.6cqw;
+  }
+  .roller::after {
+    right: -3.6cqw;
+  }
   .paper-track {
     position: relative;
     height: 66cqw;
@@ -400,7 +468,13 @@ body {
     text-align: center;
     color: var(--color-ink);
     background:
-      linear-gradient(to bottom, rgba(90, 50, 20, 0.22), rgba(90, 50, 20, 0) 7%, rgba(90, 50, 20, 0) 93%, rgba(90, 50, 20, 0.22)),
+      linear-gradient(
+        to bottom,
+        rgba(90, 50, 20, 0.22),
+        rgba(90, 50, 20, 0) 7%,
+        rgba(90, 50, 20, 0) 93%,
+        rgba(90, 50, 20, 0.22)
+      ),
       #f4e4c0 url(/art/parchment.webp) center / cover;
     box-shadow: inset 0 0 4cqw rgba(140, 90, 40, 0.22);
     will-change: transform;
@@ -425,17 +499,36 @@ body {
     pointer-events: none;
     border: 1px solid rgba(166, 118, 50, 0.55);
   }
-  .paper::before { inset: 2.6cqw; }
-  .paper::after { inset: 3.6cqw; border-color: rgba(166, 118, 50, 0.3); }
-  .paper .t-serif-m { font-size: 3.6cqw; line-height: 1.45; }
-  .paper .t-serif-s { font-size: 3.1cqw; }
-  .paper .names-l { font-size: 8.6cqw; }
-  .paper .weds { font-size: 6cqw; }
+  .paper::before {
+    inset: 2.6cqw;
+  }
+  .paper::after {
+    inset: 3.6cqw;
+    border-color: rgba(166, 118, 50, 0.3);
+  }
+  .paper .t-serif-m {
+    font-size: 3.6cqw;
+    line-height: 1.45;
+  }
+  .paper .t-serif-s {
+    font-size: 3.1cqw;
+  }
+  .paper .names-l {
+    font-size: 8.6cqw;
+  }
+  .paper .weds {
+    font-size: 6cqw;
+  }
   .paper-rule {
     width: 18cqw;
     height: 1px;
     margin-block: 2.4cqw 2cqw;
-    background: linear-gradient(to right, transparent, var(--color-zari), transparent);
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-zari),
+      transparent
+    );
   }
   .roller-lower {
     position: absolute;
@@ -472,7 +565,9 @@ body {
   [data-reveal] {
     opacity: 0;
     transform: translate3d(0, 30px, 0);
-    transition: opacity 1100ms var(--ease-out-soft), transform 1300ms var(--ease-out-soft);
+    transition:
+      opacity 1100ms var(--ease-out-soft),
+      transform 1300ms var(--ease-out-soft);
   }
   [data-reveal][data-in] {
     opacity: 1;
@@ -491,7 +586,9 @@ body {
     border-radius: 8px;
     overflow: hidden;
     background: var(--color-ivory);
-    box-shadow: 0 34px 60px -34px rgba(90, 50, 20, 0.5), 0 4px 14px rgba(90, 50, 20, 0.08);
+    box-shadow:
+      0 34px 60px -34px rgba(90, 50, 20, 0.5),
+      0 4px 14px rgba(90, 50, 20, 0.08);
   }
   .card-text {
     position: absolute;
@@ -507,11 +604,21 @@ body {
     right: 23%;
     top: 23.5%;
   }
-  .wedding-text .card-title { font-size: 8cqw; }
-  .wedding-text .card-line { font-size: 3.9cqw; }
-  .wedding-text .card-caps { font-size: 2.8cqw; }
-  .wedding-text .card-small { font-size: 3.2cqw; }
-  .wedding-text .card-telugu { font-size: 5cqw; }
+  .wedding-text .card-title {
+    font-size: 8cqw;
+  }
+  .wedding-text .card-line {
+    font-size: 3.9cqw;
+  }
+  .wedding-text .card-caps {
+    font-size: 2.8cqw;
+  }
+  .wedding-text .card-small {
+    font-size: 3.2cqw;
+  }
+  .wedding-text .card-telugu {
+    font-size: 5cqw;
+  }
   .card-telugu {
     font-size: 5.6cqw;
     line-height: 1;
@@ -525,7 +632,12 @@ body {
     width: 22cqw;
     height: 1px;
     margin-block: 2cqw 1.6cqw;
-    background: linear-gradient(to right, transparent, var(--color-zari), transparent);
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-zari),
+      transparent
+    );
   }
   .card-caps {
     font-family: var(--font-serif);
@@ -574,7 +686,10 @@ body {
     translate: -50% 0;
     overflow: hidden;
     border-radius: 999px 999px 8px 8px;
-    box-shadow: 0 0 0 1.5px #d6b06a, 0 0 0 4px rgba(255, 250, 240, 0.85), 0 12px 22px -10px rgba(90, 40, 30, 0.4);
+    box-shadow:
+      0 0 0 1.5px #d6b06a,
+      0 0 0 4px rgba(255, 250, 240, 0.85),
+      0 12px 22px -10px rgba(90, 40, 30, 0.4);
   }
   .reception-text {
     left: 22%;
@@ -633,7 +748,11 @@ body {
     border-radius: 8px;
     border: 5px solid #fffaf0;
     box-shadow: 0 50px 100px -30px rgba(0, 0, 0, 0.6);
-    transition: left 520ms cubic-bezier(0.2, 0.8, 0.2, 1), top 520ms cubic-bezier(0.2, 0.8, 0.2, 1), width 520ms cubic-bezier(0.2, 0.8, 0.2, 1), height 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition:
+      left 520ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      top 520ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      width 520ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      height 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .zoom-close {
     position: fixed;
@@ -665,17 +784,27 @@ body {
     gap: 6px;
     padding: 34px 16px;
     text-align: center;
-    background: linear-gradient(180deg, rgba(243, 222, 186, 0), rgba(243, 222, 186, 0.6) 50%, rgba(243, 222, 186, 0));
+    background: linear-gradient(
+      180deg,
+      rgba(243, 222, 186, 0),
+      rgba(243, 222, 186, 0.6) 50%,
+      rgba(243, 222, 186, 0)
+    );
   }
   .strip-line {
     display: block;
     width: min(420px, 72vw);
     height: 1px;
     margin-block: 10px;
-    background: linear-gradient(to right, transparent, var(--color-zari), transparent);
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-zari),
+      transparent
+    );
   }
   .invited-names {
-    font-size: clamp(1.7rem, 5vw, 2.4rem);
+    font-size: clamp(1rem, 4.5vw, 2.1rem);
   }
   .invited-rsvp {
     margin-top: 6px;
@@ -719,7 +848,14 @@ body {
   .rsvp-card {
     padding: 5px;
     border-radius: 26px;
-    background: linear-gradient(135deg, #d9b46a, #f5e3b0 30%, #c99a45 55%, #f3dc9a 80%, #b58a3e);
+    background: linear-gradient(
+      135deg,
+      #d9b46a,
+      #f5e3b0 30%,
+      #c99a45 55%,
+      #f3dc9a 80%,
+      #b58a3e
+    );
     box-shadow: 0 34px 60px -34px rgba(90, 60, 20, 0.5);
   }
   .rsvp-card > * {
@@ -743,7 +879,9 @@ body {
     place-items: center;
     overflow: hidden;
     background: var(--color-paper);
-    transition: opacity 900ms ease 300ms, visibility 900ms 300ms;
+    transition:
+      opacity 900ms ease 300ms,
+      visibility 900ms 300ms;
   }
   .intro[data-stage="leaving"],
   .intro[data-stage="gone"] {
@@ -771,14 +909,27 @@ body {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(circle at 50% 46%, rgba(255, 250, 238, 0.85), rgba(255, 250, 238, 0) 36%),
-      radial-gradient(ellipse at center, transparent 55%, rgba(150, 100, 50, 0.16));
+      radial-gradient(
+        circle at 50% 46%,
+        rgba(255, 250, 238, 0.85),
+        rgba(255, 250, 238, 0) 36%
+      ),
+      radial-gradient(
+        ellipse at center,
+        transparent 55%,
+        rgba(150, 100, 50, 0.16)
+      );
   }
   .intro-light::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 42%, #fffdf6 0%, #fdf1d8 50%, var(--color-paper) 80%);
+    background: radial-gradient(
+      circle at 50% 42%,
+      #fffdf6 0%,
+      #fdf1d8 50%,
+      var(--color-paper) 80%
+    );
     opacity: 0;
     transition: opacity 500ms ease;
   }
@@ -799,7 +950,10 @@ body {
     margin-bottom: 22%;
     cursor: pointer;
     animation: float 5s ease-in-out infinite alternate;
-    transition: transform 800ms var(--ease-out-soft), opacity 600ms ease, filter 700ms ease;
+    transition:
+      transform 800ms var(--ease-out-soft),
+      opacity 600ms ease,
+      filter 700ms ease;
   }
   .invite-stack:focus-visible {
     outline: 1px solid rgba(181, 138, 62, 0.6);
@@ -818,11 +972,13 @@ body {
     position: absolute;
     inset: 0;
     border-radius: 3px;
-    box-shadow: 0 22px 34px -16px rgba(60, 18, 10, 0.5), 0 3px 8px rgba(60, 18, 10, 0.18);
+    box-shadow:
+      0 22px 34px -16px rgba(60, 18, 10, 0.5),
+      0 3px 8px rgba(60, 18, 10, 0.18);
   }
   .inv-back {
     background: #7a1e22 url(/art/linen-2.webp) center / 300px;
-    transform: translate(7%, 30%) rotate(5deg);
+    transform: translate(2%, 3%) rotate(1deg);
   }
   .inv-border {
     position: absolute;
@@ -846,15 +1002,12 @@ body {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 6px rgba(255, 214, 140, 0.35)) drop-shadow(0 1px 0 rgba(40, 6, 8, 0.5));
+    filter: drop-shadow(0 0 6px rgba(255, 214, 140, 0.35))
+      drop-shadow(0 1px 0 rgba(40, 6, 8, 0.5));
   }
   .inv-front {
     background: #7a1e22 url(/art/envelope-front.webp) center / cover;
-    transform: rotate(-4deg);
-    transition: transform 500ms var(--ease-out-soft);
-  }
-  .invite-stack:hover .inv-front {
-    transform: rotate(-4deg) translateY(-6px);
+    transform: rotate(-1deg);
   }
   .inv-front-title {
     position: absolute;
@@ -950,11 +1103,19 @@ body {
     height: 1.5px;
     width: 22px;
     background: var(--color-kumkum);
-    transition: transform 300ms var(--ease-out-soft), opacity 200ms;
+    transition:
+      transform 300ms var(--ease-out-soft),
+      opacity 200ms;
   }
-  .hamburger.is-open .hamburger-bar:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
-  .hamburger.is-open .hamburger-bar:nth-child(2) { opacity: 0; }
-  .hamburger.is-open .hamburger-bar:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+  .hamburger.is-open .hamburger-bar:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+  .hamburger.is-open .hamburger-bar:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.is-open .hamburger-bar:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
   .drawer-backdrop {
     position: fixed;
     inset: 0;
@@ -985,7 +1146,9 @@ body {
   .drawer li {
     opacity: 0;
     transform: translateX(-16px);
-    transition: opacity 400ms var(--ease-out-soft), transform 400ms var(--ease-out-soft);
+    transition:
+      opacity 400ms var(--ease-out-soft),
+      transform 400ms var(--ease-out-soft);
     transition-delay: calc(120ms + var(--i) * 50ms);
   }
   .drawer.is-open li {
@@ -1000,93 +1163,228 @@ body {
 
 /* ---------- keyframes ---------- */
 @keyframes scene-in {
-  from { opacity: 0; transform: scale(1.1) translate3d(0, 2%, 0); filter: brightness(1.15); }
-  45% { opacity: 1; }
-  to { opacity: 1; transform: none; filter: none; }
+  from {
+    opacity: 0;
+    transform: scale(1.1) translate3d(0, 2%, 0);
+    filter: brightness(1.15);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
 @keyframes rise-in {
-  from { opacity: 0; transform: translate3d(0, 36%, 0); }
-  30% { opacity: 1; }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36%, 0);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes arch-in {
-  from { opacity: 0; transform: translate3d(0, -14%, 0) scale(1.3); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14%, 0) scale(1.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes pillar-l {
-  from { opacity: 0; transform: translate3d(-70%, 0, 0); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translate3d(-70%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes pillar-r {
-  from { opacity: 0; transform: translate3d(70%, 0, 0); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translate3d(70%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes name-in {
-  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.97); filter: blur(8px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.97);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
 }
 @keyframes soft-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @keyframes soft-up {
-  from { opacity: 0; transform: translate3d(0, 10px, 0); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes sway-l {
-  from { transform: rotate(-1deg); }
-  to { transform: rotate(0.8deg); }
+  from {
+    transform: rotate(-1deg);
+  }
+  to {
+    transform: rotate(0.8deg);
+  }
 }
 @keyframes sway-r {
-  from { transform: rotate(1deg); }
-  to { transform: rotate(-0.8deg); }
+  from {
+    transform: rotate(1deg);
+  }
+  to {
+    transform: rotate(-0.8deg);
+  }
 }
 @keyframes hint {
-  0%, 100% { transform: scaleY(0.3); opacity: 0.4; }
-  50% { transform: scaleY(1); opacity: 1; }
+  0%,
+  100% {
+    transform: scaleY(0.3);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
 }
 @keyframes fall {
-  0% { transform: translate3d(0, 0, 0); opacity: 0; }
-  8% { opacity: 1; }
-  25% { transform: translate3d(var(--sway), 28vh, 0); }
-  50% { transform: translate3d(calc(var(--sway) * -0.6), 55vh, 0); }
-  75% { transform: translate3d(calc(var(--sway) * 0.8), 82vh, 0); opacity: 1; }
-  100% { transform: translate3d(0, 112vh, 0); opacity: 0; }
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(var(--sway), 28vh, 0);
+  }
+  50% {
+    transform: translate3d(calc(var(--sway) * -0.6), 55vh, 0);
+  }
+  75% {
+    transform: translate3d(calc(var(--sway) * 0.8), 82vh, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0);
+    opacity: 0;
+  }
 }
 @keyframes tumble {
-  from { transform: rotate(var(--tilt)) rotateY(0deg); }
-  to { transform: rotate(calc(var(--tilt) + var(--spin))) rotateY(360deg); }
+  from {
+    transform: rotate(var(--tilt)) rotateY(0deg);
+  }
+  to {
+    transform: rotate(calc(var(--tilt) + var(--spin))) rotateY(360deg);
+  }
 }
 @keyframes bell-sway {
-  from { transform: rotate(-5deg); }
-  to { transform: rotate(5deg); }
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
 }
 @keyframes nudge {
-  0%, 100% { transform: translateY(0); opacity: 0.7; }
-  50% { transform: translateY(5px); opacity: 1; }
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
 }
 @keyframes turn {
-  to { rotate: 360deg; }
+  to {
+    rotate: 360deg;
+  }
 }
 @keyframes float {
-  from { transform: translateY(0); }
-  to { transform: translateY(-8px); }
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
 }
 @keyframes breathe {
-  0%, 100% { box-shadow: 0 10px 22px -12px rgba(60, 10, 10, 0.6), 0 0 0 0 rgba(233, 201, 138, 0.35); }
-  50% { box-shadow: 0 10px 22px -12px rgba(60, 10, 10, 0.6), 0 0 0 7px rgba(233, 201, 138, 0); }
+  0%,
+  100% {
+    box-shadow:
+      0 10px 22px -12px rgba(60, 10, 10, 0.6),
+      0 0 0 0 rgba(233, 201, 138, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 10px 22px -12px rgba(60, 10, 10, 0.6),
+      0 0 0 7px rgba(233, 201, 138, 0);
+  }
 }
 @keyframes eq {
-  from { transform: scaleY(0.4); }
-  to { transform: scaleY(1); }
+  from {
+    transform: scaleY(0.4);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .scroll-scene { height: auto; }
-  .scroll-stage { position: relative; }
-  .sway-l, .sway-r, .bell, .intro-mandala, .invite-stack, .hero-hint-line, .invited-arrow, .tap-text {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .scroll-scene {
+    height: auto;
+  }
+  .scroll-stage {
+    position: relative;
+  }
+  .sway-l,
+  .sway-r,
+  .bell,
+  .intro-mandala,
+  .invite-stack,
+  .hero-hint-line,
+  .invited-arrow,
+  .tap-text {
     animation: none !important;
   }
   .hero :is(.in-scene, .in-name-1, .in-name-2, .in-weds, .in-om) {
@@ -1094,7 +1392,6 @@ body {
     animation: none !important;
   }
 }
-
 
 /* ================================================================= *
  *  The reference design (Darbar Studios), rebuilt with our sections.
@@ -1123,8 +1420,12 @@ body {
     position: absolute;
     inset: 0;
   }
-  .grp-details { z-index: 1; }
-  .grp-timeline { z-index: 2; }
+  .grp-details {
+    z-index: 1;
+  }
+  .grp-timeline {
+    z-index: 2;
+  }
   .dl {
     position: absolute;
   }
@@ -1171,22 +1472,62 @@ body {
   }
 
   /* the entrance, as on the reference: layers rise from below, the arch settles, the names turn in */
-  .story:not([data-enter]) :is(.in-cloud, .in-sun, .in-mountain, .in-temple, .in-frame, .in-bell, .in-n1, .in-n2, .in-n3) {
+  .story:not([data-enter])
+    :is(
+      .in-cloud,
+      .in-sun,
+      .in-mountain,
+      .in-temple,
+      .in-frame,
+      .in-bell,
+      .in-n1,
+      .in-n2,
+      .in-n3
+    ) {
     opacity: 0;
   }
-  .story[data-enter] .in-temple { animation: up-375 1.8s var(--ease-grand) 0.05s both; }
-  .story[data-enter] .in-mountain { animation: up-688 2s var(--ease-grand) 0.12s both; }
-  .story[data-enter] .in-sun { animation: up-688 2.2s var(--ease-grand) 0.2s both; }
-  .story[data-enter] .in-cloud { animation: up-864 2.3s var(--ease-grand) 0.08s both; }
-  .story[data-enter] .in-frame { animation: frame-in 1.9s var(--ease-grand) both; transform-origin: 50% 0; }
-  .story[data-enter] .in-bell { animation: soft-in 1.2s ease 1.1s both, bell-swing 3.4s ease-in-out 2.3s infinite alternate; }
-  .story[data-enter] .in-n1 { animation: turn-in-a 2.4s cubic-bezier(0.33, 1, 0.68, 1) 0.85s both; }
-  .story[data-enter] .in-n2 { animation: turn-in-b 2.4s cubic-bezier(0.33, 1, 0.68, 1) 0.95s both; }
-  .story[data-enter] .in-n3 { animation: turn-in-c 2.4s cubic-bezier(0.33, 1, 0.68, 1) 1.05s both; }
-  .bell-swing { transform-origin: 50% 0; }
-  .b2 { animation-delay: 1.1s, 2.9s !important; }
-  .b3 { animation-delay: 1.1s, 2.6s !important; }
-  .b4 { animation-delay: 1.1s, 3.2s !important; }
+  .story[data-enter] .in-temple {
+    animation: up-375 1.8s var(--ease-grand) 0.05s both;
+  }
+  .story[data-enter] .in-mountain {
+    animation: up-688 2s var(--ease-grand) 0.12s both;
+  }
+  .story[data-enter] .in-sun {
+    animation: up-688 2.2s var(--ease-grand) 0.2s both;
+  }
+  .story[data-enter] .in-cloud {
+    animation: up-864 2.3s var(--ease-grand) 0.08s both;
+  }
+  .story[data-enter] .in-frame {
+    animation: frame-in 1.9s var(--ease-grand) both;
+    transform-origin: 50% 0;
+  }
+  .story[data-enter] .in-bell {
+    animation:
+      soft-in 1.2s ease 1.1s both,
+      bell-swing 3.4s ease-in-out 2.3s infinite alternate;
+  }
+  .story[data-enter] .in-n1 {
+    animation: turn-in-a 2.4s cubic-bezier(0.33, 1, 0.68, 1) 0.85s both;
+  }
+  .story[data-enter] .in-n2 {
+    animation: turn-in-b 2.4s cubic-bezier(0.33, 1, 0.68, 1) 0.95s both;
+  }
+  .story[data-enter] .in-n3 {
+    animation: turn-in-c 2.4s cubic-bezier(0.33, 1, 0.68, 1) 1.05s both;
+  }
+  .bell-swing {
+    transform-origin: 50% 0;
+  }
+  .b2 {
+    animation-delay: 1.1s, 2.9s !important;
+  }
+  .b3 {
+    animation-delay: 1.1s, 2.6s !important;
+  }
+  .b4 {
+    animation-delay: 1.1s, 3.2s !important;
+  }
 
   /* the invitation scroll, in the reference's colours */
   .manuscript .paper {
@@ -1194,7 +1535,13 @@ body {
     padding: calc(30 * var(--d)) calc(28 * var(--d)) calc(24 * var(--d));
     background:
       linear-gradient(rgba(255, 240, 225, 0.42), rgba(255, 240, 225, 0.42)),
-      linear-gradient(to bottom, rgba(110, 55, 4, 0.18), rgba(110, 55, 4, 0) 6%, rgba(110, 55, 4, 0) 94%, rgba(110, 55, 4, 0.18)),
+      linear-gradient(
+        to bottom,
+        rgba(110, 55, 4, 0.18),
+        rgba(110, 55, 4, 0) 6%,
+        rgba(110, 55, 4, 0) 94%,
+        rgba(110, 55, 4, 0.18)
+      ),
       #f8e6c8 url(/art/parchment.webp) center / cover;
   }
   .pp-ganesha {
@@ -1247,13 +1594,50 @@ body {
   .ev-head {
     text-align: center;
   }
+  .ev-banner {
+    position: relative;
+    padding: calc(10 * var(--d)) calc(30 * var(--d));
+    border: 2px solid var(--color-zari);
+    border-radius: calc(14 * var(--d));
+    background: linear-gradient(180deg, #fef6ea, #ffe9aa);
+    box-shadow:
+      0 calc(5 * var(--d)) calc(14 * var(--d)) rgba(55, 30, 7, 0.22),
+      inset 0 1px rgba(255, 255, 255, 0.85);
+  }
+  .ev-banner::before {
+    position: absolute;
+    inset: calc(4 * var(--d));
+    border: 1px solid rgba(181, 138, 62, 0.6);
+    border-radius: calc(9 * var(--d));
+    content: "";
+    pointer-events: none;
+  }
+  .ev-banner-flourish {
+    position: absolute;
+    top: 50%;
+    color: var(--color-zari-deep);
+    font-family: var(--font-serif);
+    font-size: calc(22 * var(--d));
+    line-height: 1;
+    text-shadow: 0 1px rgba(255, 255, 255, 0.65);
+    transform: translateY(-50%);
+  }
+  .ev-banner-flourish-left {
+    left: calc(9 * var(--d));
+  }
+  .ev-banner-flourish-right {
+    right: calc(9 * var(--d));
+    transform: translateY(-50%) rotate(180deg);
+  }
   .ev-heading {
     font-family: var(--font-serif);
     font-weight: 600;
     font-size: calc(30 * var(--d));
     line-height: 1.2;
     color: #5f250f;
-    text-shadow: 0 0 calc(14 * var(--d)) rgba(255, 240, 220, 0.95), 0 0 calc(4 * var(--d)) rgba(255, 240, 220, 0.9);
+    text-shadow:
+      0 0 calc(14 * var(--d)) rgba(255, 240, 220, 0.95),
+      0 0 calc(4 * var(--d)) rgba(255, 240, 220, 0.9);
   }
   .ev-sub {
     text-shadow: 0 0 calc(10 * var(--d)) rgba(255, 240, 220, 0.95);
@@ -1356,7 +1740,8 @@ body {
   .photos-wrap-top {
     display: block;
     width: 100%;
-    height: auto;
+    height: 6vw;
+    object-fit: fill;
     margin-top: -1.2rem;
     position: relative;
     z-index: 1;
@@ -1407,7 +1792,7 @@ body {
   .invited-names {
     margin-top: 6px;
     font-family: var(--font-script);
-    font-size: clamp(1.7rem, 7vw, 2.2rem);
+    font-size: clamp(1rem, 7vw, 2.2rem);
     line-height: 1.15;
     color: #b5551d;
   }
@@ -1509,7 +1894,7 @@ body {
     display: block;
     width: 100%;
     height: auto;
-    margin-top: -40px;
+    margin-top: -200px;
   }
   .footer-names {
     font-family: var(--font-script);
@@ -1532,48 +1917,112 @@ body {
 }
 
 @keyframes up-375 {
-  from { opacity: 0; transform: translate3d(0, calc(375 * var(--d)), 0); }
-  20% { opacity: 1; }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(375 * var(--d)), 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes up-688 {
-  from { opacity: 0; transform: translate3d(0, calc(688 * var(--d)), 0); }
-  20% { opacity: 1; }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(688 * var(--d)), 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes up-864 {
-  from { opacity: 0; transform: translate3d(0, calc(864 * var(--d)), 0); }
-  20% { opacity: 1; }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(864 * var(--d)), 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes frame-in {
-  from { opacity: 0; transform: scale(2.3); }
-  30% { opacity: 1; }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes turn-in-a {
-  from { opacity: 0; transform: translate3d(0, calc(560 * var(--d)), 0) rotate(50deg) scale(0.3); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(560 * var(--d)), 0) rotate(50deg) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes turn-in-b {
-  from { opacity: 0; transform: translate3d(0, calc(490 * var(--d)), 0) rotate(-50deg) scale(0.3); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(490 * var(--d)), 0) rotate(-50deg) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes turn-in-c {
-  from { opacity: 0; transform: translate3d(0, calc(420 * var(--d)), 0) rotate(-50deg) scale(0.3); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(420 * var(--d)), 0) rotate(-50deg) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes bell-swing {
-  from { transform: rotate(-1.6deg); }
-  to { transform: rotate(1.6deg); }
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .story :is(.in-cloud, .in-sun, .in-mountain, .in-temple, .in-frame, .in-bell, .in-n1, .in-n2, .in-n3) {
+  .story
+    :is(
+      .in-cloud,
+      .in-sun,
+      .in-mountain,
+      .in-temple,
+      .in-frame,
+      .in-bell,
+      .in-n1,
+      .in-n2,
+      .in-n3
+    ) {
     opacity: 1 !important;
     animation: none !important;
   }
 }
-
 
 /* ---------- v12b: names motion, wide event cards, wide-screen backdrop ---------- */
 @layer components {
@@ -1600,13 +2049,23 @@ body {
       opacity: 0.92;
     }
     .story > .col {
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
-      mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 4%,
+        #000 96%,
+        transparent
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 4%,
+        #000 96%,
+        transparent
+      );
     }
   }
-
 }
-
 
 /* ---------- the celebration card: an arch-topped ivory card, photo fills the arch ---------- */
 @layer components {
@@ -1618,10 +2077,16 @@ body {
     inset: 0;
     overflow: hidden;
     overflow: clip; /* not scrollable: a #hash jump must never shift the scene */
-    border-radius: var(--r) var(--r) var(--rb) var(--rb) / var(--rv) var(--rv) var(--rb) var(--rb);
+    border-radius: var(--r) var(--r) var(--rb) var(--rb) / var(--rv) var(--rv)
+      var(--rb) var(--rb);
     background: linear-gradient(180deg, #fff8ee 0%, #fdf1df 100%);
-    box-shadow: 0 calc(26 * var(--d)) calc(40 * var(--d)) calc(-18 * var(--d)) rgba(95, 45, 10, 0.5), 0 0 0 1px rgba(196, 146, 74, 0.55);
-    transition: opacity 900ms var(--ease-out-soft), transform 1100ms cubic-bezier(0.22, 1.25, 0.36, 1);
+    box-shadow:
+      0 calc(26 * var(--d)) calc(40 * var(--d)) calc(-18 * var(--d))
+        rgba(95, 45, 10, 0.5),
+      0 0 0 1px rgba(196, 146, 74, 0.55);
+    transition:
+      opacity 900ms var(--ease-out-soft),
+      transform 100ms cubic-bezier(0.22, 1.25, 0.36, 1);
   }
   .evc2[data-reveal] {
     transform: translate3d(0, 40px, 0) scale(0.94);
@@ -1641,12 +2106,18 @@ body {
   .evc2::before {
     inset: calc(9 * var(--d));
     border: 1px solid rgba(181, 132, 58, 0.75);
-    border-radius: calc(var(--r) - 9 * var(--d)) calc(var(--r) - 9 * var(--d)) calc(var(--rb) - 6 * var(--d)) calc(var(--rb) - 6 * var(--d)) / calc(var(--rv) - 9 * var(--d)) calc(var(--rv) - 9 * var(--d)) calc(var(--rb) - 6 * var(--d)) calc(var(--rb) - 6 * var(--d));
+    border-radius: calc(var(--r) - 9 * var(--d)) calc(var(--r) - 9 * var(--d))
+      calc(var(--rb) - 6 * var(--d)) calc(var(--rb) - 6 * var(--d)) /
+      calc(var(--rv) - 9 * var(--d)) calc(var(--rv) - 9 * var(--d))
+      calc(var(--rb) - 6 * var(--d)) calc(var(--rb) - 6 * var(--d));
   }
   .evc2::after {
     inset: calc(14 * var(--d));
     border: 1px solid rgba(181, 132, 58, 0.35);
-    border-radius: calc(var(--r) - 14 * var(--d)) calc(var(--r) - 14 * var(--d)) calc(var(--rb) - 8 * var(--d)) calc(var(--rb) - 8 * var(--d)) / calc(var(--rv) - 14 * var(--d)) calc(var(--rv) - 14 * var(--d)) calc(var(--rb) - 8 * var(--d)) calc(var(--rb) - 8 * var(--d));
+    border-radius: calc(var(--r) - 14 * var(--d)) calc(var(--r) - 14 * var(--d))
+      calc(var(--rb) - 8 * var(--d)) calc(var(--rb) - 8 * var(--d)) /
+      calc(var(--rv) - 14 * var(--d)) calc(var(--rv) - 14 * var(--d))
+      calc(var(--rb) - 8 * var(--d)) calc(var(--rb) - 8 * var(--d));
   }
   .evc2-art {
     --in: calc(14 * var(--d));
@@ -1657,14 +2128,21 @@ body {
     height: calc(348 * var(--d));
     overflow: hidden;
     overflow: clip;
-    border-radius: calc(var(--r) - var(--in)) calc(var(--r) - var(--in)) 0 0 / calc(var(--rv) - var(--in)) calc(var(--rv) - var(--in)) 0 0;
+    border-radius: calc(var(--r) - var(--in)) calc(var(--r) - var(--in)) 0 0 /
+      calc(var(--rv) - var(--in)) calc(var(--rv) - var(--in)) 0 0;
   }
   /* fade the picture down into the ivory with a painted gradient (cheaper than a mask on phones) */
   .evc2-art::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, rgba(255, 248, 238, 0) 52%, rgba(255, 247, 236, 0.55) 72%, #fef6ea 92%, #fef6ea 100%);
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 248, 238, 0) 52%,
+      rgba(255, 247, 236, 0.55) 72%,
+      #fef6ea 92%,
+      #fef6ea 100%
+    );
   }
   .evc2-art img {
     display: block;
@@ -1693,18 +2171,38 @@ body {
     text-align: center;
     color: #5f250f;
   }
-  .evc2 .ev-telugu { font-size: calc(15 * var(--d)); }
-  .evc2 .ev-title { font-size: calc(36 * var(--d)); line-height: 1.05; }
+  .evc2 .ev-telugu {
+    font-size: calc(15 * var(--d));
+  }
+  .evc2 .ev-title {
+    font-size: calc(36 * var(--d));
+    line-height: 1.05;
+  }
   .evc2-divider {
     width: 62%;
     height: auto;
     margin-block: calc(8 * var(--d)) calc(4 * var(--d));
   }
-  .evc2 .ev-date { margin-top: calc(6 * var(--d)); font-size: calc(15.5 * var(--d)); }
-  .evc2 .ev-line { font-size: calc(16.5 * var(--d)); line-height: 1.35; }
-  .evc2 .ev-dress { margin-top: calc(12 * var(--d)); font-size: calc(12.5 * var(--d)); }
-  .evc2 .ev-dress span { font-size: calc(16.5 * var(--d)); }
-  .evc2 .ev-links { position: static; margin-top: calc(14 * var(--d)); font-size: calc(15 * var(--d)); }
+  .evc2 .ev-date {
+    margin-top: calc(6 * var(--d));
+    font-size: calc(15.5 * var(--d));
+  }
+  .evc2 .ev-line {
+    font-size: calc(16.5 * var(--d));
+    line-height: 1.35;
+  }
+  .evc2 .ev-dress {
+    margin-top: calc(12 * var(--d));
+    font-size: calc(12.5 * var(--d));
+  }
+  .evc2 .ev-dress span {
+    font-size: calc(16.5 * var(--d));
+  }
+  .evc2 .ev-links {
+    position: static;
+    margin-top: calc(14 * var(--d));
+    font-size: calc(15 * var(--d));
+  }
   .evc2-lotus {
     width: 46%;
     height: auto;
@@ -1713,32 +2211,103 @@ body {
   }
 }
 
-
 /* ---------- scroll-linked motion on the compositor (Safari 26+, Chrome 115+) ----------
    Same numbers as the JS fallback in Story.tsx: sun/clouds -0.7y, mountains -0.5y, temple -0.2y,
    and the names drift 0.8/0.7/0.6y while turning 0.072deg per px, shrinking and fading by 714px. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .plx-70, .plx-50, .plx-20, .nm-move-1, .nm-move-2, .nm-move-3 {
+    .plx-70,
+    .plx-50,
+    .plx-20,
+    .nm-move-1,
+    .nm-move-2,
+    .nm-move-3 {
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: scroll(root block);
     }
-    .plx-70 { animation-name: plx-70; animation-range: 0px 2000px; }
-    .plx-50 { animation-name: plx-50; animation-range: 0px 2000px; }
-    .plx-20 { animation-name: plx-20; animation-range: 0px 2000px; }
-    .nm-move-1, .nm-move-2, .nm-move-3 { animation-range: 0px 714px; }
-    .nm-move-1 { animation-name: nm-out-1; }
-    .nm-move-2 { animation-name: nm-out-2; }
-    .nm-move-3 { animation-name: nm-out-3; }
+    .plx-70 {
+      animation-name: plx-70;
+      animation-range: 0px 2000px;
+    }
+    .plx-50 {
+      animation-name: plx-50;
+      animation-range: 0px 2000px;
+    }
+    .plx-20 {
+      animation-name: plx-20;
+      animation-range: 0px 2000px;
+    }
+    .nm-move-1,
+    .nm-move-2,
+    .nm-move-3 {
+      animation-range: 0px 714px;
+    }
+    .nm-move-1 {
+      animation-name: nm-out-1;
+    }
+    .nm-move-2 {
+      animation-name: nm-out-2;
+    }
+    .nm-move-3 {
+      animation-name: nm-out-3;
+    }
   }
 }
-@keyframes plx-70 { from { transform: none; } to { transform: translate3d(0, -1400px, 0); } }
-@keyframes plx-50 { from { transform: none; } to { transform: translate3d(0, -1000px, 0); } }
-@keyframes plx-20 { from { transform: none; } to { transform: translate3d(0, -400px, 0); } }
-@keyframes nm-out-1 { from { transform: none; opacity: 1; } to { transform: translate3d(0, 571px, 0) rotate(51.4deg) scale(0.3); opacity: 0; } }
-@keyframes nm-out-2 { from { transform: none; opacity: 1; } to { transform: translate3d(0, 500px, 0) rotate(-51.4deg) scale(0.3); opacity: 0; } }
-@keyframes nm-out-3 { from { transform: none; opacity: 1; } to { transform: translate3d(0, 428px, 0) rotate(-51.4deg) scale(0.3); opacity: 0; } }
+@keyframes plx-70 {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translate3d(0, -1400px, 0);
+  }
+}
+@keyframes plx-50 {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translate3d(0, -1000px, 0);
+  }
+}
+@keyframes plx-20 {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translate3d(0, -400px, 0);
+  }
+}
+@keyframes nm-out-1 {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(0, 571px, 0) rotate(51.4deg) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes nm-out-2 {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(0, 500px, 0) rotate(-51.4deg) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes nm-out-3 {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(0, 428px, 0) rotate(-51.4deg) scale(0.3);
+    opacity: 0;
+  }
+}
 
 /* ---------- the family's guest list (/guests) ---------- */
 @layer components {
