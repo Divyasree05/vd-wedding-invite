@@ -98,13 +98,13 @@ export function Envelope() {
             <svg viewBox="0 0 136 100" preserveAspectRatio="none" className="inv-border" aria-hidden>
               <path d={BORDER} fill="none" stroke="#d77c86" strokeWidth="0.55" vectorEffect="non-scaling-stroke" />
             </svg>
-            <span className="inv-back-title">VD</span>
+            <span className="inv-back-title">#VDraasinakatha</span>
           </span>
           {/* the envelope */}
           <span className="inv-card inv-front">
             <span className="inv-front-title">
-              <span className="inv-front-kicker">Wedding</span>
-              <span className="inv-front-main">Invitation</span>
+              <span className="inv-front-kicker">రామగిరి & పొట్టబత్తిని వారి</span>
+              <span className="inv-front-main">పెళ్లి పిలుపులు</span>
             </span>
           </span>
         </button>

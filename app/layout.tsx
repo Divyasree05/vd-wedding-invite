@@ -5,8 +5,8 @@ import { SITE } from "@/config/site";
 import { MUHURTHAM } from "@/config/events";
 import "./globals.css";
 
-const title = `${SITE.bride.short} weds ${SITE.groom.short} · ${SITE.hashtag}`;
-const description = `You're invited to the wedding of ${SITE.bride.short} and ${SITE.groom.short} — ${MUHURTHAM.displayDate}, ${MUHURTHAM.venueName}, ${MUHURTHAM.city}.`;
+const title = `An Invitation to Celebrate Love of ${SITE.bride.short} & ${SITE.groom.short}`;
+const description = `Join us for our wedding on ${MUHURTHAM.displayDate} at ${MUHURTHAM.venueName}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description,
   // Invite-only: keep it out of search engines.
   robots: { index: false, follow: false },
-  openGraph: { title, description, siteName: title, type: "website", images: ["/art/cover.webp"] },
+  openGraph: { title, description, siteName: title, type: "website", images: ["/art/cover.png"] },
   twitter: { card: "summary_large_image", title, description },
 };
 

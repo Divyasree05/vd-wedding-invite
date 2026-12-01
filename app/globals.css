@@ -996,7 +996,7 @@ body {
     text-align: center;
     font-family: var(--font-regal);
     font-weight: 600;
-    font-size: clamp(1.7rem, 7.6vw, 2.25rem);
+    font-size: 1rem;
     letter-spacing: 0.14em;
     padding-left: 0.14em;
     line-height: 1;
@@ -1019,7 +1019,7 @@ body {
     position: absolute;
     left: 0;
     right: 0;
-    top: 72%;
+    top: 70%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1034,15 +1034,14 @@ body {
   }
   .inv-front-kicker {
     font-weight: 500;
-    font-size: clamp(0.62rem, 2.7vw, 0.8rem);
-    letter-spacing: 0.42em;
-    padding-left: 0.42em;
+    font-size: clamp(0.85rem, 2.7vw, 0.8rem);
+    letter-spacing: 0.12em;
   }
   .inv-front-main {
-    margin-top: 0.12em;
+    margin-top: 0.15em;
     font-weight: 600;
-    font-size: clamp(1.3rem, 6vw, 1.75rem);
-    letter-spacing: 0.12em;
+    font-size: clamp(2rem, 6vw, 1.75rem);
+    letter-spacing: 0.08em;
     padding-left: 0.12em;
   }
   .tap-pill {
@@ -1467,8 +1466,9 @@ body {
     display: inline-block;
     /* tall display serif with curled terminals, in normal case */
     font-family: var(--font-names);
+    text-transform: uppercase;
     font-weight: 400;
-    font-size: calc(50 * var(--d));
+    font-size: calc(38 * var(--d));
     letter-spacing: 0;
     line-height: 1.02;
     color: rgba(171, 86, 38, 0.85);
@@ -1590,9 +1590,10 @@ body {
     color: #5f250f;
   }
   .pp-name {
+    text-transform: uppercase;
     margin-top: calc(12 * var(--d));
     font-family: var(--font-script);
-    font-size: calc(52 * var(--d));
+    font-size: calc(40 * var(--d));
     line-height: 1;
     color: #b5551d;
   }
@@ -1694,8 +1695,9 @@ body {
     color: #ab5626;
   }
   .ev-title {
+    text-transform: uppercase;
     font-family: var(--font-serif);
-    font-weight: 600;
+    font-weight: 500;
     font-size: calc(25 * var(--d));
     line-height: 1.05;
     color: #ab5626;

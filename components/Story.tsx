@@ -382,6 +382,7 @@ export function Story() {
                       <p className="pp-parents">
                         {groom.relation} {groom.parents}
                       </p>
+                      <span className="invited-divider" style={{ marginTop: "40px" }} aria-hidden="true"><span></span></span>
                     </div>
                   </div>
                 </div>

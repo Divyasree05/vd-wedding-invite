@@ -1,4 +1,4 @@
-# DiVi — Vineeth & Divya Sree's wedding invitation
+# VDraasinaKatha — Vineeth & Divya Sree's wedding invitation
 
 A one-page invitation and RSVP site in soft, hand-painted South Indian pages. A maroon-silk
 envelope sealed with a wax "VD" opens on tap (and starts "Seetha Kalyanam"); "Divya Sree weds

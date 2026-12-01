@@ -44,7 +44,7 @@ export const EVENTS: readonly WeddingEvent[] = [
     displayDate: "Saturday, 13th February 2027",
     displayTime: "6:30 PM",
     highlight: "An evening of love, laughter and celebration",
-    dressCode: "Indo-western",
+    dressCode: "Indo-Western",
     venueName: "The Bliss at Aubrey",
     city: "Aubrey, Texas",
     description: "Reception for Divya Sree and Vineeth: an evening of love, laughter and celebration.",
