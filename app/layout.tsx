@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description,
   // Invite-only: keep it out of search engines.
   robots: { index: false, follow: false },
-  openGraph: { title, description, siteName: title, type: "website", images: ["/art/cover.png"] },
+  openGraph: { title, description, siteName: title, type: "website", images: [{ url: "/art/cover-share.jpg", width: 1200, height: 1200 }] },
   twitter: { card: "summary_large_image", title, description },
 };
 
