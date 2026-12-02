@@ -1,17 +1,17 @@
 export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vd-gilt.vercel.app",
-  hashtag: "#VDraasinaKatha",
+  hashtag: "#VDraasinakatha",
   bride: {
     short: "Divya Sree",
     full: "Ramagiri Divya Sree",
-    parents: "Ramagiri Ramakrishna & AnuRadha",
+    parents: "Sri Ramagiri Ramakrishna & Smt. AnuRadha",
     relation: "D/o",
     family: "Ramagiri",
   },
   groom: {
     short: "Vineeth",
     full: "Pottabathini Vineeth",
-    parents: "Pottabathini Arvind Kumar & Srilatha",
+    parents: "Sri Pottabathini Arvind Kumar & Smt. Srilatha",
     relation: "S/o",
     family: "Pottabathini",
   },

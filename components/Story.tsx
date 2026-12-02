@@ -373,12 +373,14 @@ export function Story() {
                         నిర్విఘ్నం కురు మే దేవ సర్వకార్యేషు సర్వదా॥
                       </p>
                       <p className="pp-para">With the blessings of our families, we request the honour of your presence at the wedding celebration of</p>
-                      <h2 className="pp-name">{bride.short}</h2>
+                      <h2 className="pp-name" style={{ marginRight: 20 }}>
+                        <span className="pp-name-prefix">Chi. Sow.</span> {bride.short}
+                      </h2>
                       <p className="pp-parents">
                         {bride.relation} {bride.parents}
                       </p>
                       <p className="pp-with">with</p>
-                      <h2 className="pp-name">{groom.short}</h2>
+                      <h2 className="pp-name"><span className="pp-name-prefix">Chi.</span> {groom.short}</h2>
                       <p className="pp-parents">
                         {groom.relation} {groom.parents}
                       </p>

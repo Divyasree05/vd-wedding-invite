@@ -30,7 +30,7 @@ export const EVENTS: readonly WeddingEvent[] = [
     endISO: "2027-02-12T13:30:00-06:00",
     displayDate: "Friday, 12th February 2027",
     displayTime: "9:30 AM",
-    highlight: "Muhurtham at 11:33 AM",
+    highlight: "Sumuhurtham at 11:33 AM",
     dressCode: "Traditional",
     venueName: "The Bliss at Aubrey",
     city: "Aubrey, Texas",

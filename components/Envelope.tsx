@@ -103,8 +103,8 @@ export function Envelope() {
           {/* the envelope */}
           <span className="inv-card inv-front">
             <span className="inv-front-title">
-              <span className="inv-front-kicker">రామగిరి & పొట్టబత్తిని వారి</span>
-              <span className="inv-front-main">పెళ్లి పిలుపులు</span>
+              <span className="inv-front-kicker">రామగిరి &amp; పొట్టబత్తిని వారి</span>
+              <span className="inv-front-main">పెండ్లిపిలుపు</span>
             </span>
           </span>
         </button>

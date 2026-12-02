@@ -1593,9 +1593,14 @@ body {
     text-transform: uppercase;
     margin-top: calc(12 * var(--d));
     font-family: var(--font-script);
-    font-size: calc(40 * var(--d));
+    font-size: calc(33 * var(--d));
     line-height: 1;
     color: #b5551d;
+  }
+  .pp-name-prefix {
+    font-size: 0.3em;
+    text-transform: none;
+    font-style: italic;
   }
   .pp-parents {
     margin-top: calc(6 * var(--d));
