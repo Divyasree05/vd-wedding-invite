@@ -26,21 +26,14 @@ export function MusicButton() {
       onClick={() => (playing ? pauseMusic() : void playMusic())}
       aria-pressed={playing}
       aria-label={playing ? "Pause the song" : "Play the song"}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-zari/50 bg-ivory/70 text-kumkum transition-colors hover:bg-ivory"
+      className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-zari/60 bg-ivory/95 text-kumkum transition-colors hover:bg-ivory"
     >
-      <span aria-hidden className="inline-flex h-4 items-end gap-[3px]">
-        {[0, 1, 2, 3].map((i) => (
-          <span
-            key={i}
-            className="w-[3px] rounded-full bg-kumkum"
-            style={{
-              height: playing ? `${[9, 15, 6, 12][i]}px` : "3px",
-              transition: "height 300ms",
-              animation: playing ? `eq 0.${7 + i}s ease-in-out ${i * 0.1}s infinite alternate` : undefined,
-            }}
-          />
-        ))}
-      </span>
+      <svg aria-hidden viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M9 18V6l10-2v12" />
+        <circle cx="6.5" cy="18" r="2.5" fill="currentColor" />
+        <circle cx="16.5" cy="16" r="2.5" fill="currentColor" />
+        {!playing && <path d="M3 3l18 18" />}
+      </svg>
     </button>
   );
 }

@@ -71,7 +71,6 @@ export function SiteNav() {
             <span aria-hidden className="hamburger-bar" />
           </button>
           <div className="flex items-center gap-2">
-            <MusicButton />
             <a
               href="#rsvp"
               className="inline-flex min-h-11 items-center rounded-full bg-kumkum px-5 font-serif text-[1rem] font-semibold text-ivory shadow-[0_8px_20px_-10px_rgba(122,31,58,0.7)] transition-colors hover:bg-kumkum-deep"
@@ -89,6 +88,11 @@ export function SiteNav() {
           </div>
         </div>
       </header>
+
+      {/* always on screen (the bar above slides away on scroll), so the song is easy to switch off */}
+      <div className="fixed bottom-5 right-4 z-[70] drop-shadow-[0_6px_14px_rgba(60,20,30,0.28)]">
+        <MusicButton />
+      </div>
 
       <div aria-hidden onClick={() => setOpen(false)} className={`drawer-backdrop ${open ? "is-open" : ""}`} />
 
